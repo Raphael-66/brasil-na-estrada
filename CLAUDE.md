@@ -10,7 +10,8 @@ JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das t
 - `mapa-dados.js`, `rede.js`, `relevo.js`: mapa gerado, não editar à mão
 - `arte.js`: placas e desenhos 2D. `modelos.js`, `lugares.js`, `pontos.js`: modelos 3D
 - `brasil.js`: o mundo em números (vias, cidades, placas, radares, pontos turísticos)
-- `corrida.js`: direção, trânsito, polícia e GPS, em passo fixo de 1/60 s
+- `corrida.js`: direção, trânsito, polícia e GPS, em passo fixo de 1/60 s. `fuga.js`: perseguição
+- `../index.html` leva para `jogo/`: o GitHub Pages publica o ramo `main` a cada envio
 - `mundo.js`: desenho 3D, com blocos carregados em volta do carro
 - `jogo.js`: telas, carreira, economia, documentos, banco e mapa
 
@@ -23,6 +24,7 @@ JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das t
 - Modelo 3D novo entra na lista de `aquece()`, em `mundo.js`, para não travar na primeira vez.
 - Exploração em `jogo.js`: `itensUF` (cartela do estado), `premios` e `festa` (pagam uma vez só, em `G.conq`), `ufEm` (acende o estado ao cruzar a divisa). A Onça GT (`esp:1`) nunca é vendida nem perdida.
 - Pedágio: praças em `pedagios.js` (geradas por `ferramentas/pedagios.js`, lugares reais), lugar e sólidos em `brasil.js` (`pracas`, `pedEm`, `PEDF`), fila, cancela e viatura de plantão em `corrida.js` (`pedagio`, `enche`, `naPraca`, `fura`), cobrança em `jogo.js` (`pagaPed`, `semTag`, `compraTag`). `G.tag` é a hora em que a tag vence.
+- Fuga: `fuga.js` (rastro, reforço, bloqueio, sumir da vista), começa em `policia` (`comecaFuga`) e termina em `despistou` ou `pego` (`jogo.js`). `G.apre` guarda os carros no pátio, fora de `G.frota`, com a taxa em `tx`. Durante a fuga, pátio, posto e guincho não atendem.
 - Nem toda cidade tem oficina ou concessionária (`OFI_MIN` e `LOJA_MIN`, em `brasil.js`). Banco tem em todas.
 
 ## Testes
@@ -40,3 +42,4 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/desempenho.js jogo media sao sts 400`: tempo por quadro
 - `node testes/pedagio-mapa.js`: todas as praças cabem e não caem em cima de nada
 - `node testes/pedagio.js regras r`, `fila`, `peso`, `fotos saida`: cobrança, fila, peso e fotos
+- `node testes/fuga.js contas`, `patio`, `peso`, `telas saida`: perseguição, apreensão, peso e fotos
