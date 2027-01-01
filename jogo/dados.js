@@ -70,36 +70,15 @@ mab:X('Marabá','PA','Norte',-49.12,-5.37,'amazonia','Tucunaré frito','Ponte do
 stm:X('Santarém','PA','Norte',-54.71,-2.44,'amazonia','Charutinho frito','Encontro das Águas','O azul do Tapajós e o barrento do Amazonas correm lado a lado.','cuias pintadas'),
 jpr:X('Ji-Paraná','RO','Norte',-61.95,-10.88,'amazonia','Tambaqui na brasa','Ponte do Rio Machado','É a segunda maior cidade de Rondônia.','café robusta')
 });
-/* a, b, km aproximados, estrada, tipo (dupla|simples|terra|balsa), biomas do caminho, mar (1 = costeira) */
-const ROTAS=[
-['pel','poa',260,'BR-116','dupla',['pampa']],['pel','sma',300,'BR-392','simples',['pampa']],['poa','sma',290,'RSC-287','simples',['pampa']],
-['poa','cxs',125,'BR-116','simples',['pampa','sul']],['cxs','cwb',550,'BR-116','simples',['sul']],['sma','igu',630,'BR-158 e BR-163','simples',['pampa','sul','mata']],
-['poa','flo',460,'BR-101','dupla',['pampa','litoral'],1],['flo','joi',180,'BR-101','dupla',['litoral','mata'],1],['joi','cwb',130,'BR-101 e BR-376','dupla',['mata','sul']],
-['cwb','igu',640,'BR-277','simples',['sul','mata']],['cwb','ldb',385,'BR-376','simples',['sul','mata']],['ldb','mgf',100,'BR-369 e BR-376','dupla',['mata']],
-['mgf','igu',420,'BR-369 e BR-277','simples',['mata']],['mgf','dou',430,'BR-376','simples',['mata','cerrado']],['igu','dou',450,'BR-163','simples',['mata','cerrado']],
-['dou','cgr',230,'BR-163','simples',['cerrado','pantanal']],['cgr','ron',490,'BR-163','simples',['pantanal','cerrado']],['ron','cgb',215,'BR-364','dupla',['cerrado','pantanal']],
-['cwb','sao',410,'BR-116','dupla',['sul','mata']],['sao','sts',75,'Rodovia dos Imigrantes','dupla',['mata','litoral']],['sts','rio',480,'BR-101 (Rio-Santos)','simples',['litoral','mata','litoral'],1],
-['sao','cpq',100,'Rodovia dos Bandeirantes','dupla',['mata']],['sao','sjk',95,'BR-116 (Dutra)','dupla',['mata']],['sjk','rio',340,'BR-116 (Dutra)','dupla',['mata','litoral']],
-['cpq','rao',225,'SP-330 (Anhanguera)','dupla',['mata','cerrado']],['cpq','bau',270,'SP-300','dupla',['mata','cerrado']],['bau','ldb',290,'SP-327 e BR-369','simples',['cerrado','mata']],
-['bau','sjp',210,'SP-300 e BR-153','dupla',['cerrado']],['bau','cgr',670,'SP-300 e BR-262','simples',['cerrado','pantanal']],['rao','sjp',210,'SP-322 e SP-310','dupla',['cerrado']],['sjp','gyn',530,'BR-153','dupla',['cerrado']],
-['rao','udi',280,'SP-330 e BR-050','dupla',['cerrado']],['udi','gyn',370,'BR-452 e BR-153','dupla',['cerrado']],['udi','bsb',430,'BR-050','dupla',['cerrado']],['udi','bhz',540,'BR-452 e BR-262','simples',['cerrado']],
-['sao','bhz',585,'BR-381 (Fernão Dias)','dupla',['mata','cerrado']],['rio','jdf',185,'BR-040','dupla',['litoral','mata']],['jdf','bhz',260,'BR-040','simples',['mata','cerrado']],
-['rio','cpo',280,'BR-101','dupla',['litoral']],['cpo','vix',240,'BR-101','simples',['litoral'],1],['vix','bhz',525,'BR-262','simples',['litoral','mata','cerrado']],
-['bhz','gvr',315,'BR-381','simples',['cerrado','mata']],['gvr','vca',560,'BR-116 (Rio-Bahia)','simples',['mata','caatinga']],['bhz','moc',425,'BR-040 e BR-135','simples',['cerrado']],['moc','vca',480,'BR-251 e BR-116','simples',['cerrado','caatinga']],
-['bhz','bsb',735,'BR-040','simples',['cerrado']],['vix','psg',600,'BR-101','simples',['litoral','mata','litoral']],['psg','ios',310,'BR-101','simples',['litoral','mata','litoral']],['ios','fsa',370,'BR-101','simples',['litoral','mata','caatinga']],
-['vca','fsa',405,'BR-116 (Rio-Bahia)','simples',['caatinga']],['fsa','ssa',115,'BR-324','dupla',['caatinga','litoral']],['fsa','aju',325,'BR-101','simples',['caatinga','mata','litoral']],['aju','ssa',330,'BA-099 (Linha Verde)','simples',['litoral'],1],
-['fsa','bar',760,'BR-242','simples',['caatinga','cerrado']],['bar','bsb',640,'BR-020','simples',['cerrado']],['fsa','pnz',395,'BR-324 e BR-407','simples',['caatinga']],['pnz','the',650,'BR-407 e BR-316','simples',['caatinga','cocais']],
-['pnz','jdo',370,'BR-122','simples',['caatinga']],['pnz','cau',590,'BR-428 e BR-232','simples',['caatinga']],['jdo','for',520,'BR-230 e BR-116','simples',['caatinga','litoral']],['jdo','cpv',460,'BR-230','simples',['caatinga']],
-['cpv','jpa',130,'BR-230','dupla',['caatinga','litoral']],['cpv','cau',150,'BR-104','simples',['caatinga']],['cau','rec',135,'BR-232','dupla',['caatinga','litoral']],
-['bsb','ana',150,'BR-060','dupla',['cerrado']],['ana','gyn',60,'BR-060','dupla',['cerrado']],['bsb','pmw',845,'BR-010 e TO-050','simples',['cerrado']],['gyn','ron',675,'BR-060 e BR-364','simples',['cerrado']],['gyn','cgr',840,'BR-060','simples',['cerrado','pantanal']],
-['cgb','jpr',1085,'BR-364','simples',['pantanal','cerrado','amazonia']],['jpr','pvh',375,'BR-364','simples',['amazonia']],['pvh','rbr',510,'BR-364','simples',['amazonia']],['pvh','mao',890,'BR-319','terra',['amazonia']],['mao','bvb',785,'BR-174','simples',['amazonia','lavrado']],
-['cgb','sin',480,'BR-163','simples',['cerrado','amazonia']],['sin','stm',1290,'BR-163','simples',['amazonia']],['mab','stm',1070,'BR-230 (Transamazônica)','terra',['amazonia']],
-['pmw','itz',630,'BR-153 e BR-010','simples',['cerrado','cocais']],['itz','bel',600,'BR-010','simples',['cocais','amazonia']],['itz','mab',230,'BR-222','simples',['cocais','amazonia']],['mab','bel',550,'BR-155 e PA-150','simples',['amazonia']],
-['itz','slz',630,'BR-010 e BR-222','simples',['cocais']],['pmw','the',1110,'BR-153 e BR-230','simples',['cerrado','cocais']],['bel','slz',800,'BR-316','simples',['amazonia','cocais']],['slz','the',445,'BR-135 e BR-316','simples',['cocais']],
-['the','for',600,'BR-343 e BR-222','simples',['cocais','caatinga','litoral']],['for','mvf',245,'BR-304','simples',['litoral','caatinga']],['mvf','nat',280,'BR-304','simples',['caatinga','litoral']],
-['nat','jpa',185,'BR-101','dupla',['litoral'],1],['jpa','rec',120,'BR-101','dupla',['litoral'],1],['rec','mcz',260,'BR-101','dupla',['litoral','mata','litoral'],1],['mcz','aju',280,'BR-101','simples',['litoral'],1],
-['bel','mcp',0,'Balsa pelo rio Amazonas','balsa',['amazonia']],['bel','stm',0,'Balsa pelo rio Amazonas','balsa',['amazonia']],['stm','mao',0,'Balsa pelo rio Amazonas','balsa',['amazonia']]
-].map(r=>({a:r[0],b:r[1],km:r[2],via:r[3],tipo:r[4],bio:r[5],mar:!!r[6]}));
+/* as outras cidades vêm de rede.js, com a população do Censo 2022 do IBGE */
+const REGIAO={RS:'Sul',SC:'Sul',PR:'Sul',SP:'Sudeste',RJ:'Sudeste',MG:'Sudeste',ES:'Sudeste',GO:'Centro-Oeste',DF:'Centro-Oeste',MT:'Centro-Oeste',MS:'Centro-Oeste',TO:'Norte',PA:'Norte',AP:'Norte',AM:'Norte',RR:'Norte',RO:'Norte',AC:'Norte'};
+const MESA={RS:'Arroz de carreteiro',SC:'Cuca de banana',PR:'Carne de onça',SP:'Pastel com caldo de cana',RJ:'Angu à baiana',MG:'Frango com quiabo',ES:'Torta capixaba',GO:'Empadão goiano',DF:'Pastel de feira',MT:'Maria-isabel',MS:'Arroz carreteiro',TO:'Paçoca de carne',PA:'Maniçoba',AP:'Peixe na brasa',AM:'Tambaqui assado',RR:'Damurida',RO:'Pato no tucupi',AC:'Quibe de arroz',MA:'Arroz de cuxá',PI:'Capote ao molho',CE:'Baião de dois',RN:'Carne de sol',PB:'Cuscuz com bode',PE:'Buchada',AL:'Sururu',SE:'Carne de sol com pirão',BA:'Moqueca'};
+const PRODUTO={pampa:['lã de ovelha','arroz','erva-mate','mel'],sul:['pinhão','maçãs','queijo colonial','vinho'],mata:['café','bananas','queijo','tecidos'],litoral:['cocos','redes de pesca','peixe no gelo','cocadas'],cerrado:['pequi','milho','sementes','doce de leite'],pantanal:['couro','mel','chapéus','farinha'],amazonia:['castanha-do-brasil','farinha','açaí','cacau'],lavrado:['farinha','melancias','pimenta'],cocais:['óleo de babaçu','farinha','redes'],caatinga:['rapadura','queijo coalho','umbu','bordados']};
+const milhar=n=>Math.round(n).toLocaleString('pt-BR');
+for(const[id,n,uf,pop,x,z,b]of REDE.c){if(!CIDADES[id]){const L=PRODUTO[b];CIDADES[id]={n,uf,r:REGIAO[uf]||'Nordeste',lon:0,lat:0,b,prato:MESA[uf],ponto:'Praça da cidade',fato:`O Censo 2022 do IBGE contou ${milhar(pop)} moradores aqui.`,carga:L[(n.length+n.charCodeAt(1))%L.length],extra:1,rede:1}}CIDADES[id].pop=pop}
+const viaCurta=r=>r.via.startsWith('Rodovia')?r.via.replace(/Rodovia d\w+ /,''):r.via.split(' ')[0].replace(',','');
+/* estradas: a, b, km, nome, tipo (dupla|simples|terra|balsa), biomas do caminho, traçado */
+const ROTAS=[...REDE.e,...[['bel','mcp'],['bel','stm'],['stm','mao']].map(([a,b])=>[a,b,0,'Balsa pelo rio Amazonas','balsa',['amazonia']])].map(r=>({a:r[0],b:r[1],km:r[2],via:r[3],tipo:r[4],bio:r[5],t:r[6]}));
 /* chave: as duas pontas em ordem alfabética; horas e preço aproximados para o jogo */
 const BALSA={'bel-mcp':{h:26,p:180},'bel-stm':{h:60,p:260},'mao-stm':{h:48,p:240}};
 /* Cores: céu [alto, baixo], mato [a,b], serras [longe, perto], acostamento; flora = sprites com pesos pela repetição */

@@ -1,7 +1,7 @@
 /* O carro solto pelo mapa, em passo fixo. Posição livre (x, z, rumo): dá para sair da estrada, virar em qualquer
    cruzamento e dar ré. A estrada só empresta aderência, limite de velocidade e uma ajudinha opcional nas curvas.
    Distâncias em metros do jogo, velocidade em km/h. Não desenha nada: isso fica em mundo.js. */
-const AJ={DT:1/60,KV:.36,VOLANTE:6.5,ADER:17,GIRO:.95,RECENTRA:.55,AJUDA:.35,FREIO:95,ACEL:34,ARRASTO:13,FORA:60,VFORA:42,RE:22,HORA:.058,NPC:12};
+const AJ={DT:1/60,KV:.36,VOLANTE:6.5,ADER:17,GIRO:.95,RECENTRA:.55,AJUDA:.35,FREIO:95,ACEL:34,ARRASTO:13,FORA:60,VFORA:42,RE:22,HORA:.0165,NPC:12};
 /* comprimento e largura dos veículos do trânsito */
 const DIM={carroA:[4.1,1.75],carroB:[4.1,1.75],carroC:[4.1,1.75],moto:[2.1,.8],caminhao:[9,2.5],boiadeiro:[9,2.5],onibus:[10.5,2.5]};
 const SUAVE=['x','z','y','h','rola','empina','desl','st','t'];
@@ -9,13 +9,13 @@ class Corrida{
  constructor(br,mundo,ev){this.br=br;this.mundo=mundo;this.ev=ev;this.inp={e:0,d:0,a:0,f:0};this.on=false;this.pausa=false;this.calmo=false;this.ajuda=true;this.arv=new Map();this.carros=[];this.l=null;this.gps=null;this.tp=0}
  /* o: {x,z,h,carro,cor,mel,comb,saude,hora,chuva,seed,peso} */
  iniciar(o){Object.assign(this,{pc:null,chuva:false,molha:0,aqua:0,temp:.4,ferveu:0,kmG:0,tPoca:0,seed:7,peso:0},o);this.R=rng(this.seed);const C=this.C=CARROS[this.carro];this.veste();Object.assign(this,{v:0,st:0,inv:2,tremor:0,pulo:0,flash:0,t:0,socorro:0,fora:false,canta:false,batidas:0,multas:0,kmT:0,patio:null,patioJa:null,postoJa:null,avisoP:null,parado:0,agua:0,conf:0,ader:1,kx:0,kz:0,kw:0,gira:0,tBat:0,mg:1,tm:0,ta:0,rpm:.15,rv:this.h,rola:0,empina:0,desl:0,p0:null});
-  this.carros.length=0;this.local();this.y=this.chao();for(let i=0;i<AJ.NPC;i++)this.nasce(true);this.on=true;this.pausa=false;this.ac=0;this.mundo?.montar(this)}
+  this.carros.length=0;this.br.cuida(this.x,this.z,1e9,1700);this.local();this.y=this.chao();for(let i=0;i<AJ.NPC;i++)this.nasce(true);this.on=true;this.pausa=false;this.ac=0;this.mundo?.montar(this)}
  veste(){const C=this.C=CARROS[this.carro];this.comp=C.c;this.larg=C.l;this.massa=MASSA[this.carro]+C.kg*(this.peso||0);if(!this.pc)this.pc=montaPc(this.carro,this.saude??100,this.mel||{});this.refaz(1)}
  /* recalcula o carro a partir das peças; v=1 quando a lataria mudou */
  refaz(v){const q=this.q=deriva(this.carro,this.pc);this.vmax=q.vmax;this.acel=q.acel;this.mar=q.mar;this.giro=q.giro;this.freio=q.freio;this.barro=q.barro;this.kml=q.kml;this.saude=saudeDe(this.pc);if(this.mg>q.mar)this.mg=q.mar;if(v){this.av=avDe(this.pc);this.avn=(this.avn||0)+1}}
  conserta(){this.pc=montaPc(this.carro);this.refaz(1)}
  /* põe o carro na pista mais próxima (guincho, início) */
- naPista(x=this.x,z=this.z){let e=null;for(let r=60;r<900&&!e;r*=1.9)e=this.br.perto(x,z,r);if(!e)return;const d=e.v.anel||(this.gps?.via==e.v?this.gps.dir:1)<0?-1:1,p=this.br.ponto(e.v,e.s,d*(e.v.anel?2:e.v.faixas.at(-1)));this.x=p.x;this.z=p.z;this.h=p.h+(d<0?Math.PI:0);this.v=0;this.st=0;this.kx=this.kz=this.kw=this.gira=0;this.rv=this.h;this.mg=1;this.inv=2;this.agua=0;this.local();this.y=this.chao()}
+ naPista(x=this.x,z=this.z){let e=null;for(let r=60;r<900&&!e;r*=1.9)e=this.br.perto(x,z,r);if(!e)return;const d=e.v.anel||(this.gps?.via==e.v?this.gps.dir:1)<0?-1:1,p=this.br.ponto(e.v,e.s,d*(e.v.anel?2:e.v.faixas.at(-1)));this.x=p.x;this.z=p.z;this.h=p.h+(d<0?Math.PI:0);this.v=0;this.st=0;this.kx=this.kz=this.kw=this.gira=0;this.rv=this.h;this.mg=1;this.inv=2;this.agua=0;this.carros=this.carros.filter(c=>(c.x-p.x)**2+(c.z-p.z)**2>900);this.local();this.y=this.chao()}
  /* ---------- câmbio ---------- */
  topo(g){const n=this.mar;return this.vmax*(g>=n?1.07:Math.pow(g/n,1.12))}
  ideal(v){let g=1;while(g<this.mar&&v>this.topo(g)*.92)g++;return g}
@@ -51,7 +51,7 @@ class Corrida{
  pocaEm(v,n){if(v.cid||v.tipo=='terra'||n<1||n*26>v.L-60)return null;const h=Math.abs(Math.sin(n*12.9898+v.id*78.233)*43758.5453)%1;return h<.17?{s:n*26+h*60,d:v.faixas[n%v.faixas.length]*(h*100%1<.5?-1:1)+(h*1000%1-.5)*1.4,r:1.5+h*9}:null}
  poca(e,pista,dt){this.aqua=Math.max(0,this.aqua-dt);this.tPoca=Math.max(0,this.tPoca-dt);if(this.molha<7||!pista||e.v.cid)return;const n=Math.floor(e.s/26);for(const k of[n-1,n]){const p=this.pocaEm(e.v,k);if(!p||Math.abs(p.s-e.s)>p.r+1||Math.abs(p.d-e.la)>p.r+.5)continue;const v=Math.abs(this.v);if(v<25)continue;this.v-=Math.sign(this.v)*(v>60?46:20)*dt;if(this.tPoca<=0){this.tPoca=1.2;const forte=v>74*Math.sqrt(this.q.chuva)+(this.C.c>6?22:0);if(forte){this.aqua=.75;this.kw+=(p.d>e.la?1:-1)*e.dir*(.25+(v-74)*.006)}this.tremor=Math.max(this.tremor,.25);this.ev('poca',forte);this.mundo?.espirra?.(this,v)}}}
  postoEm(){const e=this.l;if(!e||!e.v.postos)return null;return e.v.postos.find(p=>e.la*p.l>0&&e.s>p.s-45&&e.s<p.s+105&&Math.abs(e.la)<e.v.half+32)}
- passo(dt){const a=this.p0||(this.p0={});for(const k of SUAVE)a[k]=this[k];for(const c of this.carros){c.ax=c.x;c.ay=c.y;c.az=c.z;c.ah=c.h}
+ passo(dt){if((this.tCui=(this.tCui||0)+1)%30==1)this.br.cuida(this.x,this.z,this.mundo?2:1e9);const a=this.p0||(this.p0={});for(const k of SUAVE)a[k]=this[k];for(const c of this.carros){c.ax=c.x;c.ay=c.y;c.az=c.z;c.ah=c.h}
   const I=this.inp,e=this.local(),V0=this.v;this.t+=dt;this.hora+=dt*AJ.HORA;let freia=I.f,ac=I.a,g=I.d-I.e;if(this.comb<=0||!this.q.anda)ac=0;if(this.gira){ac=freia=0;g*=.3}
   const patio=this.br.cidadePerto(this.x,this.z),cid=patio[1]<RCID+40?patio[0]:null;this.cid=cid;const po=this.postoEm(),pat=cid?cid.patios.find(p=>(p.x-this.x)**2+(p.z-this.z)**2<121):null,pista=!!e&&e.a<.9,fora=!pista&&!po&&!pat&&!(cid&&patio[1]<68&&patio[1]>50);
   if(this.chuva)this.molha=Math.min(30,this.molha+dt);else this.molha=Math.max(0,this.molha-dt*.7);const Q=this.q;this.poca(e,pista,dt);this.ader=(this.chuva?Math.min(.9,.66*Q.chuva):1)*Q.ader*(this.aqua>0?.38:1)*(pista?(e.v.tipo=='terra'?.86:1):fora?.72:.95);this.fora=fora&&Math.abs(this.v)>5;
@@ -79,7 +79,7 @@ class Corrida{
   if(e&&e.pt){const lim=e.v.half+.2,f=this.local();if(f&&f.v==e.v&&Math.abs(f.la)>lim){const s=Math.sign(f.la),q=(Math.abs(f.la)-lim);this.x-=Math.cos(f.th)*q*s;this.z-=Math.sin(f.th)*q*s;if(f.px*f.psi>0){this.h-=f.psi*1.4}if(this.tBat<=0&&Math.abs(this.v)>35&&f.px*f.psi>0)this.bater(7+Math.abs(Math.sin(f.psi)*this.v)*.6,this.x+Math.cos(f.th)*s,this.z+Math.sin(f.th)*s,-Math.cos(f.th)*s,-Math.sin(f.th)*s,'grade');this.kx=this.kz=0;this.v*=.985}}
   this.colide();this.trafego(dt);this.itens(e,Math.abs(ds));
   this.inv=Math.max(0,this.inv-dt);this.tBat=Math.max(0,this.tBat-dt);this.tremor=Math.max(0,this.tremor-dt*1.9);this.pulo=Math.max(0,this.pulo-dt*3.5);this.flash=Math.max(0,this.flash-dt*4);
-  const km=Math.abs(ds)*(e&&e.a<30?e.v.kmM:1/6.3);this.kmT+=km;if((this.kmG+=km)>6){gasta(this.pc,this.kmG,this.carro=='velho'?1.4:1);this.kmG=0;this.refaz()}this.calor(dt,ac);if(Q.vaza)this.comb=Math.max(0,this.comb-Q.vaza*dt);this.comb=Math.max(0,this.comb-km/(this.kml*(this.v>105?.88:1)*(1-Math.min(.3,this.peso*.16))));
+  const km=Math.abs(ds)*(e&&e.a<30?e.v.kmM:1/48);this.kmT+=km;if((this.kmG+=km)>6){gasta(this.pc,this.kmG,this.carro=='velho'?1.4:1);this.kmG=0;this.refaz()}this.calor(dt,ac);if(Q.vaza)this.comb=Math.max(0,this.comb-Q.vaza*dt);this.comb=Math.max(0,this.comb-km/(this.kml*(this.v>105?.88:1)*(1-Math.min(.3,this.peso*.16))));
   const y=this.chao();this.y+=(y-this.y)*Math.min(1,dt*18);if(y<.05&&!(e&&e.a<1)){this.v*=1-2.5*dt;if((this.agua+=dt)>.9&&!this.socorro){this.socorro=1;this.ev('agua')}}else this.agua=0;
   /* pátios da cidade e postos da estrada: entrar devagar já para o carro */
   if(pat&&this.patioJa!=pat&&Math.abs(this.v)<55&&(pat.x-this.x)**2+(pat.z-this.z)**2<56){this.patioJa=pat;this.v=0;this.ev('patio',pat)}else if(!pat)this.patioJa=null;
@@ -111,11 +111,11 @@ class Corrida{
    if(c.sol){this.solto(c,dt);this.encosta(c,dx,dz);continue}
    const V=c.v*AJ.KV,sx=Math.sin(c.h),cz=-Math.cos(c.h);let alvo=c.vc;const kk=Math.abs(br.em(c.via,c.via.K,c.s+c.dir*14));if(kk>.006)alvo=Math.min(alvo,Math.sqrt(7.5/kk)/AJ.KV);if(c.via.cid)alvo=Math.min(alvo,c.via.anel?34:40);
    let freio=0;for(const o of[eu,...this.carros]){if(o==c)continue;const a=o.x-c.x,b=o.z-c.z,fr=a*sx+b*cz-(c.c+o.c)/2;if(fr<-2||fr>8+V*1.5)continue;if(Math.abs(a*cz*-1+b*sx)>1.9+fr*.02)continue;const mesmo=Math.cos(o.h-c.h);if(mesmo<-.3&&o!=eu)continue;if(mesmo<.5&&mesmo>-.3&&o.id>c.id&&o!=eu)continue;freio=1;alvo=Math.min(alvo,fr<3?0:Math.max(0,o.v*mesmo)*.95)}
-   if(freio&&c.v<2){if((c.esp+=dt)>7&&!(dx*dx+dz*dz<400)){this.carros.splice(i,1);continue}}else c.esp=0;
+   if(freio&&c.v<2){if((c.esp+=dt)>(dx*dx+dz*dz<400?14:7)){this.carros.splice(i,1);continue}}else c.esp=0;
    c.v+=Math.max(-90*dt,Math.min(26*dt,alvo-c.v));c.s+=c.dir*c.v*AJ.KV*dt;
    /* fim da estrada: entra na rotatória e escolhe outra saída */
    if(c.via.anel){c.arco-=c.v*AJ.KV*dt;if(c.arco!=null&&c.arco<=0&&c.prox){const n=c.prox;c.via=n.v;c.dir=n.v.a==c.cid.id?1:-1;c.s=c.dir>0?4:n.v.L-4;c.f=n.v.faixas[c.id%n.v.faixas.length];c.vc=c.vc0||62;c.arco=null}}
-   else if(c.s<5||c.s>c.via.L-5){const cid=br.porId[c.s<5?c.via.a:c.via.b],de=cid.sai.find(s=>s.v==c.via),op=cid.sai.filter(s=>s.v!=c.via),n=op.length?op[this.R()*op.length|0]:de,a0=de.a;let arc=(a0-n.a)%(2*Math.PI);if(arc<=.05)arc+=2*Math.PI;c.cid=cid;c.prox=n;c.via=cid.aneis[0];c.s=((a0+4*Math.PI)%(2*Math.PI))*RUA1-5;c.arco=arc*RUA1-9;c.dir=-1;c.f=1.6;c.vc0=c.vc}
+   else if(c.s<5||c.s>c.via.L-5){const cid=br.porId[c.s<5?c.via.a:c.via.b],de=cid.sai.find(s=>s.v==c.via),op=cid.sai.filter(s=>s.v!=c.via&&s.v.N);if(!cid.aneis?.[0]?.N){this.carros.splice(i,1);continue}const n=op.length?op[this.R()*op.length|0]:de,a0=de.a;let arc=(a0-n.a)%(2*Math.PI);if(arc<=.05)arc+=2*Math.PI;c.cid=cid;c.prox=n;c.via=cid.aneis[0];c.s=((a0+4*Math.PI)%(2*Math.PI))*RUA1-5;c.arco=arc*RUA1-9;c.dir=-1;c.f=1.6;c.vc0=c.vc}
    br.ponto(c.via,c.s,c.f*c.dir,q);if(c.volta>0)c.volta-=dt;const k=Math.min(1,dt*(c.via.cid?4.5:14)*(c.volta>0?Math.max(.1,1-c.volta/3):1)),ox=c.x,oz=c.z;c.x+=(q.x-c.x)*k;c.z+=(q.z-c.z)*k;const bx=q.x-c.x,bz=q.z-c.z;c.y+=(q.y-c.y)*k;const hq=q.h+(c.dir<0?Math.PI:0);c.h+=volta(hq-c.h)*Math.min(1,dt*(c.via.cid?4:12));
    this.encosta(c,dx,dz);
    if(!isFinite(c.x+c.z))this.carros.splice(i,1)}
@@ -131,13 +131,13 @@ class Corrida{
   this.bater(dv/AJ.KV,cx,cy,nx,nz,c.t)}
  /* ---------- GPS ---------- */
  destino(id){this.arvore=id?this.br.rotasAte(id):null;this.alvoId=id;this.gps=null;this.rumo()}
- rumo(){const A=this.arvore;if(!A){this.gps=null;return}const br=this.br,[c,d]=br.cidadePerto(this.x,this.z);let e=this.l;if(!e||e.a>20){e=null;for(let r=60;r<1000&&!e;r*=1.9)e=br.perto(this.x,this.z,r)}
+ rumo(){const A=this.arvore;if(!A){this.gps=null;return}const br=this.br,[c,d,dr]=br.cidadePerto(this.x,this.z);let e=this.l;if(!e||e.a>20){e=null;for(let r=60;r<1000&&!e;r*=1.9)e=br.perto(this.x,this.z,r)}
   const P=[];let dist=0,txt='',km=0;const anda=(v,s,dir,fim)=>{const k=v.faixas?v.faixas.at(-1):2.5;while(P.length<70&&(fim-s)*dir>0){const q=br.ponto(v,s,k*dir);P.push([q.x,q.z,q.y]);s+=dir*9}},anel=(c,a0,a1)=>{let arc=(a0-a1)%(2*Math.PI);if(arc<=.02)arc+=2*Math.PI;for(let q=7;q<arc*RUA1-3&&P.length<70;q+=7){const a=a0-q/RUA1;P.push([c.x+Math.sin(a)*(RUA1+1.6),c.z-Math.cos(a)*(RUA1+1.6),c.y])}},patio=c=>c.patios[0];
-  let cid,a0;if(e&&e.v.rota&&!(e.v.a==A.id&&e.s<8)&&!(e.v.b==A.id&&e.s>e.v.L-8)){const v=e.v,da=e.s+A.D[v.a],db=v.L-e.s+A.D[v.b];let dir=db<da?1:-1;const ou=this.gps?.via==v&&this.gps.dir!=dir&&Math.abs(da-db)<160?this.gps.dir:dir;dir=ou;cid=br.porId[dir>0?v.b:v.a];dist=dir>0?db:da;const r=dir>0?v.L-e.s:e.s;txt=e.dir!=dir&&e.a<2&&d>RCID?'Faça o retorno':r<260?cid.id==A.id?`Entrada de ${CIDADES[cid.id].n}`:'Rotatória à frente':`Siga pela ${v.rota.via.split(' ')[0].replace(',','')}`;km=dir>0?(v.L-e.s)*v.kmM:e.s*v.kmM;anda(v,e.s+dir*8,dir,dir>0?v.L-2:2);a0=cid.sai.find(s=>s.v==v).a;this.gps={via:v,dir}}
-  else{cid=c;if(d>RCID+60){dist=d;txt='Volte para a estrada'}a0=Math.atan2(this.x-c.x,-(this.z-c.z));this.gps={via:null,dir:0};dist+=A.D[c.id]||0;if(d>RUA1+14&&d<RCID+60){const q=c.raios.reduce((m,a)=>Math.abs(volta(a-a0))<Math.abs(volta(m-a0))?a:m,c.raios[0]);for(let r=d-6;r>RUA1+4;r-=8)P.push([c.x+Math.sin(q)*r,c.z-Math.cos(q)*r,c.y]);a0=q}}
+  let cid,a0;if(e&&e.v.rota&&!(e.v.a==A.id&&e.s<8)&&!(e.v.b==A.id&&e.s>e.v.L-8)){const v=e.v,da=e.s+A.D[v.a],db=v.L-e.s+A.D[v.b];let dir=db<da?1:-1;const ou=this.gps?.via==v&&this.gps.dir!=dir&&Math.abs(da-db)<160?this.gps.dir:dir;dir=ou;cid=br.porId[dir>0?v.b:v.a];dist=dir>0?db:da;const r=dir>0?v.L-e.s:e.s;txt=e.dir!=dir&&e.a<2&&d>RCID?'Faça o retorno':r<260+cid.ex?cid.id==A.id?`Entrada de ${CIDADES[cid.id].n}`:'Rotatória à frente':`Siga pela ${viaCurta(v.rota)}`;km=dir>0?(v.L-e.s)*v.kmM:e.s*v.kmM;anda(v,e.s+dir*8,dir,dir>0?v.L-2:2);a0=cid.sai.find(s=>s.v==v).a;this.gps={via:v,dir}}
+  else{cid=c;if(d>RCID+60){dist=d;txt='Volte para a estrada'}a0=Math.atan2(this.x-c.x,-(this.z-c.z));this.gps={via:null,dir:0};dist+=A.D[c.id]||0;if(d>RUA1+14&&d<RCID+60){const q=c.raios.reduce((m,a)=>Math.abs(volta(a-a0))<Math.abs(volta(m-a0))?a:m,c.raios[0]);for(let r=dr-6;r>RUA1+4;r-=8)P.push([c.x+Math.sin(q)*r,c.z-Math.cos(q)*r,c.y]);a0=q}}
   let n=0,cc=cid;while(cc&&P.length<70&&n++<4){if(cc.id==A.id){const p=patio(cc);anel(cc,a0,p.a);P.push([cc.x+Math.sin(p.a)*67,cc.z-Math.cos(p.a)*67,cc.y],[p.x,p.z,cc.y]);if(!txt||cc==c&&d<RCID)txt='Pare no Terminal';break}const v=A.pai[cc.id];if(!v)break;const s=cc.sai.find(s=>s.v==v);if(cc==c&&d<RCID&&!this.gps.via)txt=`Saída para ${CIDADES[s.o.id].n}`;anel(cc,a0,s.a);const dir=v.a==cc.id?1:-1;anda(v,dir>0?6:v.L-6,dir,dir>0?v.L-2:2);km+=0;cc=s.o;a0=cc.sai.find(s=>s.v==v).a}
   /* quilômetros reais até o fim */
-  let u=cid?.id,g=0;while(u&&u!=A.id&&g++<70){const v=A.pai[u];if(!v)break;km+=v.rota.km;u=v.a==u?v.b:v.a}Object.assign(this.gps,{P,dist,txt,km:Math.round(km)})}
+  let u=cid?.id,g=0;while(u&&u!=A.id&&g++<250){const v=A.pai[u];if(!v)break;km+=v.rota.km;u=v.a==u?v.b:v.a}Object.assign(this.gps,{P,dist,txt,km:Math.round(km)})}
  /* motorista automático (abertura e testes): segue o GPS ou a própria via */
  piloto(o={}){const V=Math.max(4,this.v*AJ.KV),olha=Math.max(7,V*.62);let t=null;if(this.gps?.P?.length){let m=1e9,k=0;this.gps.P.forEach((p,i)=>{const d=(p[0]-this.x)**2+(p[1]-this.z)**2;if(i<14&&d<m){m=d;k=i}});for(let i=k;i<this.gps.P.length;i++){t=this.gps.P[i];if(Math.hypot(t[0]-this.x,t[1]-this.z)>olha&&Math.cos(Math.atan2(t[0]-this.x,-(t[1]-this.z))-this.h)>-.2)break}}
   else if(this.l){const e=this.l,p=this.br.ponto(e.v,e.s+e.dir*olha,(e.v.faixas.at(-1)+(o.d||0))*e.dir);t=[p.x,p.z]}if(!t)return{e:0,d:0,a:.5,f:0};
