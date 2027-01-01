@@ -4,10 +4,11 @@
 const AJ={DT:1/60,KV:.36,VOLANTE:6.5,ADER:17,GIRO:.95,RECENTRA:.55,AJUDA:.35,FREIO:95,ACEL:34,ARRASTO:13,FORA:60,VFORA:42,RE:22,HORA:.058,NPC:12};
 /* comprimento e largura dos veículos do trânsito */
 const DIM={carroA:[4.1,1.75],carroB:[4.1,1.75],carroC:[4.1,1.75],moto:[2.1,.8],caminhao:[9,2.5],boiadeiro:[9,2.5],onibus:[10.5,2.5]};
+const SUAVE=['x','z','y','h','rola','empina','desl','st','t'];
 class Corrida{
  constructor(br,mundo,ev){this.br=br;this.mundo=mundo;this.ev=ev;this.inp={e:0,d:0,a:0,f:0};this.on=false;this.pausa=false;this.calmo=false;this.ajuda=true;this.arv=new Map();this.carros=[];this.l=null;this.gps=null;this.tp=0}
  /* o: {x,z,h,carro,cor,mel,comb,saude,hora,chuva,seed,peso} */
- iniciar(o){Object.assign(this,{chuva:false,seed:7,peso:0},o);this.R=rng(this.seed);const C=this.C=CARROS[this.carro];this.veste();Object.assign(this,{v:0,st:0,inv:2,tremor:0,pulo:0,flash:0,t:0,socorro:0,fora:false,canta:false,batidas:0,multas:0,kmT:0,patio:null,patioJa:null,postoJa:null,avisoP:null,parado:0,agua:0,conf:0,ader:1,mg:1,tm:0,ta:0,rpm:.15,rv:this.h,rola:0,empina:0});
+ iniciar(o){Object.assign(this,{chuva:false,seed:7,peso:0},o);this.R=rng(this.seed);const C=this.C=CARROS[this.carro];this.veste();Object.assign(this,{v:0,st:0,inv:2,tremor:0,pulo:0,flash:0,t:0,socorro:0,fora:false,canta:false,batidas:0,multas:0,kmT:0,patio:null,patioJa:null,postoJa:null,avisoP:null,parado:0,agua:0,conf:0,ader:1,mg:1,tm:0,ta:0,rpm:.15,rv:this.h,rola:0,empina:0,desl:0,p0:null});
   this.carros.length=0;this.local();this.y=this.chao();for(let i=0;i<AJ.NPC;i++)this.nasce(true);this.on=true;this.pausa=false;this.ac=0;this.mundo?.montar(this)}
  veste(){const C=this.C=CARROS[this.carro],m=this.mel;this.vmax=C.vmax+(m.motor?12:0);this.acel=C.acel*(m.motor?1.2:1);this.res=C.res;this.comp=C.c;this.larg=C.l}
  /* põe o carro na pista mais próxima (guincho, início) */
@@ -27,11 +28,11 @@ class Corrida{
  dano(d){this.saude=Math.max(0,this.saude-d/this.res)}
  bater(d,n){if(this.inv>0)return;this.inv=1.3;this.batidas++;this.tremor=1;this.dano(d);this.conf+=8;this.ev('batida',n);this.mundo?.faiscas(this)}
  postoEm(){const e=this.l;if(!e||!e.v.postos)return null;return e.v.postos.find(p=>e.la*p.l>0&&e.s>p.s-45&&e.s<p.s+105&&Math.abs(e.la)<e.v.half+32)}
- passo(dt){
+ passo(dt){const a=this.p0||(this.p0={});for(const k of SUAVE)a[k]=this[k];for(const c of this.carros){c.ax=c.x;c.ay=c.y;c.az=c.z;c.ah=c.h}
   const I=this.inp,e=this.local(),V0=this.v;this.t+=dt;this.hora+=dt*AJ.HORA;let freia=I.f,ac=I.a,g=I.d-I.e;if(this.comb<=0||this.saude<=0)ac=0;
   const patio=this.br.cidadePerto(this.x,this.z),cid=patio[1]<RCID+40?patio[0]:null;this.cid=cid;const po=this.postoEm(),pat=cid?cid.patios.find(p=>(p.x-this.x)**2+(p.z-this.z)**2<121):null,pista=!!e&&e.a<.9,fora=!pista&&!po&&!pat&&!(cid&&patio[1]<68&&patio[1]>50);
   this.ader=(this.chuva?.78:1)*(pista?(e.v.tipo=='terra'?.86:1):fora?.72:.95);this.fora=fora&&Math.abs(this.v)>5;
-  const carga=1/(1+this.peso*.25),vr=this.v/this.vmax;
+  const carga=1/(1+this.peso*.38),vr=this.v/this.vmax;
   /* freio, e ré quando já está parado */
   this.cambio(dt,ac);
   if(this.manual&&this.mg==0){if(freia)this.v=Math.min(0,this.v+AJ.FREIO*this.ader*freia*dt);else if(ac)this.v=this.v>0?Math.max(0,this.v-AJ.FREIO*dt):Math.max(-AJ.RE,this.v-AJ.ACEL*.8*ac*dt);else this.v=Math.abs(this.v)<AJ.ARRASTO*dt?0:this.v-Math.sign(this.v)*AJ.ARRASTO*dt}
@@ -52,7 +53,7 @@ class Corrida{
   if(e&&e.pt){const lim=e.v.half+.2,f=this.local();if(f&&f.v==e.v&&Math.abs(f.la)>lim){const s=Math.sign(f.la),q=(Math.abs(f.la)-lim);this.x-=Math.cos(f.th)*q*s;this.z-=Math.sin(f.th)*q*s;if(f.px*f.psi>0){this.h-=f.psi*1.4}if(Math.abs(this.v)>35)this.bater(5,'lado');this.v*=.985}}
   this.colide();this.trafego(dt);this.itens(e,Math.abs(ds));
   this.inv=Math.max(0,this.inv-dt);this.tremor=Math.max(0,this.tremor-dt*1.9);this.pulo=Math.max(0,this.pulo-dt*3.5);this.flash=Math.max(0,this.flash-dt*4);
-  const km=Math.abs(ds)*(e&&e.a<30?e.v.kmM:1/6.3);this.kmT+=km;this.comb=Math.max(0,this.comb-km/(this.C.kml*(this.v>105?.88:1)*(1-Math.min(.3,this.peso*.08))));
+  const km=Math.abs(ds)*(e&&e.a<30?e.v.kmM:1/6.3);this.kmT+=km;this.comb=Math.max(0,this.comb-km/(this.C.kml*(this.v>105?.88:1)*(1-Math.min(.3,this.peso*.16))));
   const y=this.chao();this.y+=(y-this.y)*Math.min(1,dt*18);if(y<.05&&!(e&&e.a<1)){this.v*=1-2.5*dt;if((this.agua+=dt)>.9&&!this.socorro){this.socorro=1;this.ev('agua')}}else this.agua=0;
   /* pátios da cidade e postos da estrada: entrar devagar já para o carro */
   if(pat&&this.patioJa!=pat&&Math.abs(this.v)<55&&(pat.x-this.x)**2+(pat.z-this.z)**2<56){this.patioJa=pat;this.v=0;this.ev('patio',pat)}else if(!pat)this.patioJa=null;
@@ -112,5 +113,8 @@ class Corrida{
   const al=this.arvore&&this.gps?.P?.at(-1);if(al&&Math.hypot(al[0]-this.x,al[1]-this.z)<45&&this.gps.P.length<9)lim=Math.min(lim,24);if(Math.abs(a)>.7)lim=Math.min(lim,22);
   const sx=Math.sin(this.h),cz=-Math.cos(this.h);for(const c of this.carros){const A=c.x-this.x,B=c.z-this.z,f=A*sx+B*cz-(c.c+this.comp)/2,l=Math.abs(-A*cz+B*sx);if(f>-1&&f<10+V*1.5&&l<2.1+f*.01&&Math.cos(c.h-this.h)>-.3)lim=Math.min(lim,f<4?0:c.v*.95+Math.max(0,f-8)*.8)}
   return{e:Math.max(0,-g),d:Math.max(0,g),a:this.v<lim-1?1:0,f:this.v>lim+3?1:0}}
- quadro(dt){if(!this.on)return;if(!this.pausa){this.ac=Math.min(.12,this.ac+dt);while(this.ac>=AJ.DT&&!this.pausa){this.passo(AJ.DT);this.ac-=AJ.DT}}this.mundo?.quadro(this,this.pausa?0:dt)}
+ quadro(dt){if(!this.on)return;if(!this.pausa){this.ac=Math.min(.12,this.ac+dt);while(this.ac>=AJ.DT&&!this.pausa){this.passo(AJ.DT);this.ac-=AJ.DT}}if(this.mundo)this.entre(()=>this.mundo.quadro(this,this.pausa?0:dt))}
+ /* desenha entre o passo anterior e o atual: sem isso o carro treme em telas de 90 e 120 Hz */
+ entre(f){const a=this.p0,q=this.ac/AJ.DT,g=this._g||(this._g={});if(!a||q>1||Math.hypot(a.x-this.x,a.z-this.z)>4||Math.abs(volta(this.h-a.h))>.5){f();return}for(const k of SUAVE)g[k]=this[k];for(const k of SUAVE)this[k]=k=='h'?a.h+volta(g.h-a.h)*q:a[k]+(g[k]-a[k])*q;
+  for(const c of this.carros){c.bx=c.x;c.by=c.y;c.bz=c.z;c.bh=c.h;if(c.ax!=null){c.x=c.ax+(c.x-c.ax)*q;c.y=c.ay+(c.y-c.ay)*q;c.z=c.az+(c.z-c.az)*q;c.h=c.ah+volta(c.h-c.ah)*q}}try{f()}finally{for(const k of SUAVE)this[k]=g[k];for(const c of this.carros){c.x=c.bx;c.y=c.by;c.z=c.bz;c.h=c.bh}}}
 }

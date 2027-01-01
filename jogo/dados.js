@@ -130,13 +130,14 @@ caatinga:[['Mandacaru','Diz o povo que, quando floresce, a chuva está perto.'],
 };
 /* A frota: da lata-velha ao ônibus. vagas = encomendas; pass = passageiros; ton = toneladas; nv = nível; c,l = tamanho */
 const CARROS={
-velho:{mar:4,n:'Besouro velho',d:'Enferrujado, fraco e soltando fumaça',m:'besouro',vmax:68,acel:.5,kml:10,tanque:30,vagas:1,pass:0,ton:0,res:.7,giro:.9,freio:.7,barro:.8,c:4,l:1.6,nv:1,p:0},
-besouro:{mar:4,n:'Besouro reformado',d:'Econômico e valente, leva três pessoas',m:'besouro',vmax:118,acel:1,kml:13,tanque:45,vagas:2,pass:3,ton:0,res:1,giro:1,freio:1,barro:1,c:4,l:1.6,nv:1,p:2500},
-perua:{mar:4,n:'Perua',d:'Oito lugares para lotação',m:'perua',vmax:106,acel:.85,kml:11,tanque:52,vagas:3,pass:8,ton:0,res:1.1,giro:.95,freio:1,barro:1,c:4.3,l:1.75,nv:2,p:7500},
-picape:{mar:5,n:'Picape',d:'Uma tonelada na caçamba, encara o barro',m:'picape',vmax:128,acel:1.05,kml:9.5,tanque:65,vagas:2,pass:1,ton:1,res:1.5,giro:1,freio:1.05,barro:1.9,c:4.8,l:1.8,nv:3,p:12000},
-caminhao:{mar:6,n:'Caminhão baú',d:'Oito toneladas de carga fechada',m:'caminhao',vmax:104,acel:.62,kml:4.6,tanque:190,vagas:2,pass:0,ton:8,res:2.2,giro:.78,freio:.85,barro:1.1,c:9,l:2.4,nv:4,p:28000},
-boiadeiro:{mar:6,n:'Caminhão boiadeiro',d:'Catorze toneladas, o rei do frete',m:'boiadeiro',vmax:100,acel:.58,kml:4,tanque:230,vagas:2,pass:0,ton:14,res:2.4,giro:.75,freio:.85,barro:1.2,c:9,l:2.4,nv:5,p:45000},
-onibus:{mar:6,n:'Ônibus de viagem',d:'Quarenta e dois passageiros para levar com carinho',m:'onibus',vmax:112,acel:.66,kml:4.2,tanque:250,vagas:3,pass:42,ton:0,res:2,giro:.74,freio:.95,barro:.8,c:10.5,l:2.4,nv:6,p:60000}
+velho:{mar:4,n:'Besouro velho',d:'Enferrujado, fraco e soltando fumaça',m:'besouro',vmax:68,acel:.5,kml:10,tanque:30,lit:140,kg:120,pass:0,res:.7,giro:.9,freio:.7,barro:.8,c:4,l:1.6,nv:1,p:0},
+besouro:{mar:4,n:'Besouro reformado',d:'Econômico e valente, leva três pessoas',m:'besouro',vmax:118,acel:1,kml:13,tanque:45,lit:260,kg:200,pass:3,res:1,giro:1,freio:1,barro:1,c:4,l:1.6,nv:1,p:2500},
+minivan:{mar:5,n:'Minivan',d:'Porta-malas grande e seis lugares, a faz-tudo da estrada',m:'minivan',vmax:122,acel:.95,kml:11.5,tanque:55,lit:700,kg:420,pass:6,res:1.15,giro:1,freio:1.05,barro:.95,c:4.5,l:1.8,nv:2,p:5000},
+perua:{mar:4,n:'Perua',d:'Oito lugares para lotação',m:'perua',vmax:106,acel:.85,kml:11,tanque:52,lit:950,kg:500,pass:8,res:1.1,giro:.95,freio:1,barro:1,c:4.3,l:1.75,nv:2,p:7500},
+picape:{mar:5,n:'Picape',d:'Uma tonelada na caçamba, e encara o barro',m:'picape',vmax:128,acel:1.05,kml:9.5,tanque:65,lit:1200,kg:1000,pass:1,res:1.5,giro:1,freio:1.05,barro:1.9,c:4.8,l:1.8,nv:3,p:12000},
+caminhao:{mar:6,n:'Caminhão baú',d:'Oito toneladas de carga fechada',m:'caminhao',vmax:104,acel:.62,kml:4.6,tanque:190,lit:42000,kg:8000,pass:0,res:2.2,giro:.78,freio:.85,barro:1.1,c:9,l:2.4,nv:4,p:28000},
+boiadeiro:{mar:6,n:'Caminhão boiadeiro',d:'Catorze toneladas, o rei do frete',m:'boiadeiro',vmax:100,acel:.58,kml:4,tanque:230,lit:70000,kg:14000,pass:0,res:2.4,giro:.75,freio:.85,barro:1.2,c:9,l:2.4,nv:5,p:45000},
+onibus:{mar:6,n:'Ônibus de viagem',d:'Quarenta e dois passageiros para levar com carinho',m:'onibus',vmax:112,acel:.66,kml:4.2,tanque:250,lit:6500,kg:2500,pass:42,res:2,giro:.74,freio:.95,barro:.8,c:10.5,l:2.4,nv:6,p:60000}
 };
 /* pontos para chegar a cada nível de motorista */
 const NIVEIS=[0,0,60,170,340,580,900,1300,1800,2400,3200];
@@ -147,7 +148,7 @@ tanque:{n:'Tanque maior',d:'Cabe 40% mais gasolina',p:450},
 susp:{n:'Suspensão reforçada',d:'Buraco machuca metade',p:400},
 motor:{n:'Motor revisado',d:'Mais força e mais 12 km/h',p:650},
 farol:{n:'Farol de milha',d:'Enxerga longe à noite e na neblina',p:300},
-bagageiro:{n:'Bagageiro de teto',d:'Mais uma vaga de encomenda',p:500}
+bagageiro:{n:'Bagageiro de teto',d:'Mais 150 litros e 50 kg no teto',p:500}
 };
 const GAS=6, MULTA=130, MULTA2=195, GUINCHO=160;
 const DIAS_FASE=[[0,'Madrugada'],[6,'Manhã'],[12,'Tarde'],[18,'Noite']];

@@ -7,10 +7,9 @@ const suave=(a,b,x)=>{x=(x-a)/(b-a);return x<=0?0:x>=1?1:x*x*(3-2*x)},volta=a=>{
 /* ruído de valor em malha de 256 células, contínuo em qualquer lugar do mapa */
 const RV=(()=>{const R=rng(2024),g=new Float32Array(65536);for(let i=0;i<65536;i++)g[i]=R();return(x,y)=>{const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);const i=a&255,j=(b&255)<<8,k=(a+1)&255,l=((b+1)&255)<<8;return(g[j|i]*(1-u)+g[j|k]*u)*(1-v)+(g[l|i]*(1-u)+g[l|k]*u)*v}})();
 const FBM=(x,y,o)=>{let s=0,a=.5,t=0;for(let i=0;i<o;i++){s+=a*RV(x+i*37.3,y+i*71.7);t+=a;a*=.5;x*=2.07;y*=2.07}return s/t};
-/* rios grandes, em lon/lat aproximados, e largura em metros do jogo */
-const RIOS=[[84,[-70,-4.2],[-66,-2.7],[-63.4,-3.9],[-60.4,-3.6],[-58,-3],[-55.6,-2.1],[-54.5,-2],[-52.5,-1.5],[-51.5,-.5],[-50.2,.25],[-48.5,1]],
-[34,[-45.3,-20],[-45,-17.3],[-44.6,-15],[-43.4,-12.5],[-42.6,-10.6],[-40.9,-9.1],[-39,-8.9],[-37.6,-9.8],[-36,-10.7]],[36,[-48.4,-14],[-48.8,-10.3],[-47.7,-6.6],[-47.9,-5.2],[-49.5,-4.9],[-49.7,-3],[-49.2,-1.7],[-48.9,-.5]],
-[38,[-50.8,-19.8],[-52,-22],[-54.1,-24],[-54.9,-26],[-56,-28]],[30,[-57.7,-16],[-57.5,-19],[-58,-22.5]],[30,[-65.3,-11],[-64.2,-8.9],[-62.6,-7],[-61,-5],[-59,-3.3]]];
+/* relevo real (relevo.js): altitude em metros e desnível local de 0 a 1 */
+const DEC=t=>{const b=atob(t),a=new Uint8Array(b.length);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i);return a},RALT=DEC(RELEVO.alt),RDES=DEC(RELEVO.des);
+const noRelevo=(g,lon,lat)=>{const E=RELEVO,a=Math.max(0,Math.min(E.w-1.01,(lon-E.lon)/E.p)),b=Math.max(0,Math.min(E.h-1.01,(E.lat-lat)/E.p)),i=a|0,j=b|0,u=a-i,v=b-j,p=j*E.w+i,q=((g[p]*(1-u)+g[p+1]*u)*(1-v)+(g[p+E.w]*(1-u)+g[p+E.w+1]*u)*v)/255;return q*q};
 const AMPB={sul:16,mata:17,cerrado:9,pampa:12,litoral:8,caatinga:7,lavrado:5,amazonia:8,cocais:5,pantanal:2.5},MONTB={serra:170,coxilha:56,chapada:120,plano:9,floresta:30,inselberg:180};
 const MORRO={chapada:(x,z)=>{const a=FBM(x/420,z/420,4);return suave(.5,.56,a)*.7+suave(.6,.66,a)*.3},inselberg:(x,z)=>suave(.6,.84,FBM(x/190,z/190,3)),serra:(x,z)=>.18+Math.pow(1-Math.abs(2*FBM(x/330+9,z/330,4)-1),2.4)};
 const MORRO0=(x,z)=>.2+FBM(x/420,z/420,3)*.9;
@@ -38,7 +37,9 @@ class Brasil{
    for(const c of L){const m=this.mar(c.x,c.z);if(m>-245){const e=40,gx=this.mar(c.x+e,c.z)-this.mar(c.x-e,c.z),gz=this.mar(c.x,c.z+e)-this.mar(c.x,c.z-e),g=Math.hypot(gx,gz)||1,k=Math.min(60,m+245)*.6;c.x-=gx/g*k;c.z-=gz/g*k}}}}
  cidadePerto(x,z){let m=1e9,r=null;for(const c of this.cid){const d=(c.x-x)**2+(c.z-z)**2;if(d<m){m=d;r=c}}return[r,Math.sqrt(m)]}
  /* rio = distância até a margem (negativo dentro d'água) */
- rios(){this.gRio=new Float32Array(this.W*this.H).fill(1e4);for(const[w,...P]of RIOS)this.rio(w,P.map(p=>this.XZ(...p)),.16)}
+ rios(){this.gRio=new Float32Array(this.W*this.H).fill(1e4);for(const[w,...P]of RIOS)this.rio(w,P.map(p=>this.XZ(...p)),.1)}
+ altitude(x,z){return 2600*noRelevo(RALT,x/GRAU_X+LON0,LAT0-z/GRAU_Z)}
+ desnivel(x,z){return noRelevo(RDES,x/GRAU_X+LON0,LAT0-z/GRAU_Z)}
  rio(w,P,tort){for(let n=0;n<3;n++){const Q=[P[0]];for(let i=0;i+1<P.length;i++){const[a,b]=P[i],[c,d]=P[i+1],l=Math.hypot(c-a,d-b),k=(RV(a*.013+n*9,b*.013)-.5)*2*tort;if(l>90)Q.push([(a+c)/2-(d-b)*k,(b+d)/2+(c-a)*k]);Q.push(P[i+1])}P=Q}
   const g=this.gRio,W=this.W,F=6;for(let i=0;i+1<P.length;i++){const[a,b]=P[i],[c,d]=P[i+1],ux=c-a,uz=d-b,l2=ux*ux+uz*uz||1,i0=Math.floor((Math.min(a,c)-this.x0-w)/CEL)-F,i1=Math.ceil((Math.max(a,c)-this.x0+w)/CEL)+F,j0=Math.floor((Math.min(b,d)-this.z0-w)/CEL)-F,j1=Math.ceil((Math.max(b,d)-this.z0+w)/CEL)+F;
    for(let j=Math.max(0,j0);j<=Math.min(this.H-1,j1);j++)for(let k=Math.max(0,i0);k<=Math.min(W-1,i1);k++){const x=this.x0+(k+.5)*CEL,z=this.z0+(j+.5)*CEL,t=Math.max(0,Math.min(1,((x-a)*ux+(z-b)*uz)/l2)),e=Math.hypot(x-a-ux*t,z-b-uz*t)-w/2;if(e<g[j*W+k])g[j*W+k]=e}}}
@@ -87,15 +88,16 @@ class Brasil{
  mescla(x,z){const a=(x-this.x0)/CG-.5+(RV(x/46,z/46)-.5)*.5,b=(z-this.z0)/CG-.5+(RV(x/46+50,z/46)-.5)*.5,w=this.GW,i=Math.max(0,Math.min(w-2,Math.floor(a))),j=Math.max(0,Math.min(this.GH-2,Math.floor(b))),u=Math.max(0,Math.min(1,a-i)),v=Math.max(0,Math.min(1,b-j)),p=j*w+i,L=[];for(let k=0;k<this.pb.length;k++){const g=this.pb[k],q=(g[p]*(1-u)+g[p+1]*u)*(1-v)+(g[p+w]*(1-u)+g[p+w+1]*u)*v;if(q>.03)L.push([this.biomas[k],q])}let t=0;for(const l of L)t+=l[1];for(const l of L)l[1]/=t;return L}
  bioma(x,z){let m=0,r='cerrado';for(const[b,p]of this.mescla(x,z))if(p>m){m=p;r=b}return r}
  /* ---------- relevo ---------- */
- baseLivre(x,z,L){let A=0;for(const[b,p]of L)A+=SERRA[b]*p;let h=4.2+31*A*A**.3*Math.max(0,FBM(x/560,z/560,2)-.2);const m=this.mar(x,z);if(m>-420)h=3.5+(h-3.5)*suave(0,420,-m);const r=this.le(this.gRio,x,z);if(r<240)h=4.4+(h-4.4)*suave(0,240,r);return h}
- alturaCid(){for(const c of this.cid)c.y=Math.min(9,this.baseLivre(c.x,c.z,this.mescla(c.x,c.z)))}
+ baseLivre(x,z,L){let A=0;for(const[b,p]of L)A+=SERRA[b]*p;const al=this.altitude(x,z);let h=4.2+19*Math.pow(Math.min(1,al/1150),.8)+(8+14*A)*(.35+1.1*Math.min(1,this.desnivel(x,z)*1.6))*Math.max(0,FBM(x/560,z/560,2)-.2);const m=this.mar(x,z);if(m>-420)h=3.5+(h-3.5)*suave(0,420,-m);const r=this.le(this.gRio,x,z);if(r<240)h=4.4+(h-4.4)*suave(0,240,r);return h}
+ alturaCid(){for(const c of this.cid)c.y=Math.min(17,this.baseLivre(c.x,c.z,this.mescla(c.x,c.z)))}
  base(x,z,L,C){const[c,d]=C||this.cidadePerto(x,z);if(d<RCID+10)return c.y;const h=this.baseLivre(x,z,L||this.mescla(x,z));return d<430?c.y+(h-c.y)*suave(RCID+10,430,d):h}
  nivela(v){const Y=v.Y;for(let i=0;i<v.N;i++){Y[i]=this.base(v.X[i],v.Z[i]);if(!v.cid){const[,d]=this.cidadePerto(v.X[i],v.Z[i]);v.pt[i]=d>RCID+45&&(this.le(this.gRio,v.X[i],v.Z[i])<15||this.mar(v.X[i],v.Z[i])>-16)?1:0}}
   if(v.cid)return;const o=Y.slice();for(let i=6;i<v.N-6;i++){let s=0;for(let k=-6;k<=6;k++)s+=o[i+k];Y[i]=s/13}for(let i=4;i<v.N-4;i++)if(v.pt[i]==0&&v.pt[i-3]==1&&v.pt[i+3]==1)v.pt[i]=1}
  lago(x,z){const C=420,i=Math.floor(x/C),j=Math.floor(z/C);let r=null;for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++){const k=a*4096+b;let l=this.lagos.get(k);if(l===undefined){const R=rng((a*7919+b*104729)>>>0);const X=(a+.2+R()*.6)*C,Z=(b+.2+R()*.6)*C,q=18+R()*26;l=null;if(X>this.x0+200&&Z>this.z0+200){const bi=this.bioma(X,Z),pr={pantanal:.95,amazonia:.6,lavrado:.55,cocais:.5,litoral:.45,pampa:.5}[bi]||.3,e=this.le(this.gEst,X,Z),[,d]=this.cidadePerto(X,Z);if(R()<pr&&e>q*1.5+34&&d>360+q&&this.mar(X,Z)<-150&&this.baseLivre(X,Z,this.mescla(X,Z))<(bi=='pantanal'?12:10))l={x:X,z:Z,r:q}}this.lagos.set(k,l)}if(l){const e=Math.hypot(x-l.x,z-l.z)/l.r;if(e<2&&(!r||e<r[0]))r=[e,l]}}return r}
  /* altura do chão; inf recebe o que foi calculado no caminho */
  alt(x,z,inf={}){const L=inf.L=this.mescla(x,z),C=this.cidadePerto(x,z),dc=inf.dc=C[1],ge=inf.ge=this.le(this.gEst,x,z);let h=this.base(x,z,L,C),a=60;const e=ge<115?this.perto(x,z,56):null;inf.e=e;if(e){a=e.a;h=e.y+(h-e.y)*suave(1,30,a)}inf.a=a;
-  const fc=suave(RCID-15,RCID+60,dc),f=suave(4.5,48,a)*fc;if(f>0){const d=(FBM(x/105,z/105,3)-.42)*1.9*f;for(const[b,p]of L)h+=d*AMPB[b]*p;const far=suave(85,480,ge)*fc;if(far>0)for(const[b,p]of L){const t=BIOMAS[b].forma;h+=(MORRO[t]||MORRO0)(x,z)*MONTB[t]*p*far}}
+  const fc=suave(RCID-15,RCID+60,dc),f=suave(4.5,48,a)*fc;if(f>0){const ds=this.desnivel(x,z),d=(FBM(x/105,z/105,3)-.42)*1.9*f*(.55+1.1*Math.min(1,ds*1.8));for(const[b,p]of L)h+=d*AMPB[b]*p;const far=suave(85,480,ge)*fc;/* as montanhas ficam onde elas existem de verdade: o desnível real regula a altura das serras */
+   if(far>0){const q=Math.min(1,.16+ds*1.9);for(const[b,p]of L){const t=BIOMAS[b].forma;h+=(MORRO[t]||MORRO0)(x,z)*MONTB[t]*p*far*q}const e=Math.max(0,ds-.22);if(e>0)h+=Math.pow(1-Math.abs(2*FBM(x/330+9,z/330,4)-1),2.4)*200*Math.min(1,e*1.5)*far}}
   if(a<4.5)h-=.24;const pt=e&&e.pt;
   const m=inf.m=this.mar(x,z)+(RV(x/30,z/30)-.5)*16;if(m>-50&&fc>0){const k=suave(-50,58,m)*fc*(pt?1:suave(6,40,a));h=h*(1-k)-6*k}
   let r=this.le(this.gRio,x,z);if(r<40){r+=(RV(x/17,z/17)-.5)*7;const k=(1-suave(-5,15,r))*fc*(pt||a>60?1:suave(3,26,a));h=h*(1-k)-3.2*k}inf.r=r;
