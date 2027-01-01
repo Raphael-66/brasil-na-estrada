@@ -15,11 +15,12 @@ const Som={ligado:true,radio:true,ctx:null,
    this.vg=c.createGain();this.vg.gain.value=0;const v=c.createBufferSource();v.buffer=b;v.loop=true;const vf=c.createBiquadFilter();vf.type='bandpass';vf.frequency.value=700;vf.Q.value=.5;v.connect(vf);vf.connect(this.vg);this.vg.connect(this.m);v.start();
    setInterval(()=>this.agenda(),60)}catch(e){this.ctx=null}},
  liga(v){this.ligado=v;if(this.ctx)this.m.gain.setTargetAtTime(v?.7:0,this.ctx.currentTime,.05)},
- motor(v,ac,on){if(!this.ctx)return;const t=this.ctx.currentTime,mar=v<28?v/28:v<58?(v-20)/38:v<90?(v-45)/45:(v-60)/70,hz=42+Math.min(1.1,mar)*62;this.o1.frequency.setTargetAtTime(hz,t,.06);this.o2.frequency.setTargetAtTime(hz*.5,t,.06);this.mf.frequency.setTargetAtTime(220+ac*260+v*3,t,.08);this.mg.gain.setTargetAtTime(on?.075+ac*.035:0,t,.08);this.vg.gain.setTargetAtTime(on?Math.min(.06,v*.0005):0,t,.1)},
+ motor(v,ac,on,rpm){if(!this.ctx)return;const t=this.ctx.currentTime,mar=rpm??v/120,hz=42+Math.min(1.1,mar)*62;this.o1.frequency.setTargetAtTime(hz,t,.06);this.o2.frequency.setTargetAtTime(hz*.5,t,.06);this.mf.frequency.setTargetAtTime(220+ac*260+v*3,t,.08);this.mg.gain.setTargetAtTime(on?.075+ac*.035:0,t,.08);this.vg.gain.setTargetAtTime(on?Math.min(.06,v*.0005):0,t,.1)},
  nota(f,t,d,tipo='triangle',vol=.1,dest){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(dest||this.m);o.start(t);o.stop(t+d+.02);return o},
  chiado(t,d,f,vol,dest,q=1,tp='bandpass'){const c=this.ctx,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=this.ru;b.type=tp;b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b);b.connect(g);g.connect(dest||this.m);s.start(t,Math.random()*.5,d+.02)},
  fx(n){if(!this.ctx||!this.ligado)return;const t=this.ctx.currentTime+.01,N=(...a)=>this.nota(...a);
   if(n=='clique')N(520,t,.07,'triangle',.08);
+  if(n=='marcha'){this.chiado(t,.05,420,.22);N(150,t,.07,'sine',.16)}
   if(n=='foto'){this.chiado(t,.05,3500,.25);this.chiado(t+.08,.07,2400,.2);N(880,t+.1,.2,'triangle',.1);N(1320,t+.18,.3,'triangle',.09)}
   if(n=='dinheiro'){N(988,t,.12,'square',.05);N(1319,t+.09,.3,'square',.05)}
   if(n=='buraco'){const o=N(95,t,.2,'sine',.5);o.frequency.exponentialRampToValueAtTime(38,t+.16);this.chiado(t,.1,300,.3)}

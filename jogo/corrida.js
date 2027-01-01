@@ -7,11 +7,19 @@ const DIM={carroA:[4.1,1.75],carroB:[4.1,1.75],carroC:[4.1,1.75],moto:[2.1,.8],c
 class Corrida{
  constructor(br,mundo,ev){this.br=br;this.mundo=mundo;this.ev=ev;this.inp={e:0,d:0,a:0,f:0};this.on=false;this.pausa=false;this.calmo=false;this.ajuda=true;this.arv=new Map();this.carros=[];this.l=null;this.gps=null;this.tp=0}
  /* o: {x,z,h,carro,cor,mel,comb,saude,hora,chuva,seed,peso} */
- iniciar(o){Object.assign(this,{chuva:false,seed:7,peso:0},o);this.R=rng(this.seed);const C=this.C=CARROS[this.carro];this.veste();Object.assign(this,{v:0,st:0,inv:2,tremor:0,pulo:0,flash:0,t:0,socorro:0,fora:false,canta:false,batidas:0,multas:0,kmT:0,patio:null,patioJa:null,postoJa:null,avisoP:null,parado:0,agua:0,conf:0,ader:1});
+ iniciar(o){Object.assign(this,{chuva:false,seed:7,peso:0},o);this.R=rng(this.seed);const C=this.C=CARROS[this.carro];this.veste();Object.assign(this,{v:0,st:0,inv:2,tremor:0,pulo:0,flash:0,t:0,socorro:0,fora:false,canta:false,batidas:0,multas:0,kmT:0,patio:null,patioJa:null,postoJa:null,avisoP:null,parado:0,agua:0,conf:0,ader:1,mg:1,tm:0,ta:0,rpm:.15,rv:this.h,rola:0,empina:0});
   this.carros.length=0;this.local();this.y=this.chao();for(let i=0;i<AJ.NPC;i++)this.nasce(true);this.on=true;this.pausa=false;this.ac=0;this.mundo?.montar(this)}
  veste(){const C=this.C=CARROS[this.carro],m=this.mel;this.vmax=C.vmax+(m.motor?12:0);this.acel=C.acel*(m.motor?1.2:1);this.res=C.res;this.comp=C.c;this.larg=C.l}
  /* põe o carro na pista mais próxima (guincho, início) */
- naPista(x=this.x,z=this.z){let e=null;for(let r=60;r<900&&!e;r*=1.9)e=this.br.perto(x,z,r);if(!e)return;const d=e.v.anel||(this.gps?.via==e.v?this.gps.dir:1)<0?-1:1,p=this.br.ponto(e.v,e.s,d*(e.v.anel?2:e.v.faixas.at(-1)));this.x=p.x;this.z=p.z;this.h=p.h+(d<0?Math.PI:0);this.v=0;this.st=0;this.inv=2;this.agua=0;this.local();this.y=this.chao()}
+ naPista(x=this.x,z=this.z){let e=null;for(let r=60;r<900&&!e;r*=1.9)e=this.br.perto(x,z,r);if(!e)return;const d=e.v.anel||(this.gps?.via==e.v?this.gps.dir:1)<0?-1:1,p=this.br.ponto(e.v,e.s,d*(e.v.anel?2:e.v.faixas.at(-1)));this.x=p.x;this.z=p.z;this.h=p.h+(d<0?Math.PI:0);this.v=0;this.st=0;this.rv=this.h;this.mg=1;this.inv=2;this.agua=0;this.local();this.y=this.chao()}
+ /* ---------- câmbio ---------- */
+ topo(g){const n=this.C.mar;return this.vmax*(g>=n?1.07:Math.pow(g/n,1.12))}
+ ideal(v){let g=1;while(g<this.C.mar&&v>this.topo(g)*.92)g++;return g}
+ /* d: +1 sobe, -1 desce; ré só com o carro quase parado */
+ marcha(d){const g=this.mg+d;if(g<0||g>this.C.mar)return false;if((g==0||this.mg==0)&&Math.abs(this.v)>6)return false;this.mg=g;this.tm=.2;this.ev('marcha');return true}
+ cambio(dt,ac){this.tm=Math.max(0,this.tm-dt);const v=Math.abs(this.v);if(!this.manual){if(this.v<-.5)this.mg=0;else{if(this.mg<1)this.mg=1;this.ta-=dt;const r=v/this.topo(this.mg);if(this.ta<0&&this.mg<this.C.mar&&r>(ac>.6?.92:.72)){this.mg++;this.tm=.22;this.ta=.6;this.ev('marcha')}else if(this.ta<0&&this.mg>1&&v<this.topo(this.mg-1)*.6){this.mg--;this.ta=.35}}}const r=this.mg?v/this.topo(this.mg):v/AJ.RE;this.rpm+=(Math.min(1.12,Math.max(.14+ac*.1*(v<4),r))-this.rpm)*Math.min(1,dt*11)}
+ /* força do motor conforme a marcha */
+ forca(){if(!this.manual)return this.tm>0?.3:1;if(this.tm>0)return .15;const v=Math.abs(this.v),r=v/this.topo(this.mg||1),i=this.ideal(v);return this.mg>i?Math.pow(.62,this.mg-i):r>.92?Math.max(0,(1.03-r)/.11):1.1}
  /* em que via o carro está e de que lado */
  local(){const e=this.br.perto(this.x,this.z,30,this.l?.v.id??-1);this.l=e;if(e){const c=Math.cos(this.h-e.th);e.dir=c>=0?1:-1;e.px=e.la*e.dir;e.psi=volta(this.h-e.th-(c<0?Math.PI:0));e.k=this.br.em(e.v,e.v.K,e.s)*e.dir;this.limite=e.v.limite}return e}
  chao(){const e=this.l;if(e&&e.a<1.2)return e.y+.03;const h=this.mundo?.altura(this.x,this.z)??this.br.alt(this.x,this.z);return e&&e.a<4?h+(e.y-h)*(1-(e.a-1.2)/2.8):h}
@@ -25,14 +33,21 @@ class Corrida{
   this.ader=(this.chuva?.78:1)*(pista?(e.v.tipo=='terra'?.86:1):fora?.72:.95);this.fora=fora&&Math.abs(this.v)>5;
   const carga=1/(1+this.peso*.25),vr=this.v/this.vmax;
   /* freio, e ré quando já está parado */
-  if(freia){if(this.v>1){this.v=Math.max(0,this.v-AJ.FREIO*this.ader*(this.C.freio||1)*freia*dt);this.parado=0}else if((this.parado+=dt)>.28)this.v=Math.max(-AJ.RE,this.v-AJ.ACEL*.8*dt)}
-  else if(ac){this.parado=0;this.v+=(this.v<0?AJ.FREIO*.7:AJ.ACEL*this.acel*carga*(1-Math.pow(Math.max(0,vr),2.2)))*ac*dt}else{this.parado=0;const q=AJ.ARRASTO*dt;this.v=Math.abs(this.v)<q?0:this.v-Math.sign(this.v)*q}
+  this.cambio(dt,ac);
+  if(this.manual&&this.mg==0){if(freia)this.v=Math.min(0,this.v+AJ.FREIO*this.ader*freia*dt);else if(ac)this.v=this.v>0?Math.max(0,this.v-AJ.FREIO*dt):Math.max(-AJ.RE,this.v-AJ.ACEL*.8*ac*dt);else this.v=Math.abs(this.v)<AJ.ARRASTO*dt?0:this.v-Math.sign(this.v)*AJ.ARRASTO*dt}
+  else if(freia){if(this.v>1){this.v=Math.max(0,this.v-AJ.FREIO*this.ader*(this.C.freio||1)*freia*dt);this.parado=0}else if(this.manual)this.v=this.v>0?0:Math.min(0,this.v+AJ.FREIO*dt);else if((this.parado+=dt)>.28)this.v=Math.max(-AJ.RE,this.v-AJ.ACEL*.8*dt)}
+  else if(ac){this.parado=0;this.v+=(this.v<0?AJ.FREIO*.7:AJ.ACEL*this.acel*carga*this.forca()*(1-Math.pow(Math.max(0,vr),2.2)))*ac*dt}else{this.parado=0;const q=AJ.ARRASTO*(this.manual?.55+this.rpm*.9:1)*dt;this.v=Math.abs(this.v)<q?0:this.v-Math.sign(this.v)*q}
+  /* marcha curta demais segura o carro: freio-motor */
+  if(this.manual&&this.mg){const e=this.v-this.topo(this.mg);if(e>0)this.v-=Math.min(e,(26+e*.9)*dt)}
   const vf=AJ.VFORA*(this.C.barro||1);if(fora&&this.v>vf){this.v-=AJ.FORA*dt;this.tremor=Math.max(this.tremor,.2)}this.v=Math.min(this.vmax,this.v);
-  const V=this.v*AJ.KV,gm=this.giroMax();this.st+=(g-this.st)*Math.min(1,AJ.VOLANTE*dt);let w=this.st*gm*(this.v<0?-1:1);
+  const V=this.v*AJ.KV,gm=this.giroMax();this.st+=(g-this.st)*Math.min(1,(I.ana?13:AJ.VOLANTE)*(.55+.45*this.C.giro)*dt);let w=this.st*gm*(this.v<0?-1:1);
   /* na estrada, o volante volta sozinho e a ajuda faz parte da curva */
   if(pista&&!e.v.cid&&this.v>18&&Math.abs(e.psi)<.6){if(this.ajuda)w+=e.k*V*AJ.AJUDA;w-=AJ.RECENTRA*e.psi}
-  this.h+=w*dt;this.conf+=Math.max(0,Math.abs(w*V)-9)*dt*.25+Math.max(0,(V0-this.v)/dt-70)*dt*.05;this.canta=Math.abs(this.st)>.93&&this.v>88&&!fora;
-  const ds=V*dt;this.x+=Math.sin(this.h)*ds;this.z-=Math.cos(this.h)*ds;
+  this.h+=w*dt;this.conf+=Math.max(0,Math.abs(w*V)-9)*dt*.25+Math.max(0,(V0-this.v)/dt-70)*dt*.05;this.canta=this.v>30&&!fora&&(Math.abs(volta(this.h-this.rv))>.13||Math.abs(this.st)>.93&&this.v>88);
+  /* o carro tem peso: a trajetória demora um pouco a seguir o bico, mais ainda no barro, na chuva e freando em curva */
+  const gr=this.ader*(freia>.6&&Math.abs(this.v)>45&&Math.abs(this.st)>.5?.45:1)*this.C.giro;this.desl=volta(this.h-this.rv);this.rv+=this.desl*Math.min(1,(Math.abs(this.v)<14||this.v<0?30:3+11*gr*gr)*dt);if(Math.abs(this.desl)>.5)this.rv=this.h-Math.sign(this.desl)*.5;
+  const ai=(this.v-V0)*AJ.KV/dt;this.rola+=(Math.max(-1,Math.min(1,w*V/15))-this.rola)*Math.min(1,dt*5);this.empina+=(Math.max(-1,Math.min(1,ai/22))-this.empina)*Math.min(1,dt*6);
+  const ds=V*dt;this.x+=Math.sin(this.rv)*ds;this.z-=Math.cos(this.rv)*ds;
   /* guarda-corpo das pontes */
   if(e&&e.pt){const lim=e.v.half+.2,f=this.local();if(f&&f.v==e.v&&Math.abs(f.la)>lim){const s=Math.sign(f.la),q=(Math.abs(f.la)-lim);this.x-=Math.cos(f.th)*q*s;this.z-=Math.sin(f.th)*q*s;if(f.px*f.psi>0){this.h-=f.psi*1.4}if(Math.abs(this.v)>35)this.bater(5,'lado');this.v*=.985}}
   this.colide();this.trafego(dt);this.itens(e,Math.abs(ds));

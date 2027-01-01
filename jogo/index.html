@@ -31,8 +31,12 @@
 </main>
 <div id="hud" hidden><div class="hE"><div class="placa"><b id="hTxt"></b><span id="hDest"></span><span id="hPrazo" hidden></span></div><canvas id="mini" role="img" aria-label="Mapa da região"></canvas></div>
 <div class="hD"><div class="par"><button id="hMapa">Mapa</button><button id="pausa">Pausar</button></div><div class="med2"><b id="hDin"></b><span id="hHora"></span><span id="hNv"></span><div class="barra verde"><i id="hXp"></i></div>Tanque<div class="barra"><i id="hComb"></i></div>Veículo<div class="barra azul"><i id="hSau"></i></div></div></div>
-<div id="toques" hidden><button data-k="e" aria-label="Virar à esquerda"><svg viewBox="0 0 24 24"><path d="M15 3 5 12l10 9z"/></svg></button><button data-k="d" aria-label="Virar à direita"><svg viewBox="0 0 24 24"><path d="M9 3l10 9-10 9z"/></svg></button><button data-k="f">Freio<small>e ré</small></button><button data-k="a">Pisar</button></div>
-<div class="hV"><div class="lim" aria-label="Limite de velocidade" id="hLim"></div><div class="vel" id="hVelC"><b id="hVel">0</b><span id="hUni">km/h</span></div></div></div>
+<div id="toques" hidden><button data-k="e" class="seta" aria-label="Virar à esquerda"><svg viewBox="0 0 24 24"><path d="M15 3 5 12l10 9z"/></svg></button><button data-k="d" class="seta" aria-label="Virar à direita"><svg viewBox="0 0 24 24"><path d="M9 3l10 9-10 9z"/></svg></button>
+<div id="volante" aria-label="Volante: arraste girando" role="img"><svg viewBox="-80 -80 160 160"><circle r="66" class="aro"/><circle r="66" class="aro2"/><path class="raio" d="M-60 -4Q-30 -14 -20 -8L20 -8Q30 -14 60 -4L60 10Q30 8 18 20L8 62L-8 62L-18 20Q-30 8 -60 10Z"/><circle r="17" class="miolo"/><path class="marca" d="M-6 -76h12v20h-12z"/></svg></div>
+<div id="analogico" aria-label="Analógico: arraste para os lados" role="img"><i></i><b></b></div>
+<div id="alavanca"><button data-m="-1" aria-label="Reduzir a marcha">Marcha<b>&minus;</b></button><button data-m="1" aria-label="Subir a marcha">Marcha<b>+</b></button></div>
+<button data-k="f" class="pedal"><i></i><span>Freio</span></button><button data-k="a" class="pedal"><i></i><span>Pisar</span></button></div>
+<div class="hV"><div class="lim" aria-label="Limite de velocidade" id="hLim"></div><div class="vel" id="hVelC"><div class="giro"><em id="hMar">1</em><div class="conta"><i id="hRpm"></i></div></div><b id="hVel">0</b><span id="hUni">km/h</span></div></div></div>
 <div id="carga" hidden><div class="placa">Abrindo a estrada</div></div>
 <div id="aviso" role="status" hidden></div>
 <div id="janela" role="dialog" aria-modal="true" aria-labelledby="jTit" hidden><div><div id="jCab" class="placa"><h2 id="jTit"></h2></div><div id="jTxt"></div><div id="jAc"></div></div></div>
