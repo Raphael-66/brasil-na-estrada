@@ -81,7 +81,8 @@ pinheirinho(F){}
 };
 /* ---------- veículos (frente = -z) ---------- */
 /* roda: pneu, aro e calota com raios, para dar para ver girando. No carro do jogador ela sai separada (F.rodas) */
-function roda3(F,x,y,z,r,w){const R=r>.45;F.cil('borracha','#1b1c1e',r,r,w,[x,y,z],[0,0,1.5708],16);F.cil('fosco','#4a4f54',r*.66,r*.66,w+.014,[x,y,z],[0,0,1.5708],14);F.cil('cromo',R?'#d8dcde':'#cfd4d8',r*.3,r*.24,w+(R?.09:.06),[x,y,z],[0,0,1.5708],10);for(let i=0;i<5;i++){const a=i/5*6.283;F.box('cromo','#c5cacf',w+.03,r*.4,r*.17,[x,y+Math.cos(a)*r*.42,z+Math.sin(a)*r*.42],[a,0,0])}}
+const ARO=[['#4a4f54','#cfd4d8','#c5cacf'],['#9aa3aa','#f2f5f6','#e3e8ea'],['#5a4a22','#f0c64a','#e0ae2c'],['#17191b','#2b2e31','#26292c']];
+function roda3(F,x,y,z,r,w,est=0){const R=r>.45,A=ARO[est]||ARO[0];F.cil('borracha','#1b1c1e',r,r,w,[x,y,z],[0,0,1.5708],16);F.cil('fosco',A[0],r*.66,r*.66,w+.014,[x,y,z],[0,0,1.5708],14);F.cil('cromo',A[1],r*.3,r*.24,w+(R?.09:.06),[x,y,z],[0,0,1.5708],10);for(let i=0;i<5;i++){const a=i/5*6.283;F.box('cromo',A[2],w+.03,r*.4,r*.17,[x,y+Math.cos(a)*r*.42,z+Math.sin(a)*r*.42],[a,0,0])}}
 function pneu3(F,x,z,r=.33,w=.22){if(F.rodas)F.rodas.push([x,z,r,w]);else roda3(F,x,r,z,r,w)}
 const placaTras=(F,y,z,s=1)=>{F.box('fosco','#f6f6f2',.5,.17,.03,[0,y,z]);F.box('fosco','#2447a0',.5,.045,.034,[0,y+.065,z])};
 const VEIC={

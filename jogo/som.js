@@ -25,6 +25,8 @@ const Som={ligado:true,radio:true,ctx:null,
   if(n=='dinheiro'){N(988,t,.12,'square',.05);N(1319,t+.09,.3,'square',.05)}
   if(n=='buraco'){const o=N(95,t,.2,'sine',.5);o.frequency.exponentialRampToValueAtTime(38,t+.16);this.chiado(t,.1,300,.3)}
   if(n=='batida'){const o=N(130,t,.35,'sawtooth',.3);o.frequency.exponentialRampToValueAtTime(32,t+.3);this.chiado(t,.45,900,.6,0,.4);this.chiado(t+.1,.5,3200,.2)}
+  if(n=='cantada')this.chiado(t,.9,1500,.3,0,3);
+  if(n=='agua')this.chiado(t,.5,1100,.45,0,.5);
   if(n=='multa'){N(660,t,.16,'square',.06);N(440,t+.17,.3,'square',.06)}
   if(n=='buzina'){N(392,t,.4,'sawtooth',.09);N(494,t,.4,'sawtooth',.09)}
   if(n=='chegada')[523,659,784,1047,784,1047].forEach((f,i)=>N(f,t+i*.12,.35,'triangle',.13));

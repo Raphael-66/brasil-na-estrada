@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Brasil na Estrada</title>
-<meta name="claude:search" content="Jogo de dirigir pelo Brasil em mundo aberto, com 3D low poly. A pessoa começa com um carro velho, faz trabalhos de viagem com encomendas, passageiros e cargas, ganha dinheiro e nível e compra veículos melhores, até o caminhão e o ônibus. Tem 63 cidades, GPS com minimapa, postos, oficina, passaporte das 27 capitais e álbum de bichos e plantas.">
+<meta name="claude:search" content="Jogo de dirigir pelo Brasil em mundo aberto, com 3D low poly. A pessoa começa com um carro velho, faz trabalhos de viagem com encomendas, passageiros e cargas, ganha dinheiro e nível e compra veículos melhores, até o caminhão e o ônibus. Tem 63 cidades, GPS com minimapa, postos, oficina com mapa do carro e catálogo de peças por veículo, batidas que estragam peça por peça, chuva que derrapa, passaporte das 27 capitais e álbum de bichos e plantas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="estilo.css"></head>
 <body data-tela="titulo">
@@ -17,10 +17,11 @@
 <div class="faixaR"><b id="cDin"></b><span id="cNiv"></span><span id="cDia"></span><span id="cCap"></span></div>
 <div id="abas" role="group" aria-label="O que fazer na cidade"><button data-a="trab">Trabalhos</button><button data-a="ofi">Oficina</button><button data-a="vei">Veículos</button><button data-a="des">Cidade</button></div>
 <div class="grade duas" data-aba="trab"><div class="bloco"><h3>Trabalhos no terminal</h3><ul class="lista" id="ofertas"></ul></div><div class="bloco"><h3>No seu veículo</h3><p class="sub" id="cargaN"></p><ul class="cabe" id="vagas"></ul><ul class="lista" id="levando"></ul></div></div>
-<div class="grade duas" data-aba="ofi" hidden><div class="bloco"><h3 id="ofiN"></h3>
+<div class="grade duas" data-aba="ofi" hidden><div class="bloco" id="carroP"></div><div class="bloco"><h3 id="ofiN"></h3>
 <div class="med"><span class="n">Combustível</span><small id="tComb"></small><div id="bComb" style="grid-column:1/-1"></div><button id="abastece"></button></div>
-<div class="med"><span class="n">Estado</span><small id="tSaude"></small><div id="bSaude" style="grid-column:1/-1"></div><button id="conserta"></button></div>
-<h3>Pintura por R$ 120</h3><div id="pintura"></div></div><div class="bloco"><h3>Melhorias</h3><ul class="lista" id="oficina"></ul></div></div>
+<div class="med"><span class="n">Estado geral</span><small id="tSaude"></small><div id="bSaude" style="grid-column:1/-1"></div><button id="conserta"></button></div>
+<div class="med"><span class="n">Seguro</span><small id="tSeg"></small><button id="seguro" class="claro"></button></div>
+<h3>Pintura por R$ 120</h3><div id="pintura"></div><h3>Estoque de peças</h3><ul class="lista" id="estoque"></ul></div></div>
 <div class="grade uma" data-aba="vei" hidden><div id="frota"></div></div>
 <div class="grade uma" data-aba="des" hidden><div class="bloco"><h3>Na cidade</h3><button class="opc" id="come"></button><button class="opc" id="dorme"></button><button class="opc" id="bico"></button><div id="balsas"></div></div></div>
 <nav class="rodape"><button id="cTitulo">Sair</button><button id="cOpc">Opções</button><button id="cDiario">Diário</button><button id="cMapa">Mapa</button><button id="cIr" class="vai"></button></nav></section>
@@ -40,5 +41,5 @@
 <div id="carga" hidden><div class="placa">Abrindo a estrada</div></div>
 <div id="aviso" role="status" hidden></div>
 <div id="janela" role="dialog" aria-modal="true" aria-labelledby="jTit" hidden><div><div id="jCab" class="placa"><h2 id="jTit"></h2></div><div id="jTxt"></div><div id="jAc"></div></div></div>
-<script src="mapa-dados.js"></script><script src="dados.js"></script><script src="arte.js"></script><script src="relevo.js"></script><script src="brasil.js"></script><script src="three.min.js"></script><script src="modelos.js"></script><script src="mundo.js"></script><script src="corrida.js"></script><script src="som.js"></script><script src="jogo.js"></script>
+<script src="mapa-dados.js"></script><script src="dados.js"></script><script src="pecas.js"></script><script src="arte.js"></script><script src="relevo.js"></script><script src="brasil.js"></script><script src="three.min.js"></script><script src="modelos.js"></script><script src="mundo.js"></script><script src="corrida.js"></script><script src="som.js"></script><script src="jogo.js"></script>
 </body></html>
