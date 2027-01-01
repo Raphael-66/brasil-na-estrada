@@ -45,3 +45,4 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/fuga.js contas`, `patio`, `peso`, `telas saida`: perseguição, apreensão, peso e fotos
 - `node testes/controles.js`: o carro só anda quando se pisa, e a qualidade automática da imagem
 - `node testes/amassado.js saida.png velho`: carro inteiro, gasto e destruído
+- `node testes/niveis.js saida-`: tempo, desenhos e foto de cada nível de gráfico (`L=estrada:20` muda lugar e hora). Nível `eco` roda sem sombra, sem ambiente (`environment`) e sem relevo; material novo entra em `this.m` para o `simples()` alcançar
