@@ -23,6 +23,7 @@ const Som={ligado:true,radio:true,ctx:null,
   if(n=='marcha'){this.chiado(t,.05,420,.22);N(150,t,.07,'sine',.16)}
   if(n=='foto'){this.chiado(t,.05,3500,.25);this.chiado(t+.08,.07,2400,.2);N(880,t+.1,.2,'triangle',.1);N(1320,t+.18,.3,'triangle',.09)}
   if(n=='dinheiro'){N(988,t,.12,'square',.05);N(1319,t+.09,.3,'square',.05)}
+  if(n=='lombada'){const o=N(120,t,.14,'sine',.16);o.frequency.exponentialRampToValueAtTime(60,t+.12);return}
   if(n=='buraco'){const o=N(95,t,.2,'sine',.5);o.frequency.exponentialRampToValueAtTime(38,t+.16);this.chiado(t,.1,300,.3)}
   if(n=='batida'){const o=N(130,t,.35,'sawtooth',.3);o.frequency.exponentialRampToValueAtTime(32,t+.3);this.chiado(t,.45,900,.6,0,.4);this.chiado(t+.1,.5,3200,.2)}
   if(n=='cantada')this.chiado(t,.9,1500,.3,0,3);

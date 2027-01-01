@@ -7,6 +7,7 @@ Responda em português do Brasil, simples e direto. O jogo é usado quase sempre
 JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das tags em `index.html` importa.
 
 - `dados.js`, `pecas.js`: cidades, carros, preços e peças
+- `carros.js`: carros de paródia (ficha, motor e desenho em `LINHA`), categorias da loja e quem roda no trânsito (`FROTA`). Carro novo: uma entrada em `LINHA`, o motor em `pecas.js` e, se for rodar na rua, uma linha em `FROTA`. Nome parecido, nunca igual, e sem logotipo
 - `mapa-dados.js`, `rede.js`, `relevo.js`: mapa gerado, não editar à mão
 - `arte.js`: placas e desenhos 2D. `modelos.js`, `lugares.js`, `pontos.js`: modelos 3D
 - `brasil.js`: o mundo em números (vias, cidades, placas, radares, pontos turísticos)
@@ -38,6 +39,9 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/banco.js`, `telas.js`, `visita.js`, `placas.js`: fotos de cada parte
 - `node testes/exploracao.js`: estados, regiões, pinturas e Onça GT
 - `node testes/carro.js saida onca`: retratos grandes de um carro
+- `node testes/vitrine.js saida.png frente|lado|tras [carro,carro]`: todos os carros de paródia numa folha
+- `node testes/loja.js [pasta]`: categorias da concessionária e compra de todos os carros
+- `node testes/lombada.js [pasta]`: tranco por velocidade, trânsito que freia e fotos
 - `node testes/saves.js`: três saves, carreira antiga e apagar
 - `node testes/desempenho.js jogo media sao sts 400`: tempo por quadro
 - `node testes/pedagio-mapa.js`: todas as praças cabem e não caem em cima de nada

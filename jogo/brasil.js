@@ -158,6 +158,8 @@ class Brasil{
    for(let s=M+R()*200;s<L-300;s+=620+R()*700){const p=this.ponto(v,s);if(semPed(s))v.obj.push({t:'foto',s,d:(R()<.5?-1:1)*v.faixas.at(-1),b:this.bioma(p.x,p.z)})}
    for(let s=M+600+R()*4500;s<L-400;s+=5000+R()*5000)if(livre(s,90)&&seco(s,40)){const l=R()<.5?-1:1,p=this.ponto(v,s),b=this.bioma(p.x,p.z);v.obj.push({t:'bicho',s,d0:l*(half+4.5),d:l*(half+4.5),l:-l,go:0,n:b=='caatinga'||b=='cerrado'?'tatu':'capivara'});for(const d of[1,-1])v.placas.push([s-d*95,d,'pBicho'])}
    v.obj.sort((a,b)=>a.s-b.s);for(const p of v.postos)for(const d of[1,-1])v.placas.push([p.s+30-d*220,d,'pPosto']);for(const q of v.sit)if(!q.falhou)for(const d of[1,-1])v.placas.push([q.s-d*600,d,'pT'+q.i+'a',1],[q.s-d*150,d,'pT'+q.i+(q.l*d>0?'d':'e'),1]);for(const p of v.prf)for(const d of[1,-1])v.placas.push([p.s+20-d*300,d,'pPRF'],[p.s+20-d*165,d,'p60']);for(const p of v.ped)if(!p.falhou)for(const d of[1,-1])v.placas.push([p.s-d*500,d,'pPed',1],[p.s-d*250,d,'pPedF',1],[p.s-d*165,d,'p40',1]);const Cv=v.curvas.filter(c=>c.raio<210&&Math.abs(volta(this.em(v,v.Th,c.f)-this.em(v,v.Th,c.s)))>.3);for(const d of[1,-1]){const X=d>0?Cv:Cv.slice().reverse();for(let i=0;i<X.length;i++){const c=X[i],ini=d>0?c.s:c.f,pr=X[i+1],ld=c.lado*d,sin=pr&&pr.lado!=c.lado&&Math.abs((d>0?pr.s-c.f:c.s-pr.f))<70,fch=c.raio<122,n=sin?(ld>0?'pSinD':'pSinE'):(fch?'pFech':'pCurva')+(ld>0?'D':'E');v.placas.push([ini-d*62,d,n,1]);if(v.tipo!='terra'&&v.tipo!='dupla')v.placas.push([ini-d*112,d,'pProib']);if(c.raio<150)v.avis.push({s:ini,d,n,t:sin?'Curvas em sequência':`Curva ${fch?'fechada ':''}à ${ld>0?'direita':'esquerda'}`,p:fch?2:1});if(sin)i++}}
+   /* lombadas na avenida de entrada da cidade: uma em cada quarteirão */
+   if(v.tipo!='terra'){v.lomb=[];for(const[m,d]of[[m0,1],[v.m1,-1]])for(const q of m?[48,146]:[48])v.lomb.push(d>0?q:Lr-q);v.lomb.sort((a,b)=>a-b);for(const s of v.lomb)this.poeLomb(v,s,1)}
    /* ponte à frente, limite da via, rotatória e preferência na chegada da cidade */
    for(let i=3,a=-1;i<v.N;i++){if(v.pt[i]&&a<0)a=i;if(!v.pt[i]&&a>=0){v.placas.push([a*D-75,1,'pPonte'],[i*D+75,-1,'pPonte']);a=-1}}
    /* pista simples: 100 nos trechos abertos, 80 onde tem curva forte e perto das cidades */
@@ -176,6 +178,8 @@ class Brasil{
    /* pórticos com o nome das cidades */
    for(const[s,d,c]of[[238+m0,1,v.b],[L-238,-1,v.a]]){const p=this.ponto(v,s);poe(p.x,p.z,{t:'portico',h:p.h+(d<0?Math.PI:0),y:p.y,half,a:CIDADES[c].n,b:`${v.rota.km} km`});const q=this.ponto(v,s+d*9);poe(q.x,q.z,{t:'portico',h:q.h+(d<0?0:Math.PI),y:q.y,half,a:'Bem-vindo',b:'a '+CIDADES[d>0?v.a:v.b].n})}}
  }
+ /* lombada atravessada na via, com placa dos dois lados */
+ poeLomb(v,s,av){const p=this.ponto(v,s);this.poe(p.x,p.z,{t:'lombada',w:Math.round(v.half*10),h:p.h,y:p.y+(v.anel?.03:0)});for(const d of[1,-1]){const q=this.ponto(v,s-d*18,d*(v.half+2.3));if(!this.outra(q.x,q.z,v.id,1.5))this.poe(q.x,q.z,{t:'placa',n:'pLomb',h:q.h+(d<0?Math.PI:0),y:q.y});if(av)v.avis.push({s,d,n:'pLomb',t:'Lombada',p:1.6})}}
  *itensCid(c){const poe=(x,z,o)=>this.poe(x,z,o),R=rng(hashStr(c.id)),cap=c.porte>1,peq=!c.porte,pol=(a,r)=>[c.x+Math.sin(a)*r,c.z-Math.cos(a)*r];poe(c.x,c.z,{t:'marco',id:c.id,y:c.y,r:9});
    /* a cidade pode acordar antes das estradas: as saídas são retas até sair do anel de fora */
    const longe=(x,z,m)=>{const e=this.perto(x,z,26);if(e&&!e.v.rota&&e.a<m)return false;return!this.outra(x,z,-1,m+8)};
@@ -183,6 +187,9 @@ class Brasil{
    for(const[r,q,l]of[[RUA1,8,-1],[RUA2,18,-1],[RUA2,18,1],...(c.ex?[[RUA3,28,-1]]:[])])for(let i=0;i<q;i++){const a=(i+.5)/q*2*Math.PI,[x,z]=pol(a,r-l*7);if(!longe(x,z,1.2)||c.patios.some(p=>Math.hypot(p.x-x,p.z-z)<11))continue;poe(x,z,{t:'luminaria',h:a+(l>0?Math.PI/2:-Math.PI/2),luz:1,r:.25})}yield;
    /* PARE onde a rua encontra um anel, para quem sai e para quem entra */
    for(const w of c.radiais){const N=c.ex?[[RUA2-10,0],[RUA3-10,0],[RUA2+10,1],[RUA1+10,1]]:[[RUA2-10,0],[RUA1+10,1]];for(const[r,en]of N){const[x,z]=pol(w,r),e=en?-1:1,h=w+(en?Math.PI:0);poe(x+Math.cos(w)*6.9*e,z+Math.sin(w)*6.9*e,{t:'placa',n:'pPare',h,y:c.y,r:.2});poe(x+Math.cos(w)*2.5*e,z+Math.sin(w)*2.5*e,{t:'chaoPare',h,y:c.y})}}
+   /* lombadas: no meio dos quarteirões das ruas e dos anéis de fora */
+   for(const v of this.vias)if(v.cid==c&&v.radial!=null){v.lomb=c.ex?[46,144]:[46];for(const s of v.lomb)this.poeLomb(v,s)}
+   for(const v of c.aneis)if(v.anel.r>RUA1+20){const A=c.raios.map(a=>(a+4*Math.PI)%(2*Math.PI)).sort((a,b)=>a-b);v.lomb=[];A.forEach((a,i)=>{const g=(A[(i+1)%A.length]-a+2*Math.PI)%(2*Math.PI)||2*Math.PI;if(g*v.anel.r>90)v.lomb.push((a+g/2)%(2*Math.PI)*v.anel.r)});v.lomb.sort((a,b)=>a-b);for(const s of v.lomb)this.poeLomb(v,s)}yield;
    for(const p of c.patios){poe(p.x,p.z,{t:'patio',p,y:c.y});const[x,z]=pol(p.a,92);poe(x,z,{t:'galpao',p,h:p.a,hw:8,hd:5})}
    for(const s of c.sai){const a=s.a-.17,[x,z]=pol(a,RUA1+8);poe(x,z,{t:'saida',h:a+Math.PI/2+.5,nome:CIDADES[s.o.id].n,via:viaCurta(s.r),r:.3})}}
  lagoPerto(p,m){const l=this.lago(p.x,p.z);return l&&(l[0]-1)*l[1].r<m}
