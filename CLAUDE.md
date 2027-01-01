@@ -17,6 +17,7 @@ JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das t
 ## Regras
 
 - Carreira antiga tem que continuar abrindo: todo campo novo ganha valor padrão em `novo()`, `normaliza()` ou `papeis()`.
+- São três saves (`chaveV(n)`); o Save 1 usa a chave antiga. `G.pts` são os pontos da carteira e `G.tur` os pontos turísticos visitados.
 - Nada pode passar de 360 px de largura; texto com 13 px ou mais; sem emoji como ícone.
 - Não usar `alert`, `confirm` nem download: o jogo roda numa página isolada.
 - Modelo 3D novo entra na lista de `aquece()`, em `mundo.js`, para não travar na primeira vez.
@@ -31,4 +32,5 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/viagens.js 1 6 besouro`: viagens automáticas
 - `node testes/transito.js cwb poa`: conta carros encavalados
 - `node testes/banco.js`, `telas.js`, `visita.js`, `placas.js`: fotos de cada parte
+- `node testes/saves.js`: três saves, carreira antiga e apagar
 - `node testes/desempenho.js jogo media sao sts 400`: tempo por quadro
