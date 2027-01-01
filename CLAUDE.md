@@ -1,0 +1,34 @@
+# Brasil na Estrada
+
+Responda em português do Brasil, simples e direto. O jogo é usado quase sempre no celular, em pé.
+
+## Arquivos de `jogo/`
+
+JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das tags em `index.html` importa.
+
+- `dados.js`, `pecas.js`: cidades, carros, preços e peças
+- `mapa-dados.js`, `rede.js`, `relevo.js`: mapa gerado, não editar à mão
+- `arte.js`: placas e desenhos 2D. `modelos.js`, `lugares.js`, `pontos.js`: modelos 3D
+- `brasil.js`: o mundo em números (vias, cidades, placas, radares, pontos turísticos)
+- `corrida.js`: direção, trânsito, polícia e GPS, em passo fixo de 1/60 s
+- `mundo.js`: desenho 3D, com blocos carregados em volta do carro
+- `jogo.js`: telas, carreira, economia, documentos, banco e mapa
+
+## Regras
+
+- Carreira antiga tem que continuar abrindo: todo campo novo ganha valor padrão em `novo()`, `normaliza()` ou `papeis()`.
+- Nada pode passar de 360 px de largura; texto com 13 px ou mais; sem emoji como ícone.
+- Não usar `alert`, `confirm` nem download: o jogo roda numa página isolada.
+- Modelo 3D novo entra na lista de `aquece()`, em `mundo.js`, para não travar na primeira vez.
+- Nem toda cidade tem oficina ou concessionária (`OFI_MIN` e `LOJA_MIN`, em `brasil.js`). Banco tem em todas.
+
+## Testes
+
+Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(código)` roda dentro do jogo.
+
+- `node testes/fluxo.js fluxo cel`: começa, dirige e entrega, em tela de celular
+- `node testes/fluxo.js velho`: abre uma carreira antiga
+- `node testes/viagens.js 1 6 besouro`: viagens automáticas
+- `node testes/transito.js cwb poa`: conta carros encavalados
+- `node testes/banco.js`, `telas.js`, `visita.js`, `placas.js`: fotos de cada parte
+- `node testes/desempenho.js jogo media sao sts 400`: tempo por quadro

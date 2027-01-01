@@ -1,0 +1,22 @@
+# Brasil na Estrada
+
+Jogo 3D de mundo aberto no navegador: você começa com um carro velho, faz entregas, leva passageiros e evolui viajando pelo Brasil.
+
+- 301 cidades e estradas em escala reduzida, com relevo real e população do IBGE
+- 36 pontos turísticos para visitar e fotografar
+- Oficina, concessionária, posto, banco, documentos, multas, radares e polícia
+- Carreira salva no próprio navegador
+
+## Jogar
+
+Abra `jogo/index.html` no navegador. Não precisa instalar nada.
+
+## Pastas
+
+| Pasta | O que tem |
+|---|---|
+| `jogo/` | O jogo completo |
+| `testes/` | Testes automáticos, com Node e Playwright |
+| `ferramentas/` | Scripts que geraram o mapa; precisam dos dados originais, que não estão aqui |
+
+Os arquivos do jogo e as regras para mexer nele estão em [`CLAUDE.md`](CLAUDE.md).
