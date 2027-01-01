@@ -25,16 +25,17 @@ const DANIFICA=Object.keys(ENCAIXE).filter(k=>ENCAIXE[k].g!='ace');
 /* motor de cada veículo: tipo, onde fica e potência de fábrica */
 const MOTOR={
 velho:{t:'Boxer de 4 cilindros, refrigerado a ar',at:1,cv:24},besouro:{t:'Boxer de 4 cilindros, refrigerado a ar',at:1,cv:46},perua:{t:'Boxer de 4 cilindros, refrigerado a ar',at:1,cv:58},
-minivan:{t:'4 cilindros em linha, refrigerado a água',at:0,cv:103},picape:{t:'4 cilindros em linha, refrigerado a água',at:0,cv:92},
+minivan:{t:'4 cilindros em linha, refrigerado a água',at:0,cv:103},picape:{t:'4 cilindros em linha, refrigerado a água',at:0,cv:92},onca:{t:'V6 de 3 litros, refrigerado a água',at:0,cv:240},
 caminhao:{t:'Diesel de 6 cilindros em linha',at:0,cv:210},boiadeiro:{t:'Diesel de 6 cilindros em linha',at:0,cv:260},onibus:{t:'Diesel de 6 cilindros, montado atrás',at:1,cv:320}
 };
-const AR=['velho','besouro','perua'],BES=['velho','besouro'],LIN=['minivan','picape'],LEVE=[...AR,...LIN],CAM=['caminhao','boiadeiro'],PES=[...CAM,'onibus'];
+const AR=['velho','besouro','perua'],BES=['velho','besouro'],LIN=['minivan','picape','onca'],LEVE=[...AR,...LIN],CAM=['caminhao','boiadeiro'],PES=[...CAM,'onibus'];
 const PECAS={},ORIG={};
 /* s encaixe, n nome, c carros em que serve, p preço, fx efeito, o = de fábrica nestes carros */
 const pç=(id,s,n,c,p,fx={},o=[])=>{PECAS[id]={s,n,c,p,fx};for(const k of o)(ORIG[k]||(ORIG[k]={}))[s]=id};
 /* motores */
 pç('m12','mot','Boxer 1.2 cansado',BES,380,{cv:24},['velho']);pç('m13','mot','Boxer 1.3',BES,900,{cv:46},['besouro']);pç('m15','mot','Boxer 1.5',AR,1400,{cv:58},['perua']);pç('m16','mot','Boxer 1.6',AR,2100,{cv:68});pç('m16d','mot','Boxer 1.6 de dupla carburação',AR,3600,{cv:88,kml:.9});
 pç('l16','mot','1.6 de oito válvulas',LIN,2200,{cv:92},['picape']);pç('l18','mot','1.8 flex',LIN,2900,{cv:103},['minivan']);pç('l20','mot','2.0 de dezesseis válvulas',LIN,5200,{cv:140,kml:.93});pç('l18t','mot','1.8 turbo',LIN,9200,{cv:180,kml:.84});pç('l25d','mot','2.5 turbodiesel',['picape'],11500,{cv:150,kml:1.25});
+pç('v6','mot','V6 3.0',['onca'],14000,{cv:240},['onca']);pç('v6t','mot','V6 3.0 biturbo',['onca'],24000,{cv:330,kml:.85});
 pç('d210','mot','Diesel 210 cv',CAM,9000,{cv:210},['caminhao']);pç('d260','mot','Diesel 260 cv',CAM,13000,{cv:260},['boiadeiro']);pç('d320','mot','Diesel turbo 320 cv',CAM,19500,{cv:320});pç('d380','mot','Diesel turbo intercooler 380 cv',CAM,29000,{cv:380,kml:.95});
 pç('o320','mot','Diesel traseiro 320 cv',['onibus'],21000,{cv:320},['onibus']);pç('o380','mot','Diesel traseiro 380 cv',['onibus'],29000,{cv:380});pç('o430','mot','Diesel traseiro 430 cv',['onibus'],39000,{cv:430,kml:.94});
 /* radiador */
@@ -49,7 +50,7 @@ pç('ft','fre','Freio a tambor',AR,180,{},AR);pç('fd','fre','Disco na frente',L
 pç('sa','sus','Suspensão de fábrica',AR,260,{},AR);pç('sl','sus','Suspensão de fábrica',LIN,480,{},LIN);pç('sr','sus','Suspensão reforçada',LEVE,820,{bur:.5,ba:1.15});pç('sb','sus','Suspensão rebaixada',LEVE,980,{gi:1.1,ba:.6,bur:1.4,alt:-.09});pç('so','sus','Suspensão elevada',LEVE,1250,{gi:.96,ba:1.6,bur:.55,alt:.12});
 pç('sm','sus','Feixe de molas',CAM,2100,{},CAM);pç('so2','sus','Suspensão a ar de ônibus',['onibus'],3400,{},['onibus']);pç('spr','sus','Feixe de molas reforçado',CAM,4200,{bur:.5,ba:1.2});pç('spa','sus','Suspensão pneumática',PES,6900,{bur:.45,gi:1.07,mac:.6});
 /* pneus: aro 15 serve em todo carro pequeno, aro 22 em todo pesado */
-pç('p15r','pne','Recauchutado aro 15',LEVE,120,{ad:.93,chF:.84,dur:.6},['velho']);pç('p15','pne','Pneu comum aro 15',LEVE,280,{},['besouro','perua','minivan','picape']);pç('p15c','pne','Pneu de chuva aro 15',LEVE,520,{chF:1.28});pç('p15s','pne','Pneu esportivo aro 15',LEVE,760,{ad:1.13,chF:.97,dur:.75,ba:.85});pç('p15m','pne','Pneu misto aro 15',LEVE,600,{ad:.97,chF:1.1,ba:1.4});
+pç('p15r','pne','Recauchutado aro 15',LEVE,120,{ad:.93,chF:.84,dur:.6},['velho']);pç('p15','pne','Pneu comum aro 15',LEVE,280,{},['besouro','perua','minivan','picape']);pç('p15c','pne','Pneu de chuva aro 15',LEVE,520,{chF:1.28});pç('p15s','pne','Pneu esportivo aro 15',LEVE,760,{ad:1.13,chF:.97,dur:.75,ba:.85},['onca']);pç('p15m','pne','Pneu misto aro 15',LEVE,600,{ad:.97,chF:1.1,ba:1.4});
 pç('p22','pne','Pneu rodoviário aro 22',PES,1900,{},PES);pç('p22c','pne','Pneu de chuva aro 22',PES,3100,{chF:1.28});pç('p22m','pne','Pneu borrachudo aro 22',PES,2900,{ad:.97,chF:1.08,ba:1.45});
 /* elétrica, escapamento, tanque, faróis */
 pç('b45','bat','Bateria de 45 Ah',LEVE,150,{},LEVE);pç('b60','bat','Bateria de 60 Ah',LEVE,290,{dur:2});pç('b150','bat','Par de baterias de 24 V',PES,680,{},PES);
@@ -59,9 +60,9 @@ pç('fz','far','Faróis de fábrica',AR,90,{},AR);pç('fl','far','Faróis de fá
 /* acessórios */
 pç('bt','bag','Bagageiro de teto',['besouro','velho','perua','minivan','picape'],500,{bag:1});
 pç('r0','rod','Roda de ferro',LEVE,120,{},LEVE);pç('r1','rod','Liga leve',LEVE,680,{roda:1,ac:1.02});pç('r2','rod','Roda dourada',LEVE,820,{roda:2,ac:1.02});pç('r3','rod','Roda preta',LEVE,760,{roda:3,ac:1.02});pç('rp0','rod','Roda de ferro',PES,500,{},PES);pç('rp1','rod','Alumínio polido',PES,2900,{roda:1,kml:1.02});
-pç('ae','aer','Aerofólio',['besouro','velho','minivan','picape'],640,{gi:1.05,vm:-1,aero:1});
+pç('ae','aer','Aerofólio',['besouro','velho','minivan','picape','onca'],640,{gi:1.05,vm:-1,aero:1});
 /* lataria: própria de cada modelo; o besouro velho aproveita a do reformado e os caminhões dividem a cabine */
-for(const[k,c,n,q]of[['bs',BES,'do besouro',1],['pr',['perua'],'da perua',1.3],['mv',['minivan'],'da minivan',1.7],['pk',['picape'],'da picape',1.9],['cm',CAM,'da cabine',6],['on',['onibus'],'do ônibus',8]]){pç('f'+k,'f','Frente '+n,c,160*q,{},c);pç('e'+k,'e','Lado esquerdo '+n,c,190*q,{},c);pç('d'+k,'d','Lado direito '+n,c,190*q,{},c);pç('t'+k,'t',k=='cm'?'Traseira da carroceria':'Traseira '+n,c,150*q,{},c);pç('v'+k,'vid','Para-brisa '+n,c,90*q,{},c);pç('h'+k,'ch','Chassi '+n,c,420*q,{},c)}
+for(const[k,c,n,q]of[['bs',BES,'do besouro',1],['pr',['perua'],'da perua',1.3],['mv',['minivan'],'da minivan',1.7],['pk',['picape'],'da picape',1.9],['oc',['onca'],'da Onça',3],['cm',CAM,'da cabine',6],['on',['onibus'],'do ônibus',8]]){pç('f'+k,'f','Frente '+n,c,160*q,{},c);pç('e'+k,'e','Lado esquerdo '+n,c,190*q,{},c);pç('d'+k,'d','Lado direito '+n,c,190*q,{},c);pç('t'+k,'t',k=='cm'?'Traseira da carroceria':'Traseira '+n,c,150*q,{},c);pç('v'+k,'vid','Para-brisa '+n,c,90*q,{},c);pç('h'+k,'ch','Chassi '+n,c,420*q,{},c)}
 pç('fq','f','Frente com quebra-mato',['picape',...CAM],1100,{dur:1.8});
 const servem=(id)=>PECAS[id].c,catalogo=(car,s)=>Object.keys(PECAS).filter(id=>PECAS[id].s==s&&PECAS[id].c.includes(car)).sort((a,b)=>PECAS[a].p-PECAS[b].p);
 /* carro novo, ou carro de viagem salva antes das peças existirem */

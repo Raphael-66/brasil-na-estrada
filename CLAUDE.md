@@ -21,6 +21,7 @@ JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das t
 - Nada pode passar de 360 px de largura; texto com 13 px ou mais; sem emoji como ícone.
 - Não usar `alert`, `confirm` nem download: o jogo roda numa página isolada.
 - Modelo 3D novo entra na lista de `aquece()`, em `mundo.js`, para não travar na primeira vez.
+- Exploração em `jogo.js`: `itensUF` (cartela do estado), `premios` e `festa` (pagam uma vez só, em `G.conq`), `ufEm` (acende o estado ao cruzar a divisa). A Onça GT (`esp:1`) nunca é vendida nem perdida.
 - Nem toda cidade tem oficina ou concessionária (`OFI_MIN` e `LOJA_MIN`, em `brasil.js`). Banco tem em todas.
 
 ## Testes
@@ -32,5 +33,7 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/viagens.js 1 6 besouro`: viagens automáticas
 - `node testes/transito.js cwb poa`: conta carros encavalados
 - `node testes/banco.js`, `telas.js`, `visita.js`, `placas.js`: fotos de cada parte
+- `node testes/exploracao.js`: estados, regiões, pinturas e Onça GT
+- `node testes/carro.js saida onca`: retratos grandes de um carro
 - `node testes/saves.js`: três saves, carreira antiga e apagar
 - `node testes/desempenho.js jogo media sao sts 400`: tempo por quadro

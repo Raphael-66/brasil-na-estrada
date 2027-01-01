@@ -14,21 +14,21 @@
 <div class="pe"><button id="gVoltar" class="claro">Voltar</button><button id="gIr">Começar a carreira</button></div></div></div></section>
 <section class="tela" id="cidade" hidden>
 <div class="capa"><canvas id="postal" role="img" aria-label="Cartão-postal da cidade"></canvas><div class="placa"><h2><i id="cNome" style="font-style:normal"></i><span id="cUf"></span></h2></div><div class="leg"><b id="cPonto"></b><p id="cFato"></p></div></div>
-<div class="faixaR"><b id="cDin"></b><span id="cNiv"></span><button id="cDia"></button><span id="cCap"></span></div>
+<div class="faixaR"><b id="cDin"></b><span id="cNiv"></span><button id="cDia"></button><span id="cCap"></span><button id="cEst"></button></div>
 <div id="abas" role="group" aria-label="O que fazer na cidade"><button data-a="trab">Trabalhos</button><button data-a="ofi">Oficina</button><button data-a="vei">Veículos</button><button data-a="ban">Banco</button><button data-a="des">Cidade</button></div>
 <div class="grade duas" data-aba="trab"><div class="bloco"><h3>Trabalhos no terminal</h3><ul class="lista" id="ofertas"></ul></div><div class="bloco"><h3>No seu veículo</h3><p class="sub" id="cargaN"></p><ul class="cabe" id="vagas"></ul><ul class="lista" id="levando"></ul></div></div>
 <div data-aba="ofi" hidden><div class="grade uma" id="semOfiG"><div class="bloco" id="semOfi" hidden></div></div><div class="grade duas" id="comOfi"><div class="bloco" id="carroP"></div><div class="bloco"><h3 id="ofiN"></h3>
 <div class="med"><span class="n">Combustível</span><small id="tComb"></small><div id="bComb" style="grid-column:1/-1"></div><button id="abastece"></button></div>
 <div class="med"><span class="n">Estado geral</span><small id="tSaude"></small><div id="bSaude" style="grid-column:1/-1"></div><button id="conserta"></button></div>
 <div class="med"><span class="n">Seguro</span><small id="tSeg"></small><button id="seguro" class="claro"></button></div>
-<h3>Pintura por R$ 120</h3><div id="pintura"></div><h3>Estoque de peças</h3><ul class="lista" id="estoque"></ul></div></div></div>
+<h3>Pintura por R$ 120</h3><div id="pintura"></div><p class="sub" id="pintR"></p><h3>Estoque de peças</h3><ul class="lista" id="estoque"></ul></div></div></div>
 <div class="grade uma" data-aba="vei" hidden><div class="bloco" id="semLoja" hidden></div><div id="frota"></div></div>
 <div class="grade uma" data-aba="ban" hidden><div class="bloco" id="banco"></div></div>
 <div class="grade duas" data-aba="des" hidden><div class="bloco" id="papeis"></div><div class="bloco" id="calen"></div><div class="bloco"><h3>Na cidade</h3><button class="opc" id="come"></button><button class="opc" id="dorme"></button><button class="opc" id="bico"></button><div id="balsas"></div></div></div>
 <nav class="rodape"><button id="cTitulo">Sair</button><button id="cOpc">Opções</button><button id="cDiario">Diário</button><button id="cMapa">Mapa</button><button id="cIr" class="vai"></button></nav></section>
 <section class="tela" id="mapa" hidden><div class="mar"><svg id="mSvg" role="img" aria-label="Mapa do Brasil com as estradas"></svg><button id="mZoom" class="claro"></button><button id="mVoltar" class="claro">Voltar</button></div>
 <div class="lado rola"><h2>Para onde vamos?</h2><div id="mLista"></div></div><div class="ida"><div id="mInfo"></div><button id="mIr"></button></div></section>
-<section class="tela" id="diario" hidden><div class="topo"><h2>Diário de viagem</h2><ul id="dRes"></ul></div><div class="dois um"><div class="bloco"><h2>Pontos turísticos <small id="dPtsN"></small></h2><ul id="dPts"></ul></div></div><div class="dois"><div class="bloco"><h2>Passaporte</h2><div id="dPass"></div></div><div class="bloco"><h2>Álbum da estrada</h2><div id="dAlb"></div></div></div><nav class="rodape"><button id="dVoltar" class="vai">Voltar à cidade</button></nav></section>
+<section class="tela" id="diario" hidden><div class="topo"><h2>Diário de viagem</h2><ul id="dRes"></ul></div><div class="dois um"><div class="bloco"><h2>Estados <small id="dEstN"></small></h2><div id="dEst"></div></div><div class="bloco" id="dOnca"></div><div class="bloco"><h2>Pontos turísticos <small id="dPtsN"></small></h2><ul id="dPts"></ul></div></div><div class="dois"><div class="bloco"><h2>Passaporte</h2><div id="dPass"></div></div><div class="bloco"><h2>Álbum da estrada</h2><div id="dAlb"></div></div></div><nav class="rodape"><button id="dVoltar" class="vai">Voltar à cidade</button></nav></section>
 <section class="tela" id="estrada" hidden></section>
 </main>
 <div id="hud" hidden><div class="hE"><div class="placa"><b id="hTxt"></b><span id="hDest"></span><span id="hPrazo" hidden></span></div><canvas id="mini" role="img" aria-label="Mapa da região"></canvas><div id="sinal" hidden><canvas id="sIco"></canvas><div><b id="sTxt"></b><span id="sDist"></span></div></div></div>

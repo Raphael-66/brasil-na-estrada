@@ -36,7 +36,11 @@ const SITIOS=[
 ['rastro','Serra do Rio do Rastro','SC',-49.55,-28.39,'canion',2,'A estrada sobe a serra em mais de 200 curvas. Do mirante, em dia limpo, dá para ver o litoral.'],
 ['blumenau','Vila Germânica, Blumenau','SC',-49.06,-26.92,'vila',0,'Casas em enxaimel e a Oktoberfest, que nasceu depois das enchentes dos anos 1980.'],
 ['capitolio','Cânions de Capitólio','MG',-46.05,-20.63,'canion',3,'Paredões e cachoeiras no lago de Furnas, o mar de Minas. O passeio é de lancha.'],
-['geoglifos','Geoglifos do Acre','AC',-67.5,-9.9,'geoglifo',0,'Desenhos geométricos enormes, cavados no chão por povos antigos e vistos melhor do alto.']
+['geoglifos','Geoglifos do Acre','AC',-67.5,-9.9,'geoglifo',0,'Desenhos geométricos enormes, cavados no chão por povos antigos e vistos melhor do alto.'],
+['paranoa','Lago Paranoá, Brasília','DF',-47.81,-15.84,'lago',0,'O lago artificial foi feito junto com a capital. Dele se vê a Ermida Dom Bosco e o pôr do sol do Plano Piloto.'],
+['olinda','Olinda','PE',-34.85,-8.01,'igreja',0,'Fundada em 1535, tem ladeiras, igrejas barrocas e bonecos gigantes no carnaval. É Patrimônio Mundial.'],
+['barriga','Serra da Barriga','AL',-36.09,-9.17,'pico',2,'Aqui ficou o Quilombo dos Palmares, o maior do Brasil colonial, onde Zumbi resistiu no século 17.'],
+['paimateus','Lajedo de Pai Mateus','PB',-36.3,-7.4,'pico',3,'Blocos arredondados de granito descansam sobre um lajedo enorme, no Cariri paraibano.']
 ].map(([id,n,uf,lon,lat,m,v,fato],i)=>({id,n,uf,lon,lat,m,v,fato,i}));
 const PONTO={};for(const p of SITIOS){PONTO[p.id]=p;
  /* placas marrons, como as de atrativo turístico de verdade */

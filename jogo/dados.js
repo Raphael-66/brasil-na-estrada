@@ -118,9 +118,15 @@ caminhao:{mar:6,n:'Caminhão baú',d:'Oito toneladas de carga fechada',m:'caminh
 boiadeiro:{mar:6,n:'Caminhão boiadeiro',d:'Catorze toneladas, o rei do frete',m:'boiadeiro',vmax:100,acel:.58,kml:4,tanque:230,lit:70000,kg:14000,pass:0,res:2.4,giro:.75,freio:.85,barro:1.2,c:9,l:2.4,nv:5,p:45000},
 onibus:{mar:6,n:'Ônibus de viagem',d:'Quarenta e dois passageiros para levar com carinho',m:'onibus',vmax:112,acel:.66,kml:4.2,tanque:250,lit:6500,kg:2500,pass:42,res:2,giro:.74,freio:.95,barro:.8,c:10.5,l:2.4,nv:6,p:60000}
 };
+/* o carro especial: não se compra, vem com as 27 capitais */
+CARROS.onca={esp:1,mar:5,n:'Onça GT',d:'Esportivo raro, só para quem conhece as 27 capitais',m:'onca',vmax:172,acel:1.7,kml:8,tanque:70,lit:180,kg:160,pass:1,res:1.1,giro:1.12,freio:1.35,barro:.7,c:4.2,l:1.8,nv:1,p:16000};
+/* estados: nome e como se diz "em" */
+const UFN={AC:['Acre','no'],AL:['Alagoas','em'],AP:['Amapá','no'],AM:['Amazonas','no'],BA:['Bahia','na'],CE:['Ceará','no'],DF:['Distrito Federal','no'],ES:['Espírito Santo','no'],GO:['Goiás','em'],MA:['Maranhão','no'],MT:['Mato Grosso','em'],MS:['Mato Grosso do Sul','em'],MG:['Minas Gerais','em'],PA:['Pará','no'],PB:['Paraíba','na'],PR:['Paraná','no'],PE:['Pernambuco','em'],PI:['Piauí','no'],RJ:['Rio de Janeiro','no'],RN:['Rio Grande do Norte','no'],RS:['Rio Grande do Sul','no'],RO:['Rondônia','em'],RR:['Roraima','em'],SC:['Santa Catarina','em'],SP:['São Paulo','em'],SE:['Sergipe','em'],TO:['Tocantins','no']};
+/* pintura exclusiva de cada região completa */
+const PINTA_R={Norte:['#0e7c6b','Verde igarapé'],Nordeste:['#18b5c9','Azul jangada'],'Centro-Oeste':['#e8702a','Pôr do sol do cerrado'],Sudeste:['#7a1f2e','Vinho de café'],Sul:['#9fc3dc','Azul geada']};
 /* pontos para chegar a cada nível de motorista */
 /* peso vazio de cada veículo, em kg: é o que decide quem empurra quem na batida */
-const MASSA={velho:780,besouro:800,minivan:1350,perua:1150,picape:1300,caminhao:7800,boiadeiro:8600,onibus:11500,carroA:1050,carroB:1050,carroC:1050,viatura:1450,moto:230};
+const MASSA={velho:780,besouro:800,minivan:1350,perua:1150,picape:1300,caminhao:7800,boiadeiro:8600,onibus:11500,onca:1180,carroA:1050,carroB:1050,carroC:1050,viatura:1450,moto:230};
 const NIVEIS=[0,0,60,170,340,580,900,1300,1800,2400,3200];
 const TITULOS=['','Novato do volante','Motorista de bairro','Estradeiro','Caminhoneiro','Rei do frete','Comandante','Lenda da BR','Lenda da BR','Lenda da BR','Lenda da BR'];
 const CORES=['#f2b705','#1f6fc4','#d8402f','#2f9a57','#f4efe2'];
