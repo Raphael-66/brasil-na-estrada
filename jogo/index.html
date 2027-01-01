@@ -14,7 +14,7 @@
 <div class="pe"><button id="gVoltar" class="claro">Voltar</button><button id="gIr">Começar a carreira</button></div></div></div></section>
 <section class="tela" id="cidade" hidden>
 <div class="capa"><canvas id="postal" role="img" aria-label="Cartão-postal da cidade"></canvas><div class="placa"><h2><i id="cNome" style="font-style:normal"></i><span id="cUf"></span></h2></div><div class="leg"><b id="cPonto"></b><p id="cFato"></p></div></div>
-<div class="faixaR"><b id="cDin"></b><span id="cNiv"></span><span id="cDia"></span><span id="cCap"></span></div>
+<div class="faixaR"><b id="cDin"></b><span id="cNiv"></span><button id="cDia"></button><span id="cCap"></span></div>
 <div id="abas" role="group" aria-label="O que fazer na cidade"><button data-a="trab">Trabalhos</button><button data-a="ofi">Oficina</button><button data-a="vei">Veículos</button><button data-a="des">Cidade</button></div>
 <div class="grade duas" data-aba="trab"><div class="bloco"><h3>Trabalhos no terminal</h3><ul class="lista" id="ofertas"></ul></div><div class="bloco"><h3>No seu veículo</h3><p class="sub" id="cargaN"></p><ul class="cabe" id="vagas"></ul><ul class="lista" id="levando"></ul></div></div>
 <div class="grade duas" data-aba="ofi" hidden><div class="bloco" id="carroP"></div><div class="bloco"><h3 id="ofiN"></h3>
@@ -23,7 +23,7 @@
 <div class="med"><span class="n">Seguro</span><small id="tSeg"></small><button id="seguro" class="claro"></button></div>
 <h3>Pintura por R$ 120</h3><div id="pintura"></div><h3>Estoque de peças</h3><ul class="lista" id="estoque"></ul></div></div>
 <div class="grade uma" data-aba="vei" hidden><div id="frota"></div></div>
-<div class="grade uma" data-aba="des" hidden><div class="bloco"><h3>Na cidade</h3><button class="opc" id="come"></button><button class="opc" id="dorme"></button><button class="opc" id="bico"></button><div id="balsas"></div></div></div>
+<div class="grade duas" data-aba="des" hidden><div class="bloco" id="papeis"></div><div class="bloco" id="calen"></div><div class="bloco"><h3>Na cidade</h3><button class="opc" id="come"></button><button class="opc" id="dorme"></button><button class="opc" id="bico"></button><div id="balsas"></div></div></div>
 <nav class="rodape"><button id="cTitulo">Sair</button><button id="cOpc">Opções</button><button id="cDiario">Diário</button><button id="cMapa">Mapa</button><button id="cIr" class="vai"></button></nav></section>
 <section class="tela" id="mapa" hidden><div class="mar"><svg id="mSvg" role="img" aria-label="Mapa do Brasil com as estradas"></svg><button id="mZoom" class="claro"></button><button id="mVoltar" class="claro">Voltar</button></div>
 <div class="lado rola"><h2>Para onde vamos?</h2><div id="mLista"></div></div><div class="ida"><div id="mInfo"></div><button id="mIr"></button></div></section>
@@ -42,5 +42,5 @@
 <div id="aviso" role="status" hidden></div>
 <div id="janela" role="dialog" aria-modal="true" aria-labelledby="jTit" hidden><div><div id="jCab" class="placa"><h2 id="jTit"></h2></div><div id="jTxt"></div><div id="jAc"></div></div></div>
 <script src="mapa-dados.js"></script><script src="rede.js"></script>
-<script src="dados.js"></script><script src="pecas.js"></script><script src="arte.js"></script><script src="relevo.js"></script><script src="brasil.js"></script><script src="three.min.js"></script><script src="modelos.js"></script><script src="mundo.js"></script><script src="corrida.js"></script><script src="som.js"></script><script src="jogo.js"></script>
+<script src="dados.js"></script><script src="pecas.js"></script><script src="arte.js"></script><script src="relevo.js"></script><script src="brasil.js"></script><script src="three.min.js"></script><script src="modelos.js"></script><script src="lugares.js"></script><script src="mundo.js"></script><script src="corrida.js"></script><script src="som.js"></script><script src="jogo.js"></script>
 </body></html>

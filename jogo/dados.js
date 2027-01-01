@@ -120,7 +120,7 @@ onibus:{mar:6,n:'Ônibus de viagem',d:'Quarenta e dois passageiros para levar co
 };
 /* pontos para chegar a cada nível de motorista */
 /* peso vazio de cada veículo, em kg: é o que decide quem empurra quem na batida */
-const MASSA={velho:780,besouro:800,minivan:1350,perua:1150,picape:1300,caminhao:7800,boiadeiro:8600,onibus:11500,carroA:1050,carroB:1050,carroC:1050,moto:230};
+const MASSA={velho:780,besouro:800,minivan:1350,perua:1150,picape:1300,caminhao:7800,boiadeiro:8600,onibus:11500,carroA:1050,carroB:1050,carroC:1050,viatura:1450,moto:230};
 const NIVEIS=[0,0,60,170,340,580,900,1300,1800,2400,3200];
 const TITULOS=['','Novato do volante','Motorista de bairro','Estradeiro','Caminhoneiro','Rei do frete','Comandante','Lenda da BR','Lenda da BR','Lenda da BR','Lenda da BR'];
 const CORES=['#f2b705','#1f6fc4','#d8402f','#2f9a57','#f4efe2'];
@@ -131,5 +131,5 @@ motor:{n:'Motor revisado',d:'Mais força e mais 12 km/h',p:650},
 farol:{n:'Farol de milha',d:'Enxerga longe à noite e na neblina',p:300},
 bagageiro:{n:'Bagageiro de teto',d:'Mais 150 litros e 50 kg no teto',p:500}
 };
-const GAS=6, MULTA=130, MULTA2=195, GUINCHO=160;
+const GAS=6, MULTA=130, MULTA2=195, LIMPRF=60, GUINCHO=160;
 const DIAS_FASE=[[0,'Madrugada'],[6,'Manhã'],[12,'Tarde'],[18,'Noite']];

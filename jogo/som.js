@@ -27,6 +27,8 @@ const Som={ligado:true,radio:true,ctx:null,
   if(n=='batida'){const o=N(130,t,.35,'sawtooth',.3);o.frequency.exponentialRampToValueAtTime(32,t+.3);this.chiado(t,.45,900,.6,0,.4);this.chiado(t+.1,.5,3200,.2)}
   if(n=='cantada')this.chiado(t,.9,1500,.3,0,3);
   if(n=='agua')this.chiado(t,.5,1100,.45,0,.5);
+  if(n=='sirene')for(let i=0;i<2;i++){const o=N(620,t+i*.75,.74,'triangle',.11);o.frequency.linearRampToValueAtTime(1180,t+i*.75+.36);o.frequency.linearRampToValueAtTime(620,t+i*.75+.72)}
+  if(n=='radarOk'){N(784,t,.1,'triangle',.08);N(1047,t+.1,.2,'triangle',.08)}
   if(n=='multa'){N(660,t,.16,'square',.06);N(440,t+.17,.3,'square',.06)}
   if(n=='buzina'){N(392,t,.4,'sawtooth',.09);N(494,t,.4,'sawtooth',.09)}
   if(n=='chegada')[523,659,784,1047,784,1047].forEach((f,i)=>N(f,t+i*.12,.35,'triangle',.13));

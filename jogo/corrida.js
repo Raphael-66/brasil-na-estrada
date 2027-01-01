@@ -3,13 +3,13 @@
    Distâncias em metros do jogo, velocidade em km/h. Não desenha nada: isso fica em mundo.js. */
 const AJ={DT:1/60,KV:.36,VOLANTE:6.5,ADER:17,GIRO:.95,RECENTRA:.55,AJUDA:.35,FREIO:95,ACEL:34,ARRASTO:13,FORA:60,VFORA:42,RE:22,HORA:.0165,NPC:12};
 /* comprimento e largura dos veículos do trânsito */
-const DIM={carroA:[4.1,1.75],carroB:[4.1,1.75],carroC:[4.1,1.75],moto:[2.1,.8],caminhao:[9,2.5],boiadeiro:[9,2.5],onibus:[10.5,2.5]};
+const DIM={carroA:[4.1,1.75],carroB:[4.1,1.75],carroC:[4.1,1.75],viatura:[4.2,1.8],moto:[2.1,.8],caminhao:[9,2.5],boiadeiro:[9,2.5],onibus:[10.5,2.5]};
 const SUAVE=['x','z','y','h','rola','empina','desl','st','t'];
 class Corrida{
  constructor(br,mundo,ev){this.br=br;this.mundo=mundo;this.ev=ev;this.inp={e:0,d:0,a:0,f:0};this.on=false;this.pausa=false;this.calmo=false;this.ajuda=true;this.arv=new Map();this.carros=[];this.l=null;this.gps=null;this.tp=0}
  /* o: {x,z,h,carro,cor,mel,comb,saude,hora,chuva,seed,peso} */
  iniciar(o){Object.assign(this,{pc:null,chuva:false,molha:0,aqua:0,temp:.4,ferveu:0,kmG:0,tPoca:0,seed:7,peso:0},o);this.R=rng(this.seed);const C=this.C=CARROS[this.carro];this.veste();Object.assign(this,{v:0,st:0,inv:2,tremor:0,pulo:0,flash:0,t:0,socorro:0,fora:false,canta:false,batidas:0,multas:0,kmT:0,patio:null,patioJa:null,postoJa:null,avisoP:null,parado:0,agua:0,conf:0,ader:1,kx:0,kz:0,kw:0,gira:0,tBat:0,mg:1,tm:0,ta:0,rpm:.15,rv:this.h,rola:0,empina:0,desl:0,p0:null});
-  this.carros.length=0;this.br.cuida(this.x,this.z,1e9,1700);this.local();this.y=this.chao();for(let i=0;i<AJ.NPC;i++)this.nasce(true);this.on=true;this.pausa=false;this.ac=0;this.mundo?.montar(this)}
+  this.carros.length=0;this.ab=null;this.tPol=20;this.tExc=this.tCon=this.tBa=0;this.prfJa=null;this.tRol=15;this.br.cuida(this.x,this.z,1e9,1700);this.local();this.y=this.chao();for(let i=0;i<AJ.NPC;i++)this.nasce(true);this.on=true;this.pausa=false;this.ac=0;this.mundo?.montar(this)}
  veste(){const C=this.C=CARROS[this.carro];this.comp=C.c;this.larg=C.l;this.massa=MASSA[this.carro]+C.kg*(this.peso||0);if(!this.pc)this.pc=montaPc(this.carro,this.saude??100,this.mel||{});this.refaz(1)}
  /* recalcula o carro a partir das peças; v=1 quando a lataria mudou */
  refaz(v){const q=this.q=deriva(this.carro,this.pc);this.vmax=q.vmax;this.acel=q.acel;this.mar=q.mar;this.giro=q.giro;this.freio=q.freio;this.barro=q.barro;this.kml=q.kml;this.saude=saudeDe(this.pc);if(this.mg>q.mar)this.mg=q.mar;if(v){this.av=avDe(this.pc);this.avn=(this.avn||0)+1}}
@@ -25,8 +25,10 @@ class Corrida{
  /* força do motor conforme a marcha */
  forca(){if(!this.manual)return this.tm>0?.3:1;if(this.tm>0)return .15;const v=Math.abs(this.v),r=v/this.topo(this.mg||1),i=this.ideal(v);return this.mg>i?Math.pow(.62,this.mg-i):r>.92?Math.max(0,(1.03-r)/.11):1.1}
  /* em que via o carro está e de que lado */
- local(){const e=this.br.perto(this.x,this.z,30,this.l?.v.id??-1);this.l=e;if(e){const c=Math.cos(this.h-e.th);e.dir=c>=0?1:-1;e.px=e.la*e.dir;e.psi=volta(this.h-e.th-(c<0?Math.PI:0));e.k=this.br.em(e.v,e.v.K,e.s)*e.dir;this.limite=e.v.limite}return e}
- chao(){const e=this.l;if(e&&e.a<1.2)return e.y+.03;const h=this.mundo?.altura(this.x,this.z)??this.br.alt(this.x,this.z);return e&&e.a<4?h+(e.y-h)*(1-(e.a-1.2)/2.8):h}
+ local(){const e=this.br.perto(this.x,this.z,30,this.l?.v.id??-1);this.l=e;if(e){const c=Math.cos(this.h-e.th);e.dir=c>=0?1:-1;e.px=e.la*e.dir;e.psi=volta(this.h-e.th-(c<0?Math.PI:0));e.k=this.br.em(e.v,e.v.K,e.s)*e.dir;this.limite=e.v.limite;const p=this.noPrf(e,100,90);if(p)this.limite=Math.min(this.limite,LIMPRF)}return e}
+ /* posto da polícia desta via: a metros antes dele, b metros depois, no sentido em que se anda */
+ noPrf(e,a,b){return e.v.prf?.find(p=>{const d=(p.s+20-e.s)*e.dir;return d<a&&d>-b})}
+ chao(){const e=this.l;if(e&&e.a<1.2)return e.y+.03;const pi=this.br.piso(e);if(pi!=null)return pi;const h=this.mundo?.altura(this.x,this.z)??this.br.alt(this.x,this.z);return e&&e.a<4?h+(e.y-h)*(1-(e.a-1.2)/2.8):h}
  /* na chuva o volante deixa pedir mais curva do que o pneu segura: é aí que o carro escapa */
  giroMax(){const V=Math.abs(this.v)*AJ.KV,g=(this.chuva?Math.sqrt(this.ader)*(1+Math.max(0,Math.abs(this.v)-45)*.011):this.ader)*this.giro;return Math.min(AJ.GIRO*Math.min(1.15,this.giro),AJ.ADER*g/Math.max(V,1))*Math.min(1,V/5)}
  buraco(d){const b=this.q.bur;for(const[k,v]of[['sus',.8],['pne',.45],['rod',0]])if(v)this.pc[k][1]=Math.max(0,this.pc[k][1]-d*v*b);this.refaz()}
@@ -77,7 +79,7 @@ class Corrida{
   const ds=V*dt;this.x+=Math.sin(this.rv)*ds;this.z-=Math.cos(this.rv)*ds;this.desliza(dt);
   /* guarda-corpo das pontes */
   if(e&&e.pt){const lim=e.v.half+.2,f=this.local();if(f&&f.v==e.v&&Math.abs(f.la)>lim){const s=Math.sign(f.la),q=(Math.abs(f.la)-lim);this.x-=Math.cos(f.th)*q*s;this.z-=Math.sin(f.th)*q*s;if(f.px*f.psi>0){this.h-=f.psi*1.4}if(this.tBat<=0&&Math.abs(this.v)>35&&f.px*f.psi>0)this.bater(7+Math.abs(Math.sin(f.psi)*this.v)*.6,this.x+Math.cos(f.th)*s,this.z+Math.sin(f.th)*s,-Math.cos(f.th)*s,-Math.sin(f.th)*s,'grade');this.kx=this.kz=0;this.v*=.985}}
-  this.colide();this.trafego(dt);this.itens(e,Math.abs(ds));
+  this.colide();this.trafego(dt);this.itens(e,Math.abs(ds));this.policia(dt,this.l);
   this.inv=Math.max(0,this.inv-dt);this.tBat=Math.max(0,this.tBat-dt);this.tremor=Math.max(0,this.tremor-dt*1.9);this.pulo=Math.max(0,this.pulo-dt*3.5);this.flash=Math.max(0,this.flash-dt*4);
   const km=Math.abs(ds)*(e&&e.a<30?e.v.kmM:1/48);this.kmT+=km;if((this.kmG+=km)>6){gasta(this.pc,this.kmG,this.carro=='velho'?1.4:1);this.kmG=0;this.refaz()}this.calor(dt,ac);if(Q.vaza)this.comb=Math.max(0,this.comb-Q.vaza*dt);this.comb=Math.max(0,this.comb-km/(this.kml*(this.v>105?.88:1)*(1-Math.min(.3,this.peso*.16))));
   const y=this.chao();this.y+=(y-this.y)*Math.min(1,dt*18);if(y<.05&&!(e&&e.a<1)){this.v*=1-2.5*dt;if((this.agua+=dt)>.9&&!this.socorro){this.socorro=1;this.ev('agua')}}else this.agua=0;
@@ -93,7 +95,7 @@ class Corrida{
    if(Math.abs(q)<2.1){const a=Math.abs(o.d-e.la);if(o.t=='buraco'&&Math.abs(q)<1.3&&a<o.w+.75){o.x2=1;if(this.v>18){this.buraco(v.tipo=='terra'?3:5);this.pulo=1;this.conf+=2;this.tremor=Math.max(this.tremor,.5);this.ev('buraco')}}
     else if(o.t=='foto'&&a<2.1){o.x2=1;this.ev('foto',o.b)}else if(o.t=='bicho'&&a<1.5&&o.go==1){o.go=2;this.v*=.35;this.conf+=6;this.tremor=.5;this.ev('bicho',o.n)}}}
   const ant=this.sAnt;this.sAnt=s;if(this.vAnt!=v){this.vAnt=v;return}if(ant==null||ds>20)return;
-  for(const r of v.radares)if(r.d==e.dir&&(ant-r.s)*(s-r.s)<=0&&ant!=s&&e.a<3){if(this.v>v.limite+7){this.multas++;this.flash=1;this.ev('multa',this.v>v.limite*1.2?MULTA2:MULTA)}else if(this.radarJa!=r)this.ev('radarOk');this.radarJa=r}
+  for(const r of v.radares)if(r.d==e.dir&&(ant-r.s)*(s-r.s)<=0&&ant!=s&&e.a<3){if(this.v>this.limite+7){this.multas++;this.flash=1;this.ev('multa',this.v>this.limite*1.2?MULTA2:MULTA)}else if(this.radarJa!=r)this.ev('radarOk');this.radarJa=r}
   for(const p of v.postos)if(this.avisoP!=p&&Math.abs(p.s+30-s-e.dir*190)<8){this.avisoP=p;this.ev('avisoPosto',p.l*e.dir>0?'direita':'esquerda')}}
  /* ---------- batidas com o cenário ---------- */
  solidos(i,j){const k=i*65536+j;let L=this.arv.get(k);if(!L){if(this.arv.size>60)this.arv.clear();L=[];for(const p of this.br.plantas(i,j))if(p[6]>0)L.push({x:p[1],z:p[3],r:p[6]});for(const o of this.br.est3.get(this.br.chave(i*96+48,j*96+48))||[])if(o.hw)L.push({x:o.x,z:o.z,hw:o.hw*(o.e||1),hd:o.hd*(o.e||1),c:Math.cos(o.h),s:Math.sin(o.h)});else if(o.r)L.push(o);this.arv.set(k,L)}return L}
@@ -104,10 +106,11 @@ class Corrida{
    this.x+=nx*pen;this.z+=nz*pen;const cx=px-nx*r,cy=pz-nz*r,dv=this.choque(cx,cy,nx,nz,null);if(dv)this.bater(dv/AJ.KV,cx,cy,nx,nz,'objeto')}}}
  /* ---------- trânsito ---------- */
  nasce(ini){const R=this.R,br=this.br;for(let n=0;n<5;n++){const a=this.h+(R()<.78?(R()-.5)*1.7:R()*6.28),d=ini?60+R()*330:230+R()*170,e=br.perto(this.x+Math.sin(a)*d,this.z-Math.cos(a)*d,45);if(!e||e.v.radial!=null||e.v.L<80)continue;const v=e.v,dir=v.anel?-1:R()<.5?1:-1,f=v.anel?1.6:v.faixas[R()*v.faixas.length|0];if(!v.anel&&(e.s<30||e.s>v.L-30))continue;
-   const t=['carroA','carroB','carroC','caminhao','boiadeiro','onibus','moto','carroA'][R()*8|0],[c,l]=DIM[t],p=br.ponto(v,e.s,f*dir);if((p.x-this.x)**2+(p.z-this.z)**2<2200||this.carros.some(q=>(p.x-q.x)**2+(p.z-q.z)**2<500))continue;
+   const pm=!v.anel&&!v.cid&&v.tipo!='terra'&&R()<.1&&!this.carros.some(c=>c.t=='viatura'),t=pm?'viatura':['carroA','carroB','carroC','caminhao','boiadeiro','onibus','moto','carroA'][R()*8|0],[c,l]=DIM[t],p=br.ponto(v,e.s,f*dir);if((p.x-this.x)**2+(p.z-this.z)**2<2200||this.carros.some(q=>(p.x-q.x)**2+(p.z-q.z)**2<500))continue;
    this.carros.push({t,c,l,v:0,vc:(this.chuva?.86:1)*(v.cid?40:/cam|boi|oni/.test(t)?52+R()*14:60+R()*16)*(v.tipo=='terra'?.72:1),via:v,s:e.s,dir,f,x:p.x,z:p.z,y:p.y,h:p.h+(dir<0?Math.PI:0),id:this.nid=(this.nid||0)+1,esp:0});return}}
  trafego(dt){const br=this.br,q=this._p||(this._p={}),eu={x:this.x,z:this.z,h:this.h,c:this.comp,v:this.v,id:0};
   for(let i=this.carros.length-1;i>=0;i--){const c=this.carros[i],dx=c.x-this.x,dz=c.z-this.z;if(dx*dx+dz*dz>190000){this.carros.splice(i,1);continue}
+   if(c.pol&&this.segue(c,dt))continue;
    if(c.sol){this.solto(c,dt);this.encosta(c,dx,dz);continue}
    const V=c.v*AJ.KV,sx=Math.sin(c.h),cz=-Math.cos(c.h);let alvo=c.vc;const kk=Math.abs(br.em(c.via,c.via.K,c.s+c.dir*14));if(kk>.006)alvo=Math.min(alvo,Math.sqrt(7.5/kk)/AJ.KV);if(c.via.cid)alvo=Math.min(alvo,c.via.anel?34:40);
    let freio=0;for(const o of[eu,...this.carros]){if(o==c)continue;const a=o.x-c.x,b=o.z-c.z,fr=a*sx+b*cz-(c.c+o.c)/2;if(fr<-2||fr>8+V*1.5)continue;if(Math.abs(a*cz*-1+b*sx)>1.9+fr*.02)continue;const mesmo=Math.cos(o.h-c.h);if(mesmo<-.3&&o!=eu)continue;if(mesmo<.5&&mesmo>-.3&&o.id>c.id&&o!=eu)continue;freio=1;alvo=Math.min(alvo,fr<3?0:Math.max(0,o.v*mesmo)*.95)}
@@ -128,7 +131,27 @@ class Corrida{
   for(const a of A)for(const b of B){const x=this.x+hx*a-c.x-sx*b,z=this.z+hz*a-c.z-cz*b,d=Math.hypot(x,z);if(d<r&&(!hit||d<hit[0]))hit=[d,x/(d||1),z/(d||1),a]}if(!hit)return;
   const[d,nx,nz,a]=hit,m=MASSA[c.t]+(c.c>6&&c.t!='onibus'?4000:0),o=c.sol||{vx:sx*c.v*AJ.KV,vz:cz*c.v*AJ.KV,w:0},p=Object.assign(o,{x:c.x,z:c.z,m,I:m*(c.c**2+c.l**2)/12}),x0=o.vx,z0=o.vz,cx=this.x+hx*a-nx*ra,cy=this.z+hz*a-nz*ra,q=c.sol?m/(m+this.massa):1;this.x+=nx*(r-d)*q;this.z+=nz*(r-d)*q;if(c.sol){c.x-=nx*(r-d)*(1-q);c.z-=nz*(r-d)*(1-q)}
   const dv=this.choque(cx,cy,nx,nz,p);if(!dv)return;const d2=Math.hypot(o.vx-x0,o.vz-z0),f2=d2/AJ.KV;if(c.sol||f2>5||Math.abs(o.w)>.25){if(f2>6){const lx=(cx-c.x)*-cz+(cy-c.z)*sx,lz=-((cx-c.x)*sx+(cy-c.z)*cz),zn=Math.abs(nx*sx+nz*cz)>.6?lz<0?'f':'t':lx<0?'e':'d';c.av=c.av||{f:0,t:0,e:0,d:0};c.av[zn]=Math.min(1,c.av[zn]+f2/70);c.avn=(c.avn||0)+1;if(f2>38)c.pt=1}if(!c.sol){c.sol=o;c.par=0}}
-  this.bater(dv/AJ.KV,cx,cy,nx,nz,c.t)}
+  if(dv/AJ.KV>9&&Math.abs(this.v)>20)this.tBa=2;this.bater(dv/AJ.KV,cx,cy,nx,nz,c.t)}
+ /* ---------- polícia ----------
+    Viatura que vê infração liga a sirene e vem atrás; no posto, de vez em quando mandam encostar. ab = abordagem em andamento */
+ policia(dt,e){this.tPol=Math.max(0,this.tPol-dt);this.tBa=Math.max(0,this.tBa-dt);const v=Math.abs(this.v),A=this.ab;if(this.demo)return;
+  if(A){A.t+=dt;if(A.c&&A.c.sol)A.c.sol=null;
+   if(v<2.5&&A.t>1.2){if((A.par+=dt)>.9){this.fimAb();this.ev('abordagem',A)}}else A.par=0;
+   if(A.t>45&&this.ab){this.fimAb();this.ev('fugiu',A)}return}
+  const via=e&&e.a<.9&&!e.v.cid;this.tExc=via&&v>this.limite*1.15+4?this.tExc+dt:0;this.tCon=via&&e.px<-.9&&v>25?this.tCon+dt:0;
+  let inf=this.tBa>0?'bat':this.tCon>4?'contra':this.tExc>.9?'vel':null;const pr=e&&e.v.prf?this.noPrf(e,190,60):null;
+  if(!pr)this.prfJa=null;else if(this.prfJa!=pr&&this.tPol<=0&&(pr.s+20-e.s)*e.dir>90){this.prfJa=pr;if(this.R()<(this.irreg?.5:.2)){this.aborda('fisc',null,v);return}}
+  if(this.tPol>0)return;let vt=null,m=125*125;for(const c of this.carros)if(c.t=='viatura'&&!c.sol){const d=(c.x-this.x)**2+(c.z-this.z)**2;if(d<m){m=d;vt=c}}
+  if(inf&&(vt||pr&&Math.abs(pr.s+20-e.s)<90)){this.aborda(inf,vt,v);return}
+  /* viatura por perto: raramente pede os documentos sem motivo */
+  if(vt&&m<50*50&&via&&(this.tRol-=dt)<0){this.tRol=14;if(this.R()<(this.irreg?.2:.06))this.aborda('fisc',vt,v)}}
+ aborda(m,c,v){this.ab={m,c,t:0,par:0,v:Math.round(v),lim:this.limite};if(c){c.pol=1;c.fp=c.f}this.ev('sirene',this.ab)}
+ fimAb(){const c=this.ab?.c;if(c){c.pol=0;c.f=c.fp;c.vc=70;c.v=Math.min(c.v,70);c.volta=2}this.ab=null;this.tPol=50;this.tExc=this.tCon=this.tBa=0}
+ /* perseguição: fica uns dez metros atrás do jogador, pela mesma via */
+ segue(c,dt){const e=this.l,br=this.br;if(!this.ab||c.sol||!e||e.v!=c.via||c.via.anel)return false;
+  if(c.dir!=e.dir){if((e.s-c.s)*e.dir<14){c.v=Math.max(18,c.v-45*dt);c.s+=c.dir*c.v*AJ.KV*dt}else{c.dir=e.dir;c.volta=1.6;c.v=12}}
+  if(c.dir==e.dir){const g=(e.s-c.s)*c.dir-9-(this.comp+c.c)/2,q=Math.abs(this.v)+Math.max(-40,Math.min(55,g*1.5));c.v+=Math.max(-95*dt,Math.min(60*dt,Math.max(0,Math.min(165,q))-c.v));c.s+=c.dir*c.v*AJ.KV*dt;const fx=c.via.faixas,lat=Math.max(Math.min(...fx)*.6,Math.min(c.via.half-.6,Math.abs(e.px)));c.f+=(lat-c.f)*Math.min(1,dt*1.5)}
+  if(c.s<6||c.s>c.via.L-6)return false;if(c.volta>0)c.volta-=dt;const p=br.ponto(c.via,c.s,c.f*c.dir,this._p2||(this._p2={})),k=Math.min(1,dt*(c.volta>0?4:14));c.x+=(p.x-c.x)*k;c.y+=(p.y-c.y)*k;c.z+=(p.z-c.z)*k;c.h+=volta(p.h+(c.dir<0?Math.PI:0)-c.h)*Math.min(1,dt*(c.volta>0?4:12));this.encosta(c,c.x-this.x,c.z-this.z);return true}
  /* ---------- GPS ---------- */
  destino(id){this.arvore=id?this.br.rotasAte(id):null;this.alvoId=id;this.gps=null;this.rumo()}
  rumo(){const A=this.arvore;if(!A){this.gps=null;return}const br=this.br,[c,d,dr]=br.cidadePerto(this.x,this.z);let e=this.l;if(!e||e.a>20){e=null;for(let r=60;r<1000&&!e;r*=1.9)e=br.perto(this.x,this.z,r)}

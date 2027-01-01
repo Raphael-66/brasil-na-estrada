@@ -4,6 +4,8 @@
    cada estrada e cada cidade só "acorda" (ganha pontos a cada 4 m, altura, postos, placas) quando o carro chega perto. */
 const GRAU_X=5184,GRAU_Z=5344,LON0=-52.5,LAT0=-14,CEL=256,BL=512,PASSO=4,RUA1=58,RUA2=150,RUA3=255,RCID=205,ACORDA=3000;
 const SERRA={sul:1,mata:1,cerrado:.7,pampa:.6,litoral:.5,caatinga:.7,lavrado:.5,amazonia:.55,cocais:.5,pantanal:.3};
+/* o que é sólido nos pátios da beira da estrada: [para fora, para trás, meia largura, meio comprimento], em metros a partir do centro do modelo */
+const CAIXAS={posto:[[17,0,3.5,7.5],[0,-5,.9,2.3],[0,5,.9,2.3],[16.5,20,3.2,4],[17,-24,1.4,5],[10.4,-3.2,2.1,1],[10.4,3.2,2.1,1],[2.7,5,1,2.1]],prf:[[4,0,4.2,4.6],[-1.5,-15,1,2.2],[2.6,-15,1,2.2]]};
 const suave=(a,b,x)=>{x=(x-a)/(b-a);return x<=0?0:x>=1?1:x*x*(3-2*x)},volta=a=>{a=(a+Math.PI)%(2*Math.PI);return a<0?a+Math.PI:a-Math.PI};
 /* ruído de valor em malha de 256 células, contínuo em qualquer lugar do mapa */
 const RV=(()=>{const R=rng(2024),g=new Float32Array(65536);for(let i=0;i<65536;i++)g[i]=R();return(x,y)=>{const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);const i=a&255,j=(b&255)<<8,k=(a+1)&255,l=((b+1)&255)<<8;return(g[j|i]*(1-u)+g[j|k]*u)*(1-v)+(g[l|i]*(1-u)+g[l|k]*u)*v}})();
@@ -54,7 +56,7 @@ class Brasil{
  /* ---------- estradas e ruas ---------- */
  estradas(){const B=DEC(REDE.p);let o=0;for(const c of this.cid){c.sai=[];c.y=0}for(const r of ROTAS){if(r.tipo=='balsa')continue;const[n,x,z,dx,dz]=r.t,C=new Float64Array(n*2),q=v=>v>127?v-256:v;let px=x,pz=z,vx=dx,vz=dz;C[0]=px/4;C[1]=pz/4;for(let i=1;i<n;i++){if(i>1){vx+=q(B[o++]);vz+=q(B[o++])}px+=vx;pz+=vz;C[i*2]=px/4;C[i*2+1]=pz/4}
    let L=0;const id=this.vias.length,T=r.tipo,A=this.porId[r.a],Z=this.porId[r.b];for(let i=0;i+1<n;i++){L+=Math.hypot(C[i*2+2]-C[i*2],C[i*2+3]-C[i*2+1]);this.poeSeg(this.segE,C[i*2],C[i*2+1],C[i*2+2],C[i*2+3],0,id)}
-   const v={id,C,nC:n,N:0,L,D:PASSO,tipo:T,rota:r,a:r.a,b:r.b,m0:A.ex,m1:Z.ex,half:T=='dupla'?8:4.2,limite:T=='dupla'?110:T=='terra'?60:80,faixas:T=='dupla'?[6,2.3]:[2.1],postos:[],radares:[],obj:[],placas:[],vilas:[],curvas:[]};v.kmM=r.km/L;this.vias.push(v);
+   const v={id,C,nC:n,N:0,L,D:PASSO,tipo:T,rota:r,a:r.a,b:r.b,m0:A.ex,m1:Z.ex,half:T=='dupla'?8:4.2,limite:T=='dupla'?110:T=='terra'?60:80,faixas:T=='dupla'?[6,2.3]:[2.1],postos:[],prf:[],zonas:[],radares:[],obj:[],placas:[],vilas:[],curvas:[]};v.kmM=r.km/L;this.vias.push(v);
    A.sai.push({r,o:Z,v,a:Math.atan2(C[0]-A.x,-(C[1]-A.z))});Z.sai.push({r,o:A,v,a:Math.atan2(C[n*2-2]-Z.x,-(C[n*2-1]-Z.z))});
    /* riachos que a estrada atravessa */
    const R=rng(hashStr(r.a+r.b)+5);for(let s=700+R()*700;s<L-700;s+=1500+R()*1900){const i=Math.round(s/L*(n-1)),x=C[i*2],z=C[i*2+1],t=Math.atan2(C[i*2+2]-C[i*2-2],-(C[i*2+3]-C[i*2-1]))+(R()-.5)*.7;if(this.mar(x,z)>-260)continue;const P=[];for(let q=-7;q<=7;q++)P.push([x+Math.cos(t)*q*62+Math.sin(t)*Math.sin(q*1.1)*q*5,z+Math.sin(t)*q*62-Math.cos(t)*Math.sin(q*1.1)*q*5]);this.rio(13+R()*14,P,.1)}}
@@ -108,7 +110,9 @@ class Brasil{
   if(a<4.5)h-=.24;const pt=e&&e.pt;
   const m=inf.m=this.mar(x,z)+(RV(x/30,z/30)-.5)*16;if(m>-50&&fc>0){const k=suave(-50,58,m)*fc*(pt?1:suave(6,40,a));h=h*(1-k)-6*k}
   let r=this.agua(x,z);if(r<40){r+=(RV(x/17,z/17)-.5)*9;const k=(1-suave(-5,15,r))*fc*(pt||a>60?1:suave(3,26,a));h=h*(1-k)-3.2*k}inf.r=r;
-  const l=ge>40?this.lago(x,z):null;if(l){const k=1-suave(.72,1.4,l[0]);h=h*(1-k)-2.5*k}return h}
+  const l=ge>40?this.lago(x,z):null;if(l){const k=1-suave(.72,1.4,l[0]);h=h*(1-k)-2.5*k}
+  /* pátio do posto e da polícia: terreno aplainado no nível da estrada, sem mato por cima do piso */
+  if(e&&e.v.zonas)for(const q of e.v.zonas)if(e.la*q.l>0){const d=Math.hypot(Math.max(0,e.la*q.l-q.w),Math.max(0,q.a-e.s,e.s-q.b));if(d<20){const k=1-suave(0,20,d);h=h*(1-k)+(e.y-.16)*k;if(d<3)inf.a=Math.min(inf.a,1)}}return h}
  /* ---------- o que fica na beira da estrada ---------- */
  poe(x,z,o){const k=this.chave(x,z);let L=this.est3.get(k);L||this.est3.set(k,L=[]);o.x=x;o.z=z;L.push(o);return o}
  /* outra estrada passando por perto (pelo traçado grosso, que existe sempre) */
@@ -118,19 +122,23 @@ class Brasil{
    /* curvas fechadas */
    for(let i=0;i<v.N;){const k=v.K[i];if(Math.abs(k)>.0052){let j=i,m=0;while(j<v.N&&v.K[j]*k>0&&Math.abs(v.K[j])>.004){m=Math.max(m,Math.abs(v.K[j]));j++}if(j-i>6)v.curvas.push({s:i*D,f:j*D,raio:1/m,lado:Math.sign(k)});i=j+1}else i++}
    yield;const np=Math.max(1,Math.round(v.rota.km/115));for(let k=0;k<np;k++)for(let j=0;j<20;j++){const s=m0+(L-m0)*(k+.5+(R()-.5)*(.3+j*.05))/np,l=R()<.5?-1:1;if(s<M+80||s>L-380||!seco(s,70)||!livre(s,330)||!so(s-30,l*(half+14))||!so(s,l*(half+22))||!so(s+34,l*(half+22))||this.lagoPerto(this.ponto(v,s,l*(half+18)),50))continue;v.postos.push({s,l,v});break}
-   for(const p of v.postos){this.postos.push(p);const q=this.ponto(v,p.s,p.l*(half+15));p.x=q.x;p.z=q.z;p.h=q.h}
-   for(let s=M+60+R()*160;s<L-300;s+=800+R()*1300){const l=R()<.5?-1:1;if(!seco(s,40)||!livre(s,150)||!so(s,l*40)||this.lagoPerto(this.ponto(v,s,l*(half+24)),62))continue;v.vilas.push({s,l})}
-   if(v.tipo!='terra')for(let s=M+150;s<L-300;s+=1500+R()*2400)if(livre(s))for(const d of[1,-1])v.radares.push({s:s+d*9,d});
+   for(const p of v.postos){p.k=hashStr(v.a+v.b+Math.round(p.s))%3;v.zonas.push({l:p.l,a:p.s-8,b:p.s+70,w:half+39});this.postos.push(p);const q=this.ponto(v,p.s,p.l*(half+15));p.x=q.x;p.z=q.z;p.h=q.h}
+   /* postos da Polícia Rodoviária: um a cada 150 km de estrada asfaltada, mais ou menos */
+   if(v.tipo!='terra'){const Q=rng(v.rota.km*17+hashStr(v.b+v.a)),n=Math.floor(v.rota.km/150+Q()*.9);for(let k=0;k<n;k++)for(let j=0;j<16;j++){const s=m0+(L-m0)*(k+.5+(Q()-.5)*(.4+j*.04))/n,l=Q()<.5?-1:1;if(s<M+180||s>L-460||!seco(s+20,60)||!livre(s,330)||!so(s,l*(half+14))||!so(s+20,l*(half+22))||!so(s+44,l*(half+14))||this.lagoPerto(this.ponto(v,s+20,l*(half+14)),44)||v.prf.some(q=>Math.abs(q.s-s)<900))continue;v.prf.push({s,l,v});v.zonas.push({l,a:s-12,b:s+54,w:half+24});break}}
+   const semPrf=(s,g)=>v.prf.every(p=>Math.abs(p.s+20-s)>g);
+   for(let s=M+60+R()*160;s<L-300;s+=800+R()*1300){const l=R()<.5?-1:1;if(!seco(s,40)||!livre(s,150)||!semPrf(s,110)||!so(s,l*40)||this.lagoPerto(this.ponto(v,s,l*(half+24)),62))continue;v.vilas.push({s,l})}
+   if(v.tipo!='terra')for(let s=M+150;s<L-300;s+=950+R()*1500)if(livre(s)&&semPrf(s,260))for(const d of[1,-1])v.radares.push({s:s+d*9,d});
    const mb=v.tipo=='terra'?52:v.tipo=='dupla'?420:230;for(let s=M;s<L-300;s+=mb*(.5+R()))if(seco(s,20))v.obj.push({t:'buraco',s,d:(R()*2-1)*(half-1),w:.5+R()*.38,g:R()*6});
    for(let s=M+R()*200;s<L-300;s+=620+R()*700){const p=this.ponto(v,s);v.obj.push({t:'foto',s,d:(R()<.5?-1:1)*v.faixas.at(-1),b:this.bioma(p.x,p.z)})}
    for(let s=M+300+R()*400;s<L-400;s+=1500+R()*1700)if(livre(s,90)&&seco(s,40)){const l=R()<.5?-1:1,p=this.ponto(v,s),b=this.bioma(p.x,p.z);v.obj.push({t:'bicho',s,d0:l*(half+4.5),d:l*(half+4.5),l:-l,go:0,n:b=='caatinga'||b=='cerrado'?'tatu':'capivara'});for(const d of[1,-1])v.placas.push([s-d*95,d,'pBicho'])}
-   v.obj.sort((a,b)=>a.s-b.s);for(const p of v.postos)for(const d of[1,-1])v.placas.push([p.s-d*190,d,'pPosto']);for(const c of v.curvas)if(c.raio<125){v.placas.push([c.s-52,1,c.lado>0?'pCurvaD':'pCurvaE']);v.placas.push([c.f+52,-1,c.lado>0?'pCurvaE':'pCurvaD'])}
+   v.obj.sort((a,b)=>a.s-b.s);for(const p of v.postos)for(const d of[1,-1])v.placas.push([p.s-d*190,d,'pPosto']);for(const p of v.prf)for(const d of[1,-1])v.placas.push([p.s+20-d*300,d,'pPRF'],[p.s+20-d*165,d,'p60']);for(const c of v.curvas)if(c.raio<125){v.placas.push([c.s-52,1,c.lado>0?'pCurvaD':'pCurvaE']);v.placas.push([c.f+52,-1,c.lado>0?'pCurvaE':'pCurvaD'])}
    for(const r of v.radares){v.placas.push([r.s-r.d*130,r.d,v.tipo=='dupla'?'pRadar110':'pRadar'])}for(let s=M;s<L-300;s+=480)v.placas.push([s,R()<.5?1:-1,'km']);
-   yield;for(const[s,d,n]of v.placas){if(s<230+m0||s>L-230||!seco(s,8))continue;const p=this.ponto(v,s,d*(half+2.7));poe(p.x,p.z,{t:'placa',n,h:p.h+(d<0?Math.PI:0),y:p.y})}for(const r of v.radares){const p=this.ponto(v,r.s,r.d*(half+2));poe(p.x,p.z,{t:'placa',n:'radar',h:p.h+(r.d<0?Math.PI:0),y:p.y})}
-   for(const c of v.curvas)if(c.raio<135)for(let s=c.s+4;s<c.f;s+=16)if(s>250+m0&&s<L-250&&seco(s,8)){const p=this.ponto(v,s,-c.lado*(half+3.4));if(so(s,-c.lado*(half+3.4))&&!v.postos.some(q=>q.l==-c.lado&&s>q.s-45&&s<q.s+100))poe(p.x,p.z,{t:'seta',l:c.lado,h:p.h,y:p.y})}
-   for(const q of v.postos){const p=this.ponto(v,q.s+30,q.l*(half+15));poe(p.x,p.z,{t:'posto',p:q,h:p.h+(q.l<0?Math.PI:0),y:p.y});const o=this.ponto(v,q.s+30,q.l*(half+29));poe(o.x,o.z,{t:'caixa',hw:3.5,hd:7.5,h:p.h})}
+   yield;for(const[s,d,n]of v.placas){if(s<230+m0||s>L-230||!seco(s,8))continue;const p=this.ponto(v,s,d*(half+2.7));poe(p.x,p.z,{t:'placa',n,h:p.h+(d<0?Math.PI:0),y:p.y})}for(const r of v.radares){const p=this.ponto(v,r.s,r.d*(half+2));poe(p.x,p.z,{t:'radar',h:p.h+(r.d<0?Math.PI:0),y:p.y,r:.3})}
+   for(const c of v.curvas)if(c.raio<135)for(let s=c.s+4;s<c.f;s+=16)if(s>250+m0&&s<L-250&&seco(s,8)){const p=this.ponto(v,s,-c.lado*(half+3.4));if(so(s,-c.lado*(half+3.4))&&!v.postos.some(q=>q.l==-c.lado&&s>q.s-45&&s<q.s+100)&&!v.zonas.some(q=>q.l==-c.lado&&s>q.a-6&&s<q.b+6))poe(p.x,p.z,{t:'seta',l:c.lado,h:p.h,y:p.y})}
+   for(const q of v.postos){const p=this.ponto(v,q.s+30,q.l*(half+15));poe(p.x,p.z,{t:'posto',p:q,h:p.h+(q.l<0?Math.PI:0),y:p.y});for(const[dx,dz,hw,hd]of CAIXAS.posto){const o=this.ponto(v,q.s+30-q.l*dz,q.l*(half+15+dx));poe(o.x,o.z,{t:'caixa',hw,hd,h:p.h})}}
+   for(const q of v.prf){const p=this.ponto(v,q.s+20,q.l*(half+13));poe(p.x,p.z,{t:'prf',p:q,h:p.h+(q.l<0?Math.PI:0),y:p.y});for(const[dx,dz,hw,hd]of CAIXAS.prf){const o=this.ponto(v,q.s+20-q.l*dz,q.l*(half+13+dx));poe(o.x,o.z,{t:'caixa',hw,hd,h:p.h})}}
    for(const q of v.vilas){const c=this.ponto(v,q.s,q.l*(half+14));poe(c.x,c.z,{t:'fogueira',h:0,r:1.4});const n=4+(R()*3|0);for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*2,p=this.ponto(v,q.s+a*27,q.l*(half+30-Math.abs(a)*7+R()*2));poe(p.x,p.z,{t:'casa',k:(i+(q.s|0))%6,h:p.h-q.l*Math.PI/2-a*.35*q.l,hw:3.3,hd:2.6})}for(const t of[-9,9]){const A=this.ponto(v,q.s+t,q.l*(half+21)),B=this.ponto(v,q.s+t*.6,q.l*(half+6.5));poe(A.x,A.z,{t:'bandeiras',b:[B.x,B.z]})}}
-   yield;for(let s=250+m0,n=0;s<L-250;s+=46)if(++n%40==0?(yield,0):seco(s,10)&&so(s,-half-7)&&!v.postos.some(p=>p.l<0&&s>p.s-50&&s<p.s+110)&&!v.vilas.some(q=>q.l<0&&Math.abs(q.s-s)<32)){const p=this.ponto(v,s,-half-7);poe(p.x,p.z,{t:'poste',h:p.h,r:.25})}
+   yield;for(let s=250+m0,n=0;s<L-250;s+=46)if(++n%40==0?(yield,0):seco(s,10)&&so(s,-half-7)&&!v.postos.some(p=>p.l<0&&s>p.s-50&&s<p.s+110)&&!v.zonas.some(q=>q.l<0&&s>q.a-4&&s<q.b+4)&&!v.vilas.some(q=>q.l<0&&Math.abs(q.s-s)<32)){const p=this.ponto(v,s,-half-7);poe(p.x,p.z,{t:'poste',h:p.h,r:.25})}
    /* pórticos com o nome das cidades */
    for(const[s,d,c]of[[238+m0,1,v.b],[L-238,-1,v.a]]){const p=this.ponto(v,s);poe(p.x,p.z,{t:'portico',h:p.h+(d<0?Math.PI:0),y:p.y,half,a:CIDADES[c].n,b:`${v.rota.km} km`});const q=this.ponto(v,s+d*9);poe(q.x,q.z,{t:'portico',h:q.h+(d<0?0:Math.PI),y:q.y,half,a:'Bem-vindo',b:'a '+CIDADES[d>0?v.a:v.b].n})}}
  }
@@ -142,6 +150,8 @@ class Brasil{
    for(const p of c.patios){poe(p.x,p.z,{t:'patio',p,y:c.y});const[x,z]=pol(p.a,92);poe(x,z,{t:'galpao',p,h:p.a,hw:8,hd:5})}
    for(const s of c.sai){const a=s.a-.17,[x,z]=pol(a,RUA1+8);poe(x,z,{t:'saida',h:a+Math.PI/2+.5,nome:CIDADES[s.o.id].n,via:viaCurta(s.r),r:.3})}}
  lagoPerto(p,m){const l=this.lago(p.x,p.z);return l&&(l[0]-1)*l[1].r<m}
+ /* altura do piso de concreto do posto e da polícia, ou nada se estiver fora dele */
+ piso(e){if(e?.v.zonas)for(const q of e.v.zonas)if(e.la*q.l>0&&e.la*q.l<q.w-1.5&&e.s>q.a+1.5&&e.s<q.b-1.5)return e.y+.035;return null}
  chave(x,z){return Math.floor(x/96)*4096+Math.floor(z/96)+2e6}
  /* árvores, bichos e pedras de um quadrado de 96 m */
  plantas(i,j){const R=rng((i*92821+j*68917+977)>>>0),L=[],x0=i*96,z0=j*96,inf={};const mx=x0+48,mz=z0+48;if(mx<this.x0+300||mz<this.z0+300||mx>this.x0+this.W*CEL-300||mz>this.z0+this.H*CEL-300||this.mar(mx,mz)>90)return L;const B=this.mescla(mx,mz);let den=0,fl=0;for(const[b,p]of B){den+=BIOMAS[b].dens*p;if(BIOMAS[b].forma=='floresta')fl+=p}const n=Math.round(den*(30+fl*16)),per=this.est3.get(this.chave(mx,mz))||[];
