@@ -140,6 +140,8 @@ boiadeiro:{mar:6,n:'Caminhão boiadeiro',d:'Catorze toneladas, o rei do frete',m
 onibus:{mar:6,n:'Ônibus de viagem',d:'Quarenta e dois passageiros para levar com carinho',m:'onibus',vmax:112,acel:.66,kml:4.2,tanque:250,lit:6500,kg:2500,pass:42,res:2,giro:.74,freio:.95,barro:.8,c:10.5,l:2.4,nv:6,p:60000}
 };
 /* pontos para chegar a cada nível de motorista */
+/* peso vazio de cada veículo, em kg: é o que decide quem empurra quem na batida */
+const MASSA={velho:780,besouro:800,minivan:1350,perua:1150,picape:1300,caminhao:7800,boiadeiro:8600,onibus:11500,carroA:1050,carroB:1050,carroC:1050,moto:230};
 const NIVEIS=[0,0,60,170,340,580,900,1300,1800,2400,3200];
 const TITULOS=['','Novato do volante','Motorista de bairro','Estradeiro','Caminhoneiro','Rei do frete','Comandante','Lenda da BR','Lenda da BR','Lenda da BR','Lenda da BR'];
 const CORES=['#f2b705','#1f6fc4','#d8402f','#2f9a57','#f4efe2'];
