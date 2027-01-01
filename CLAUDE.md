@@ -22,6 +22,7 @@ JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das t
 - Não usar `alert`, `confirm` nem download: o jogo roda numa página isolada.
 - Modelo 3D novo entra na lista de `aquece()`, em `mundo.js`, para não travar na primeira vez.
 - Exploração em `jogo.js`: `itensUF` (cartela do estado), `premios` e `festa` (pagam uma vez só, em `G.conq`), `ufEm` (acende o estado ao cruzar a divisa). A Onça GT (`esp:1`) nunca é vendida nem perdida.
+- Pedágio: praças em `pedagios.js` (geradas por `ferramentas/pedagios.js`, lugares reais), lugar e sólidos em `brasil.js` (`pracas`, `pedEm`, `PEDF`), fila, cancela e viatura de plantão em `corrida.js` (`pedagio`, `enche`, `naPraca`, `fura`), cobrança em `jogo.js` (`pagaPed`, `semTag`, `compraTag`). `G.tag` é a hora em que a tag vence.
 - Nem toda cidade tem oficina ou concessionária (`OFI_MIN` e `LOJA_MIN`, em `brasil.js`). Banco tem em todas.
 
 ## Testes
@@ -37,3 +38,5 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/carro.js saida onca`: retratos grandes de um carro
 - `node testes/saves.js`: três saves, carreira antiga e apagar
 - `node testes/desempenho.js jogo media sao sts 400`: tempo por quadro
+- `node testes/pedagio-mapa.js`: todas as praças cabem e não caem em cima de nada
+- `node testes/pedagio.js regras r`, `fila`, `peso`, `fotos saida`: cobrança, fila, peso e fotos

@@ -21,3 +21,5 @@ Abra `jogo/index.html` no navegador. Não precisa instalar nada.
 | `ferramentas/` | Scripts que geraram o mapa; precisam dos dados originais, que não estão aqui |
 
 Os arquivos do jogo e as regras para mexer nele estão em [`CLAUDE.md`](CLAUDE.md).
+
+Praças de pedágio: lugares da base aberta do [Sem Parar](https://github.com/Sem-Parar/sem-parar-pedagios) (CC BY 4.0), feita com dados da ANTT e da ARTESP. As tarifas do jogo são inventadas.
