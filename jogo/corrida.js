@@ -21,7 +21,7 @@ class Corrida{
  ideal(v){let g=1;while(g<this.mar&&v>this.topo(g)*.92)g++;return g}
  /* d: +1 sobe, -1 desce; ré só com o carro quase parado */
  marcha(d){const g=this.mg+d;if(g<0||g>this.mar)return false;if((g==0||this.mg==0)&&Math.abs(this.v)>6)return false;this.mg=g;this.tm=.2*this.q.cam;this.ev('marcha');return true}
- cambio(dt,ac){this.tm=Math.max(0,this.tm-dt);const v=Math.abs(this.v);if(!this.manual){if(this.v<-.5)this.mg=0;else{if(this.mg<1)this.mg=1;this.ta-=dt;const r=v/this.topo(this.mg);if(this.ta<0&&this.mg<this.mar&&r>(ac>.6?.92:.72)){this.mg++;this.tm=.22*this.q.cam;this.ta=.6;this.ev('marcha')}else if(this.ta<0&&this.mg>1&&v<this.topo(this.mg-1)*.6){this.mg--;this.ta=.35}}}const r=this.mg?v/this.topo(this.mg):v/AJ.RE;this.rpm+=(Math.min(1.12,Math.max(.14+ac*.1*(v<4),r))-this.rpm)*Math.min(1,dt*11)}
+ cambio(dt,ac){this.tm=Math.max(0,this.tm-dt);const v=Math.abs(this.v);if(!this.manual){if(this.v<-.5)this.mg=0;else{if(this.mg<1)this.mg=1;this.ta-=dt;const r=v/this.topo(this.mg);if(this.ta<0&&this.mg<this.mar&&r>(ac>.6?.92:.72)){this.mg++;this.tm=.22*this.q.cam;this.ta=.6;this.ev('marcha')}else if(this.ta<0&&this.mg>1&&v<this.topo(this.mg-1)*.6){this.mg--;this.ta=.35}}}else if(this.reduz!==false&&this.mg>1&&this.tm<=0&&v<this.topo(this.mg-1)*.5){this.mg--;this.tm=.1;this.ev('marcha')}const r=this.mg?v/this.topo(this.mg):v/AJ.RE;this.rpm+=(Math.min(1.12,Math.max(.14+ac*.1*(v<4),r))-this.rpm)*Math.min(1,dt*11)}
  /* força do motor conforme a marcha */
  forca(){if(!this.manual)return this.tm>0?.3:1;if(this.tm>0)return .15;const v=Math.abs(this.v),r=v/this.topo(this.mg||1),i=this.ideal(v);return this.mg>i?Math.pow(.62,this.mg-i):r>.92?Math.max(0,(1.03-r)/.11):1.1}
  /* em que via o carro está e de que lado */
