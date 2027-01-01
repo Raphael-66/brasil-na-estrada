@@ -5,6 +5,7 @@
 Jogo 3D de mundo aberto no navegador: você começa com um carro velho, faz entregas, leva passageiros e evolui viajando pelo Brasil.
 
 - 301 cidades e estradas em escala reduzida, com relevo real e população do IBGE
+- Ciudad del Este, no Paraguai: compra de importados, aduana na Ponte da Amizade e venda pelo Brasil
 - 31 veículos, com paródias de carros conhecidos que também rodam no trânsito
 - Lombadas nas cidades: devagar passa macio, correndo estraga o carro
 - Polícia que persegue: dá para despistar, mas quem é pego perde o carro para o pátio

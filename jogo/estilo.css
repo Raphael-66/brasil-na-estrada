@@ -128,3 +128,7 @@ u.m{background:#c99a12}#banco .lista li{align-items:center}#banco p{margin:0}.gr
 
 /* filtro da concessionária */
 .filtro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.filtro[hidden]{display:none}.filtro button{flex:1 1 auto;min-height:44px;padding:8px 12px;font-size:15px;background:#fff;color:var(--tinta);box-shadow:none}.filtro button[aria-pressed=true]{background:var(--verde);color:#fff}
+
+/* mercado do Paraguai */
+#muamba{grid-column:1/-1}#muamba .contas{list-style:none;margin:10px 0;padding:0}.lista li.mu{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.passo{display:grid;grid-template-columns:52px minmax(36px,1fr) 52px 60px;gap:8px;align-items:center}.lista .passo b{text-align:center;font-size:19px}.passo button{padding-left:0;padding-right:0}#esconde{width:100%}@media(min-width:700px){.lista li.mu{grid-template-columns:minmax(0,1fr) 230px;align-items:center}}@media(max-width:480px){#muamba .lista li:not(.mu){display:grid;grid-template-columns:minmax(0,1fr)}}
+.viz{fill:#dfe3cf}

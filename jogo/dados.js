@@ -37,6 +37,7 @@ pel:X('Pelotas','RS','Sul',-52.34,-31.77,'pampa','Doces de Pelotas','Mercado Cen
 cxs:X('Caxias do Sul','RS','Sul',-51.18,-29.17,'sul','Galeto com polenta','Monumento ao Imigrante','Terra de imigração italiana e da Festa da Uva.','uvas'),
 sma:X('Santa Maria','RS','Sul',-53.81,-29.69,'pampa','Xis gaúcho','Vila Belga','A vila foi erguida para os trabalhadores da ferrovia.','livros usados'),
 igu:X('Foz do Iguaçu','PR','Sul',-54.58,-25.55,'mata','Pirá de Foz','Cataratas do Iguaçu','As cataratas ficam na fronteira do Brasil com a Argentina.','capas de chuva'),
+cde:{...X('Ciudad del Este','PY','Paraguai',-54.87,-25.55,'mata','Chipa com cocido','Ponte da Amizade','A Ponte da Amizade, de 1965, liga a cidade a Foz do Iguaçu. Gente do Brasil todo vem comprar aqui.','muamba'),py:1},
 joi:X('Joinville','SC','Sul',-48.85,-26.3,'mata','Marreco recheado','Rua das Palmeiras','Recebe um dos maiores festivais de dança do mundo.','sapatilhas de balé'),
 ldb:X('Londrina','PR','Sul',-51.16,-23.31,'mata','Café passado na hora','Lago Igapó','O nome é uma homenagem a Londres, e o café fez a cidade crescer.','sacas de café'),
 mgf:X('Maringá','PR','Sul',-51.94,-23.42,'mata','Cachorro-quente prensado','Catedral de Maringá','A catedral em forma de cone tem 114 metros, sem contar a cruz.','mudas de ipê'),

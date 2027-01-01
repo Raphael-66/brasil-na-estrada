@@ -9,6 +9,8 @@ JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das t
 - `dados.js`, `pecas.js`: cidades, carros, preços e peças
 - `carros.js`: carros de paródia (ficha, motor e desenho em `LINHA`), categorias da loja e quem roda no trânsito (`FROTA`). Carro novo: uma entrada em `LINHA`, o motor em `pecas.js` e, se for rodar na rua, uma linha em `FROTA`. Nome parecido, nunca igual, e sem logotipo
 - `mapa-dados.js`, `rede.js`, `relevo.js`: mapa gerado, não editar à mão
+- `fronteira.js`: Ciudad del Este, Ponte da Amizade, fronteira seca e tabela `MERC` de mercadorias. Carrega depois de `rede.js` e `relevo.js` e antes de `dados.js`. `TODAS` = cidades do Brasil; `MUNDO_` inclui as de fora (`CIDADES[x].py`)
+- regras do contrabando: em `jogo.js`, bloco "Paraguai" (`pintaMu`, `aduana`, `flagra`); estado em `G.merc`, `G.vend`, `G.cota`, `G.esc`, `G.fich`
 - `arte.js`: placas e desenhos 2D. `modelos.js`, `lugares.js`, `pontos.js`: modelos 3D
 - `brasil.js`: o mundo em números (vias, cidades, placas, radares, pontos turísticos)
 - `corrida.js`: direção, trânsito, polícia e GPS, em passo fixo de 1/60 s. `fuga.js`: perseguição
@@ -47,6 +49,7 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/pedagio-mapa.js`: todas as praças cabem e não caem em cima de nada
 - `node testes/pedagio.js regras r`, `fila`, `peso`, `fotos saida`: cobrança, fila, peso e fotos
 - `node testes/fuga.js contas`, `patio`, `peso`, `telas saida`: perseguição, apreensão, peso e fotos
+- `node testes/fronteira.js contas`, `ponte`, `terra`, `fotos pasta`, `telas pasta`: regras do Paraguai, travessias dirigindo e fotos
 - `node testes/controles.js`: o carro só anda quando se pisa, e a qualidade automática da imagem
 - `node testes/amassado.js saida.png velho`: carro inteiro, gasto e destruído
 - `node testes/niveis.js saida-`: tempo, desenhos e foto de cada nível de gráfico (`L=estrada:20` muda lugar e hora). Nível `eco` roda sem sombra, sem ambiente (`environment`) e sem relevo; material novo entra em `this.m` para o `simples()` alcançar

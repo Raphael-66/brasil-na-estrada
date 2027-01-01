@@ -7,7 +7,7 @@ Object.assign(Corrida.prototype,{
  /* ponto do rastro a td metros do começo */
  noRastro(td,o){const A=this.ab,T=A.tr,n=T.length;let i=n-1;while(i>0&&T[i].d>td)i--;const a=T[i],b=T[i+1]||{x:this.x,z:this.z,y:this.y,f:a.f,d:Math.max(A.D,a.d+.01)},k=Math.max(0,Math.min(1,(td-a.d)/(b.d-a.d||1)));o.x=a.x+(b.x-a.x)*k;o.z=a.z+(b.z-a.z)*k;o.y=a.y+(b.y-a.y)*k;o.f=a.f;if(Math.hypot(b.x-a.x,b.z-a.z)>.5)o.h=Math.atan2(b.x-a.x,-(b.z-a.z));else o.h=T[i-1]?Math.atan2(a.x-T[i-1].x,-(a.z-T[i-1].z)):this.h;return o},
  pertoRastro(c,r){let m=r*r,t=null;for(const p of this.ab.tr){const d=(p.x-c.x)**2+(p.z-c.z)**2;if(d<m){m=d;t=p.d}}return t},
- comecaFuga(){const A=this.ab;Object.assign(A,{fuga:1,est:/pedagio|bat|contra/.test(A.m)?2:1,tE:0,some:0,visto:1,tR:2,tB:8,tH:0,par:0,Dv:A.D});this.ev('fuga',A)},
+ comecaFuga(){const A=this.ab;Object.assign(A,{fuga:1,est:/pedagio|bat|contra|aduana/.test(A.m)?2:1,tE:0,some:0,visto:1,tR:2,tB:8,tH:0,par:0,Dv:A.D});this.ev('fuga',A)},
  sobeEst(max){const A=this.ab;if(A.est>=max)return;A.est++;A.tE=0;this.ev('estrela',A)},
  /* bateu de frente em alguém durante a fuga */
  bateuFuga(c){const A=this.ab;if(A.tH>0)return;A.tH=6;this.sobeEst(c.t=='viatura'?5:4)},
