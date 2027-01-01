@@ -43,3 +43,4 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/pedagio-mapa.js`: todas as praças cabem e não caem em cima de nada
 - `node testes/pedagio.js regras r`, `fila`, `peso`, `fotos saida`: cobrança, fila, peso e fotos
 - `node testes/fuga.js contas`, `patio`, `peso`, `telas saida`: perseguição, apreensão, peso e fotos
+- `node testes/controles.js`: o carro só anda quando se pisa, e a qualidade automática da imagem

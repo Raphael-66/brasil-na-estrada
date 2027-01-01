@@ -2,8 +2,8 @@
    e acabamento de cinema (oclusão, raios de sol, foco, desfoque de movimento, bloom e cor). */
 const QUAL={ /* níveis de qualidade; "auto" desce sozinho se o aparelho engasgar */
  alta:{pr:1.7,msaa:4,sombra:2048,refl:512,ao:1,foco:1,rastro:1,raios:1,grama:1,raio:5,longe:3},
- media:{pr:1.3,msaa:4,sombra:1024,refl:384,ao:1,foco:0,rastro:1,raios:1,grama:.55,raio:4,longe:3},
- leve:{pr:.9,msaa:0,sombra:1024,refl:0,ao:0,foco:0,rastro:0,raios:0,grama:.22,raio:3,longe:2}};
+ media:{pr:1.3,msaa:4,sombra:2048,refl:384,ao:1,foco:0,rastro:1,raios:1,grama:.55,raio:4,longe:3},
+ leve:{pr:1.15,msaa:0,sombra:1536,refl:0,ao:0,foco:0,rastro:0,raios:0,grama:.22,raio:3,longe:2}};
 /* relevo (bump) medido em metros, igual de perto e de longe */
 THREE.ShaderChunk.bumpmap_pars_fragment=THREE.ShaderChunk.bumpmap_pars_fragment.replace('normalize( dFdx( surf_pos.xyz ) )','dFdx( surf_pos.xyz )').replace('normalize( dFdy( surf_pos.xyz ) )','dFdy( surf_pos.xyz )');
 /* sombra nítida perto do carro e macia longe: o raio do filtro cresce com a distância ao foco */
@@ -20,7 +20,7 @@ vec3 ceu(vec3 d,float disco){float y=d.y;vec3 c=mix(uBaixo,uAlto,pow(clamp(y*1.2
 const FS=(u,f)=>new THREE.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,toneMapped:false,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:f});
 
 const _a1=new THREE.Vector3(),_a2=new THREE.Vector3();
-const DEGRAUS=[['alta',1.2],['alta',1],['media',1.25],['media',1],['media',.8],['leve',1.2],['leve',1]];
+const DEGRAUS=[['alta',1.2],['alta',1],['media',1.25],['media',1],['media',.9],['leve',1.2],['leve',1]];
 class Mundo{
  constructor(cv){
   const r=this.r=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance',stencil:false});r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.toneMapping=THREE.NoToneMapping;r.info.autoReset=false;this.cv=cv;
@@ -345,7 +345,13 @@ class Mundo{
   const S=this.uc.uDirSol.value,sp=new THREE.Vector3().setFromMatrixPosition(C.matrixWorld).addScaledVector(S,1000).project(C),fr=new THREE.Vector3(0,0,-1).applyQuaternion(C.quaternion).dot(S),F=this.mFim.uniforms,ra=q.raios&&fr>.15&&!s.chuva?Math.min(1,(fr-.15)*2)*(1-this.noite)*.42*(1.25-Math.min(1,S.y)*.9):0;if(ra){this.mRaio.uniforms.tC.value=t.d4.texture;this.mRaio.uniforms.uS.value.set(sp.x*.5+.5,sp.y*.5+.5);this.passe(this.mRaio,t.ra)}
   F.tC.value=t.b.texture;F.tDof.value=t.dof.texture;F.tBloom.value=t.b8.texture;F.tRaio.value=t.ra.texture;F.uRaio.value=ra;F.uFoco.value=q.foco?fim:0;F.uCar.value.copy(this.carro.position).sub(this.O);F.uCar.value.y+=.7;F.uFlash.value=s.flash*(s.calmo?.25:.7);F.uExp.value=.95+this.noite*1.05;
   F.uRastro.value=this.prev&&dt&&q.rastro&&!s.calmo?Math.min(1,Math.abs(s.v)/70)*Math.min(1,.0167/dt)*.9:0;if(this.prev)F.uVPA.value.copy(this.prev);this.passe(this.mFim,t.f);this.mAA.uniforms.tC.value=t.f.texture;this.passe(this.mAA,null);(this.prev||(this.prev=new THREE.Matrix4())).copy(vp);r.autoClear=true;
-  if(this.auto&&dt>0&&!document.hidden){const L=this.tq||(this.tq=[]);L.push(dt*1000);if(L.length>=70){const m=L.sort((a,b)=>a-b)[35];this.tq=[];if(m>20.5){this.bom=0;if(this.degrau<DEGRAUS.length-1){/* subiu e não aguentou: não tenta aquele nível de novo */if(this.subiu)this.teto=this.degrau+1;this.subiu=0;this.degrau++;this.nivela();this.desceu?.(this.degrau)}}else if(m<17.8&&L[63]<21){this.bom=(this.bom||0)+1;if(this.bom>=6)this.subiu=0;if(this.bom>=8&&this.degrau>(this.teto||0)&&!this.falta){this.bom=0;this.subiu=1;this.degrau--;this.nivela();this.desceu?.(this.degrau)}}}}}
+  if(this.auto&&dt>0&&!document.hidden){if((this.tAb=(this.tAb||0)+dt)>3)this.regula(dt*1000)}}
+ /* qualidade automática: mede 70 quadros e desce ou sobe um degrau. Se descer não adianta, quem limita é o aparelho
+    (economia de bateria trava em 30 quadros): volta à imagem boa e para de descer */
+ regula(ms){const L=this.tq||(this.tq=[]);L.push(ms);if(L.length<70)return;L.sort((a,b)=>a-b);const m=L[35],p90=L[63];this.tq=[];const vai=d=>{this.degrau=d;this.nivela();this.desceu?.(d)};
+  if(this.antes){const A=this.antes;if(m>A.m*.88){if(++A.n>1){this.antes=null;this.trava=A.m;this.teto=0;vai(A.d);return}}else this.antes=null}
+  if(m>20.5){this.bom=0;if(this.trava&&m<this.trava*1.3)return;this.trava=0;if(this.degrau<DEGRAUS.length-1){/* subiu e não aguentou: não tenta aquele nível de novo */if(this.subiu)this.teto=this.degrau+1;this.subiu=0;if(!this.antes)this.antes={m,d:this.degrau,n:0};vai(this.degrau+1)}}
+  else if(m<17.8&&p90<21){this.trava=0;this.bom=(this.bom||0)+1;if(this.bom>=4)this.subiu=0;if(this.bom>=4&&this.degrau>(this.teto||0)&&!this.falta){this.bom=0;this.subiu=1;vai(this.degrau-1)}}}
  /* retrato do carro para a garagem */
  /* câmera do passeio: anda pela mureta olhando a paisagem; o dedo vira e sobe */
  camPasseio(s,K,dt){const P=this.passeio,q=P.q,ret=K.aspect<1;P.t+=dt||0;if(P.solto&&!s.calmo)P.b+=dt*1.6*P.d;if(Math.abs(P.b)>26){P.b=26*Math.sign(P.b);P.d=-Math.sign(P.b)}const sx=Math.sin(q.h),cz=-Math.cos(q.h),rx=Math.cos(q.h)*q.l,rz=Math.sin(q.h)*q.l,at=-(ret?37:33),X=q.x+rx*at+sx*P.b*(q.l>0?-1:1),Z=q.z+rz*at+cz*P.b*(q.l>0?-1:1),y=q.y+5.2+P.a*9;K.fov=ret?74:60;K.up.set(0,1,0);K.position.set(X,Math.max(y,this.altura(X,Z)+1.4),Z);K.updateMatrixWorld();const g=P.g,p=SITIOS[q.i],A=MIRA[p.m+(p.v||'')]||MIRA[p.m]||[8,0],wz=A[1]*(q.l>0?-1:1),tx=q.x+rx*26+sx*wz,tz=q.z+rz*26+cz*wz,dx=tx-X,dz=tz-Z,c=Math.cos(g),n=Math.sin(g);K.lookAt(X+dx*c-dz*n-this.O.x,q.y+A[0]*(ret?.8:1)+P.v*30,Z+dx*n+dz*c-this.O.z)}
