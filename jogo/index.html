@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Brasil na Estrada</title>
+<meta name="claude:search" content="Jogo de viajar de carro pelo Brasil, com estrada pseudo-3D no estilo dos clássicos de corrida. A pessoa escolhe um carro, dirige entre 63 cidades, carimba as 27 capitais, leva encomendas, abastece, fotografa bichos e plantas e monta um álbum. Visual de placas rodoviárias verdes, paisagens ilustradas de cada bioma e cartões-postais das cidades.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="estilo.css"></head>
+<body data-tela="titulo">
+<canvas id="pista" aria-label="Estrada vista de trás do carro"></canvas>
+<main>
+<section class="tela" id="titulo"><div class="placa"><h1>Brasil na Estrada</h1><p>63 cidades, 27 capitais e um carro valente</p></div>
+<div class="acoes"><button id="continuar" hidden></button><button id="novo">Nova viagem</button><button id="opc" class="claro">Opções e controles</button></div></section>
+<section class="tela" id="garagem" hidden><div class="folha"><div class="placa"><h2>Escolha seu carro</h2></div><div class="corpo"><div id="carros"></div>
+<div class="linhaG"><div><h3 style="margin-bottom:8px">Cor</h3><div id="cores"></div></div><label>Cidade de partida<select id="partida"></select></label></div>
+<div class="pe"><button id="gVoltar" class="claro">Voltar</button><button id="gIr">Começar a viagem</button></div></div></div></section>
+<section class="tela" id="cidade" hidden>
+<div class="capa"><canvas id="postal" role="img" aria-label="Cartão-postal da cidade"></canvas><div class="placa"><h2><i id="cNome" style="font-style:normal"></i><span id="cUf"></span></h2></div><div class="leg"><b id="cPonto"></b><p id="cFato"></p></div></div>
+<div class="faixaR"><span id="cDia"></span><b id="cDin"></b><span id="cCap"></span></div>
+<div class="grade"><div class="bloco"><h3>Seu carro</h3>
+<div class="med"><span class="n">Gasolina</span><small id="tComb"></small><div id="bComb" style="grid-column:1/-1"></div><button id="abastece"></button></div>
+<div class="med"><span class="n">Estado do carro</span><small id="tSaude"></small><div id="bSaude" style="grid-column:1/-1"></div><button id="conserta"></button></div></div>
+<div class="bloco"><h3>Encomendas</h3><ul class="lista" id="ofertas"></ul><p class="sub" id="vagas"></p><ul class="lista" id="levando"></ul></div>
+<div class="bloco"><h3>Na cidade</h3><button class="opc" id="come"></button><button class="opc" id="dorme"></button><button class="opc" id="bico"></button></div>
+<div class="bloco" style="grid-column:1/-1"><h3>Melhorias da oficina</h3><ul class="lista" id="oficina"></ul></div></div>
+<nav class="rodape"><button id="cTitulo">Sair</button><button id="cOpc">Opções</button><button id="cDiario">Diário</button><button id="cMapa" class="vai">Ver o mapa</button></nav></section>
+<section class="tela" id="mapa" hidden><div class="mar"><svg id="mSvg" role="img" aria-label="Mapa do Brasil com as estradas"></svg><button id="mZoom" class="claro"></button><button id="mVoltar" class="claro">Voltar</button></div>
+<div class="lado rola"><h2>Para onde vamos?</h2><div id="mLista"></div></div><div class="ida"><div id="mInfo"></div><button id="mIr"></button></div></section>
+<section class="tela" id="diario" hidden><div class="topo"><h2>Diário de viagem</h2><ul id="dRes"></ul></div><div class="dois"><div class="bloco"><h2>Passaporte</h2><div id="dPass"></div></div><div class="bloco"><h2>Álbum da estrada</h2><div id="dAlb"></div></div></div><nav class="rodape"><button id="dVoltar" class="vai">Voltar à cidade</button></nav></section>
+<section class="tela" id="estrada" hidden></section>
+</main>
+<div id="hud" hidden><div class="placa hE"><b id="hDest"></b><span id="hVia"></span><div class="barra"><i id="hProg"></i></div><span id="hKm"></span></div>
+<div class="hD"><button id="pausa">Pausar</button><div class="med2"><b id="hDin"></b>Gasolina<div class="barra"><i id="hComb"></i></div>Carro<div class="barra azul"><i id="hSau"></i></div></div></div>
+<div id="toques" hidden><button data-k="e" aria-label="Virar à esquerda"><svg viewBox="0 0 24 24"><path d="M15 3 5 12l10 9z"/></svg></button><button data-k="f">Freio</button><button data-k="d" aria-label="Virar à direita"><svg viewBox="0 0 24 24"><path d="M9 3l10 9-10 9z"/></svg></button></div>
+<div class="hV"><div class="lim" aria-label="Limite de velocidade" id="hLim"></div><div class="vel" id="hVelC"><b id="hVel">0</b>km/h</div></div></div>
+<div id="aviso" role="status" hidden></div>
+<div id="janela" role="dialog" aria-modal="true" aria-labelledby="jTit" hidden><div><div id="jCab" class="placa"><h2 id="jTit"></h2></div><div id="jTxt"></div><div id="jAc"></div></div></div>
+<script src="mapa-dados.js"></script><script src="dados.js"></script><script src="arte.js"></script><script src="corrida.js"></script><script src="som.js"></script><script src="jogo.js"></script>
+</body></html>
