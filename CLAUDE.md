@@ -53,6 +53,7 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/fronteira.js contas`, `ponte`, `terra`, `fotos pasta`, `telas pasta`: regras do Paraguai, travessias dirigindo e fotos
 - `node testes/mapa.js [pasta]`: arrastar, pinça, botões e toque no mapa (`livre` = vista mexida pela pessoa)
 - `node testes/camera.js` e `node testes/cabine.js pasta besouro,onibus [d]`: troca de câmera e fotos de dentro do carro
+- `node testes/noite.js pasta [media|alta|eco]`: fotos da noite e quanto da tela fica estourado
 - `node testes/controles.js`: o carro só anda quando se pisa, e a qualidade automática da imagem
 - `node testes/amassado.js saida.png velho`: carro inteiro, gasto e destruído
 - `node testes/niveis.js saida-`: tempo, desenhos e foto de cada nível de gráfico (`L=estrada:20` muda lugar e hora). Nível `eco` roda sem sombra, sem ambiente (`environment`) e sem relevo; material novo entra em `this.m` para o `simples()` alcançar
