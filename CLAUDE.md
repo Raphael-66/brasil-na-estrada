@@ -15,7 +15,7 @@ JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das t
 - `brasil.js`: o mundo em números (vias, cidades, placas, radares, pontos turísticos)
 - `corrida.js`: direção, trânsito, polícia e GPS, em passo fixo de 1/60 s. `fuga.js`: perseguição
 - `../index.html` leva para `jogo/`: o GitHub Pages publica o ramo `main` a cada envio
-- `cabine.js`: visão de dentro do carro, montada pelas medidas do vidro (`medeCabine`). A câmera é `camDentro`, em `mundo.js`; a escolha fica em `CFG.vis`
+- `cabine.js`: visão de dentro do carro, montada pelas medidas do vidro (`medeCabine`). A câmera é `camDentro`, em `mundo.js`; a escolha fica em `CFG.vis`. O volante (`VOL3`) e os mostradores (`PAI3`) são medidos a partir dos olhos, com folga; em pé, o controle de toque é o volante do próprio carro
 - `mundo.js`: desenho 3D, com blocos carregados em volta do carro
 - `jogo.js`: telas, carreira, economia, documentos, banco e mapa
 
