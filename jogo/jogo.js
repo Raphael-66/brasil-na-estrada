@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i),brl=v=>'R$\u00a0'+Math.round(v).toLocaleString('pt-BR'),CHAVE='brasil-na-estrada:1';
 const CAP=Object.keys(CIDADES).filter(k=>!CIDADES[k].extra),MUNDO_=Object.keys(CIDADES),TODAS=MUNDO_.filter(k=>!CIDADES[k].py);
 const br=new Brasil();
-const novo=()=>({merc:[],vend:{},fich:[],cota:-1e4,esc:0,mab:[],pts:[],tur:{},ufs:{},conq:{},v:1,carro:'velho',din:150,cid:'sao',frota:{velho:{comb:20,saude:72,mel:{},cor:'#8fa6a0',pc:montaPc('velho',72)}},est:[],mapa:2,hora:8,km:0,xp:0,vis:{},alb:{},sab:{},trab:[],ofertas:[],ofC:'',dest:null,pos:null,buff:0,mul:0,ent:0,cinco:0,n:0,fim:0,regs:{}});
+const novo=()=>({eco:2,merc:[],vend:{},fich:[],cota:-1e4,esc:0,mab:[],pts:[],tur:{},ufs:{},conq:{},v:1,carro:'velho',din:150,cid:'sao',frota:{velho:{comb:20,saude:72,mel:{},cor:'#8fa6a0',pc:montaPc('velho',72)}},est:[],mapa:2,hora:8,km:0,xp:0,vis:{},alb:{},sab:{},trab:[],ofertas:[],ofC:'',dest:null,pos:null,buff:0,mul:0,ent:0,cinco:0,n:0,fim:0,regs:{}});
 let G=null,tela='titulo',aba='trab',sel=null,mapaTodo=false,deOnde='cidade',escCor='#8fa6a0',escCid='sao';
 const CFG={som:true,radio:true,ajuda:true,qual:'auto',dir:'volante',sens:'normal',cambio:'auto',reduz:true,auto:false,toque:matchMedia('(pointer:coarse)').matches,calmo:matchMedia('(prefers-reduced-motion:reduce)').matches};
 const ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -12,7 +12,7 @@ const normaliza=(s,fts)=>{if(!s||s.v!=1||!CIDADES[s.cid])return null;const g=Obj
  if(s.mapa!=2){g.mapa=2;g.pos=null;/* o mapa cresceu: quem já tinha trabalho ganha prazo */for(const t of g.trab)t.ate+=6+t.km/20}g.trab=g.trab.filter(t=>CIDADES[t.para]);if(!CIDADES[g.dest]&&!(g.dest?.[0]=='@'&&PONTO[g.dest.slice(1)]))g.dest=null;if(!Array.isArray(g.pts))g.pts=[];for(const k of['tur','ufs','conq'])if(!g[k]||typeof g[k]!='object'||Array.isArray(g[k]))g[k]={};
  /* até a versão 12 as visitas ficavam junto dos pontos da carteira e se perdiam: recupera pelo que sobrou e pelas fotos */
  if(!s.tur)for(const o of[s.pts,fts])if(o&&!Array.isArray(o))for(const k in o)if(PONTO[k])g.tur[k]=1;
- for(const k in g.frota){const f=g.frota[k],M=montaPc(k,f.saude??100,f.mel||{});if(f.pc)for(const s in ENCAIXE)if(!PECAS[f.pc[s]?.[0]]?.c.includes(k)||!(f.pc[s][1]>=0)){if(M[s])f.pc[s]=M[s];else delete f.pc[s]}f.pc=f.pc||M;f.mel=melDe(f.pc);f.saude=saudeDe(f.pc);delete f.av}g.merc=(Array.isArray(g.merc)?g.merc:[]).filter(m=>m&&MERC[m.id]&&m.q>0&&m.c>=0);if(!g.vend||typeof g.vend!='object')g.vend={};if(!Array.isArray(g.fich))g.fich=[];return g};
+ for(const k in g.frota){const f=g.frota[k],M=montaPc(k,f.saude??100,f.mel||{});if(f.pc)for(const s in ENCAIXE)if(!PECAS[f.pc[s]?.[0]]?.c.includes(k)||!(f.pc[s][1]>=0)){if(M[s])f.pc[s]=M[s];else delete f.pc[s]}f.pc=f.pc||M;f.mel=melDe(f.pc);f.saude=saudeDe(f.pc);delete f.av}/* preços mudaram: a lista guardada é refeita; trabalho já aceito mantém o combinado */if(s.eco!=2){g.eco=2;g.ofertas=[];g.ofC=''}g.merc=(Array.isArray(g.merc)?g.merc:[]).filter(m=>m&&MERC[m.id]&&m.q>0&&m.c>=0);if(!g.vend||typeof g.vend!='object')g.vend={};if(!Array.isArray(g.fich))g.fich=[];return g};
 const A=()=>G.frota[G.carro],C0=()=>CARROS[G.carro];
 /* três vagas de carreira: a primeira usa a chave antiga, então quem já jogava continua no Save 1 */
 const VAGAS=[1,2,3],chaveV=n=>n==1?CHAVE:`${CHAVE}:save${n}`,fotosV=n=>chaveV(n)+':fotos',leV=n=>normaliza(ler(chaveV(n)),ler(fotosV(n))||{});
