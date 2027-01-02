@@ -26,4 +26,4 @@ pneu:{n:'Jogo de pneus',l:250,g:34,p:850,m:1.15},
 celular:{n:'Celulares',l:14,g:4,p:1400,m:.85},
 cigarro:{n:'Cigarros',l:60,g:12,p:420,m:1.5,x:1}
 };
-const COTA=500,COTAH=30*24,IMPOSTO=.5,ESCONDE=90;
+const COTA=500,COTAH=30*24,IMPOSTO=.8,ESCONDE=90;

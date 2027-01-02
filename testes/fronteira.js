@@ -14,7 +14,7 @@ if(M=='contas'){console.log(await T(`(()=>{try{
  /* cota */
  nova();G.merc=[{id:'perfume',q:1,c:450}];naPonte(-60);anda(300);ok('dentro da cota libera',G.merc[0].leg&&!temMu());
  /* declarar */
- nova();G.merc=[{id:'celular',q:5,c:7000},{id:'cigarro',q:2,c:840}];naPonte(-60);anda(300);ok('aduana pergunta',pista.pausa&&$('jTit').textContent=='Aduana',$('jTit').textContent);ok('janela cabe',document.documentElement.scrollWidth<=360);const im=impostoMu(),d1=G.din;ok('imposto',im==3250,im);bot('Declarar').click();ok('declarou',G.din==d1-3250&&G.merc.length==1&&G.merc[0].leg&&!pista.pausa);
+ nova();G.merc=[{id:'celular',q:5,c:7000},{id:'cigarro',q:2,c:840}];naPonte(-60);anda(300);ok('aduana pergunta',pista.pausa&&$('jTit').textContent=='Aduana',$('jTit').textContent);ok('janela cabe',document.documentElement.scrollWidth<=360);const im=impostoMu(),d1=G.din;ok('imposto',im==5200,im);bot('Declarar').click();ok('declarou',G.din==d1-5200&&G.merc.length==1&&G.merc[0].leg&&!pista.pausa);
  /* não ser chamado */
  const R=Math.random;nova();G.merc=[{id:'celular',q:5,c:7000}];naPonte(-60);anda(300);Math.random=()=>.99;bot('Passar').click();Math.random=R;ok('passou',!pista.ab&&temMu());anda(200);ok('não pergunta de novo',!pista.pausa);
  /* chamado: parar e revista, três gravidades */
