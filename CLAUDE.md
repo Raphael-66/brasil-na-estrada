@@ -9,6 +9,9 @@ JavaScript puro em `<script>` comum, sem build, com Three.js r160. A ordem das t
 - `dados.js`, `pecas.js`: cidades, carros, preços e peças
 - `carros.js`: carros de paródia (ficha, motor e desenho em `LINHA`), categorias da loja e quem roda no trânsito (`FROTA`). Carro novo: uma entrada em `LINHA`, o motor em `pecas.js` e, se for rodar na rua, uma linha em `FROTA`. Nome parecido, nunca igual, e sem logotipo
 - `mapa-dados.js`, `rede.js`, `relevo.js`: mapa gerado, não editar à mão
+- `sul.js`: cidades, estradas, contorno dos países (`PAISES`) e paisagens da América do Sul. Gerado por `ferramentas/sul/grava.js`, não editar à mão. Carrega depois de `relevo.js` e antes de `fronteira.js`
+- `paises.js`: tabela `PAIS` com limites `[rua, simples, dupla, terra]`, pedágio, gasolina e multa de cada país, e as bandeiras. Para mudar uma lei, é só aqui
+- país de uma cidade: `paisC(id)`; de um ponto da estrada: `br.paisEm(via, s)`; do jogador: `paisJ()`. Divisa: `via.div`, aduana em `divisa()` no `brasil.js`, e a primeira entrada em `entraPais()`. Países visitados em `G.pas`. `LAFORA` = cidades de fora que dão trabalho
 - `fronteira.js`: Ciudad del Este, Ponte da Amizade, fronteira seca e tabela `MERC` de mercadorias. Carrega depois de `rede.js` e `relevo.js` e antes de `dados.js`. `TODAS` = cidades do Brasil; `MUNDO_` inclui as de fora (`CIDADES[x].py`)
 - regras do contrabando: em `jogo.js`, bloco "Paraguai" (`pintaMu`, `aduana`, `flagra`); estado em `G.merc`, `G.vend`, `G.cota`, `G.esc`, `G.fich`
 - `arte.js`: placas e desenhos 2D. `modelos.js`, `lugares.js`, `pontos.js`: modelos 3D
@@ -50,6 +53,7 @@ Rode só o que tem a ver com a mudança. Com `?teste` no endereço, `window.__T(
 - `node testes/pedagio-mapa.js`: todas as praças cabem e não caem em cima de nada
 - `node testes/pedagio.js regras r`, `fila`, `peso`, `fotos saida`: cobrança, fila, peso e fotos
 - `node testes/fuga.js contas`, `patio`, `peso`, `telas saida`: perseguição, apreensão, peso e fotos
+- `node testes/sul.js contas`, `rodar A B`, `fotos pasta [nomes]`, `telas pasta`: leis, divisas, pedágios e fotos da América do Sul
 - `node testes/fronteira.js contas`, `ponte`, `terra`, `fotos pasta`, `telas pasta`: regras do Paraguai, travessias dirigindo e fotos
 - `node testes/mapa.js [pasta]`: arrastar, pinça, botões e toque no mapa (`livre` = vista mexida pela pessoa)
 - `node testes/camera.js` e `node testes/cabine.js pasta besouro,onibus [d]`: troca de câmera e fotos de dentro do carro

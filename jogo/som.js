@@ -4,8 +4,9 @@ samba:{n:'Rádio Samba de Roda',bpm:104,bumbo:[0,0,0,0,9,0,0,3,0,0,0,0,9,0,0,3],
 baiao:{n:'Rádio Pé de Serra',bpm:100,bumbo:[9,0,0,8,0,0,0,0,9,0,0,8,0,0,0,0],agudo:[5,0,5,3,5,0,5,3,5,0,5,3,5,0,5,3],seco:[0,0,0,0,0,0,6,0,0,0,0,0,0,0,6,0],esc:[0,2,4,6,7,9,10],ac:[0,0,3,4],t:55,o:'sawtooth'},
 viola:{n:'Rádio Moda de Viola',bpm:84,bumbo:[8,0,0,0,0,0,6,0,8,0,0,0,0,0,6,0],agudo:[0,0,4,0,4,0,4,0,0,0,4,0,4,0,4,0],seco:[0,0,0,0,5,0,0,0,0,0,0,0,5,0,0,0],esc:[0,2,4,5,7,9,11],ac:[0,3,4,0],t:52,o:'triangle'},
 carimbo:{n:'Rádio Carimbó',bpm:120,bumbo:[9,0,0,6,0,0,8,0,9,0,0,6,0,0,8,0],agudo:[5,5,3,5,5,5,3,5,5,5,3,5,5,5,3,5],seco:[0,0,6,0,0,6,0,0,0,0,6,0,0,6,0,6],esc:[0,2,4,5,7,9,10],ac:[0,0,4,4],t:60,o:'square'},
-gaucha:{n:'Rádio Galpão',bpm:112,bumbo:[9,0,0,0,7,0,0,0,9,0,0,0,7,0,0,0],agudo:[0,0,5,0,0,0,5,0,0,0,5,0,0,0,5,0],seco:[0,0,0,0,5,0,0,4,0,0,0,0,5,0,0,4],esc:[0,2,3,5,7,8,11],ac:[0,3,4,0],t:57,o:'sawtooth'}};
-const RADIO_DE={pampa:'gaucha',sul:'gaucha',mata:'samba',litoral:'samba',cerrado:'viola',pantanal:'viola',amazonia:'carimbo',lavrado:'carimbo',cocais:'baiao',caatinga:'baiao'};
+gaucha:{n:'Rádio Galpão',bpm:112,bumbo:[9,0,0,0,7,0,0,0,9,0,0,0,7,0,0,0],agudo:[0,0,5,0,0,0,5,0,0,0,5,0,0,0,5,0],seco:[0,0,0,0,5,0,0,4,0,0,0,0,5,0,0,4],esc:[0,2,3,5,7,8,11],ac:[0,3,4,0],t:57,o:'sawtooth'},
+andina:{n:'Rádio Altiplano',bpm:96,bumbo:[9,0,0,0,7,0,7,0,9,0,0,0,7,0,7,0],agudo:[3,0,0,3,3,0,3,0,3,0,0,3,3,0,3,0],seco:[0,0,0,0,4,0,4,0,0,0,0,0,4,0,4,0],esc:[0,3,5,7,10],ac:[0,2,4,0],t:60,o:'triangle'}};
+const RADIO_DE={pampa:'gaucha',sul:'gaucha',mata:'samba',litoral:'samba',cerrado:'viola',pantanal:'viola',amazonia:'carimbo',lavrado:'carimbo',cocais:'baiao',caatinga:'baiao',andes:'andina',deserto:'andina',patagonia:'gaucha'};
 const Som={ligado:true,radio:true,ctx:null,
  abre(){if(this.ctx){if(this.ctx.state=='suspended')this.ctx.resume().catch(()=>{});return}
   try{const c=this.ctx=new(window.AudioContext||webkitAudioContext)();this.m=c.createGain();this.m.gain.value=this.ligado?.7:0;const k=c.createDynamicsCompressor();this.m.connect(k);k.connect(c.destination);

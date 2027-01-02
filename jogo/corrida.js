@@ -90,7 +90,7 @@ class Corrida{
   /* pátios da cidade e postos da estrada: entrar devagar já para o carro */
   if(pat&&this.patioJa!=pat&&!this.ab?.fuga&&Math.abs(this.v)<55&&(pat.x-this.x)**2+(pat.z-this.z)**2<56){this.patioJa=pat;this.v=0;this.ev('patio',pat)}else if(!pat)this.patioJa=null;
   /* aduana: avisa uma vez por travessia, um pouco antes da cobertura */
-  if(e?.v.adu&&!this.demo&&!this.ab){const q=e.v.adu.find(q=>!q.py==e.dir>0&&(q.s-e.s)*e.dir>12&&(q.s-e.s)*e.dir<46);if(q&&this.aduJa!=q){this.aduJa=q;this.ev('aduana',q)}else if(this.aduJa&&(!q&&(Math.abs(this.aduJa.s-e.s)>70||!this.aduJa.py!=e.dir>0)))this.aduJa=null}else if(!e?.v.adu)this.aduJa=null;
+  if(e?.v.adu&&!this.demo&&!this.ab){const q=e.v.adu.find(q=>!q.so&&(q.pa||!q.py==e.dir>0)&&(q.s-e.s)*e.dir>12&&(q.s-e.s)*e.dir<46);if(q&&this.aduJa!=q){this.aduJa=q;q.dir=e.dir;this.ev('aduana',q)}else if(this.aduJa&&(!q&&(Math.abs(this.aduJa.s-e.s)>70||(this.aduJa.pa?this.aduJa.dir!=e.dir:!this.aduJa.py!=e.dir>0))))this.aduJa=null}else if(!e?.v.adu)this.aduJa=null;
   if(po&&Math.abs(e.la)>e.v.half+6&&e.s>po.s&&e.s<po.s+64){if(this.postoJa!=po&&!this.ab?.fuga&&Math.abs(this.v)<60){this.postoJa=po;this.v=0;this.ev('posto',po)}}else if(!po)this.postoJa=null;
   if(si&&Math.abs(e.la)>e.v.half+6.5&&Math.abs(e.s-si.s)<36){if(this.sitioJa!=si&&!this.ab?.fuga&&Math.abs(this.v)<60){this.sitioJa=si;this.v=0;this.ev('sitio',si)}}else if(!si)this.sitioJa=null;
   if(cid!=this.cidJa){this.cidJa=cid;if(cid)this.ev('cidade',cid.id)}

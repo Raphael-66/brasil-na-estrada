@@ -1,6 +1,6 @@
 /* Gera jogo/pedagios.js: encaixa as praças reais (base aberta do Sem Parar, CC BY 4.0, feita com dados da ANTT e da ARTESP)
    nas estradas do jogo. Uso: node ferramentas/pedagios.js caminho/pracas-de-pedagio.csv */
-const fs=require('fs'),p=__dirname+'/../jogo/';const src=['mapa-dados.js','rede.js','dados.js','pecas.js','arte.js','relevo.js','pontos.js','brasil.js'].map(f=>fs.readFileSync(p+f,'utf8')).join('\n');globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true})})};
+const fs=require('fs'),p=__dirname+'/../jogo/';const src=['mapa-dados.js','rede.js','relevo.js','sul.js','fronteira.js','paises.js','dados.js','pecas.js','arte.js','pontos.js','brasil.js'].map(f=>fs.readFileSync(p+f,'utf8')).join('\n');globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true})})};
 (0,eval)('var PRACAS=[];'+src+';globalThis.BR=Brasil');const b=new BR(),U=5250/111,LONGE=2200;
 const L=fs.readFileSync(process.argv[2],'utf8').trim().split('\n').slice(1).map(l=>l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'')));
 const COD={'Rodovia dos Imigrantes':['SP-160','SP-150'],'Rodovia dos Bandeirantes':['SP-348']},C=[];

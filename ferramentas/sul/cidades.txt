@@ -1,0 +1,67 @@
+CHY|litoral|Chivito|Avenida internacional|Um lado da avenida é Uruguai, o outro é Brasil: a fronteira é o canteiro.|alfajores
+PDE|litoral|Peixe na brasa|La Mano|A escultura de dedos saindo da areia é do chileno Mario Irarrázabal, de 1982.|roupas de praia
+MVD|pampa|Chivito|Palácio Salvo|O Palácio Salvo, de 1928, já foi o prédio mais alto da América do Sul.|doce de leite
+COL|pampa|Asado com papas|Rua dos Suspiros|O centro histórico nasceu português, em 1680, e é Patrimônio Mundial.|queijo colonial
+STO|pampa|Milanesa|Termas do Daymán|A região é famosa pelas piscinas de água quente natural.|laranjas
+BUE|pampa|Bife de chorizo|Obelisco|O Obelisco foi erguido em 1936 para os 400 anos da primeira fundação da cidade.|discos de tango
+CND|pampa|Asado|Ruínas do Castelo San Carlos|Saint-Exupéry, autor de O Pequeno Príncipe, pousou por ali e fez amizade com a família do castelo.|mirtilos
+POS|mata|Chipá com mate|Costanera|Fica na beira do Paraná, de frente para Encarnación, no Paraguai.|erva-mate de Misiones
+CRR|pampa|Chipá mbocá|Ponte General Belgrano|É terra do chamamé, música que é Patrimônio Imaterial da Humanidade.|acordeões
+SFN|pampa|Alfajor santafesino|Ponte Colgante|A Constituição argentina foi assinada na cidade, em 1853.|alfajores santafesinos
+ROS|pampa|Carlito|Monumento à Bandeira|A bandeira argentina foi hasteada ali pela primeira vez, em 1812.|sorvete artesanal
+COR|pampa|Locro|Quarteirão Jesuítico|A universidade da cidade, de 1613, é a mais antiga da Argentina.|livros
+TUC|caatinga|Empanada tucumana|Casa Histórica|A independência da Argentina foi declarada nesta casa, em 9 de julho de 1816.|açúcar
+SLA|mata|Empanada salteña|Trem das Nuvens|O trem sobe a mais de 4 mil metros de altitude.|vinho torrontés
+JUY|andes|Tamales|Quebrada de Humahuaca|O vale colorido ali perto é Patrimônio Mundial da UNESCO.|mantas de lã
+SLU|pampa|Chivito puntano|Sierra de las Quijadas|O parque ali perto guarda paredões vermelhos e fósseis.|blocos de ônix
+MZA|patagonia|Carne na panela com malbec|Parque General San Martín|As ruas têm canaletas que levam água do degelo até as árvores.|vinho malbec
+MDQ|litoral|Rabas|Lobos-marinhos do porto|O porto tem uma colônia de lobos-marinhos que mora no meio da cidade.|casacos de lã
+BHI|pampa|Camarão ao alho|Teatro Municipal|O porto fundo da cidade embarca boa parte dos grãos do país.|sacas de trigo
+NQN|patagonia|Chivito ao fogo|Museu dos dinossauros|A província guarda fósseis de alguns dos maiores dinossauros do mundo.|maçãs
+BRC|sul|Truta com batatas|Centro Cívico|O lago Nahuel Huapi passa dos 400 metros de profundidade.|chocolates
+PMY|patagonia|Cordeiro patagônico|Península Valdés|De junho a dezembro dá para ver baleias-francas bem perto da praia.|binóculos
+CRD|patagonia|Centolla|Museu do Petróleo|Em 1907 procuravam água e acharam petróleo.|peças de bomba de petróleo
+RGL|patagonia|Cordeiro na cruz|Estuário do rio Gallegos|O vento ali passa fácil dos 80 km/h.|fardos de lã
+USH|patagonia|Centolla fueguina|Farol Les Éclaireurs|É chamada de cidade do fim do mundo. A rua principal tem neve boa parte do ano.|casacos de neve
+ASU|pantanal|Sopa paraguaya|Palácio de los López|A sopa paraguaia não é sopa: é um bolo salgado de milho com queijo.|ñandutí, a renda paraguaia
+ENC|mata|Chipa guasu|Sambódromo|Ali perto ficam as ruínas jesuíticas de Trinidad, Patrimônio Mundial.|fantasias de carnaval
+PJC|cerrado|Mbejú|Linha internacional|Basta atravessar a avenida para estar em Ponta Porã, no Brasil.|tereré
+SCZ|cerrado|Majadito|Catedral de San Lorenzo|É a maior cidade da Bolívia e cresce em anéis, como uma árvore.|sacas de soja
+CBB|andes|Silpancho|Cristo de la Concordia|A estátua de Cristo é mais alta que a do Rio: tem 34 metros.|flores
+ORU|andes|Charquekán|Carnaval de Oruro|O carnaval, com a dança da Diablada, é Patrimônio da Humanidade.|máscaras de diablada
+LPZ|andes|Salteña|Teleférico|A 3.600 metros de altitude, a cidade usa teleféricos como transporte público.|mantas de alpaca
+UYU|andes|Carne de lhama com quinoa|Salar de Uyuni|É o maior deserto de sal do mundo. Com um pouco de água, vira espelho.|sal
+SRE|andes|Mondongo|Casa de la Libertad|É a capital da Constituição boliviana, toda pintada de branco.|chocolates de Sucre
+SCL|pampa|Pastel de choclo|Palácio de La Moneda|Em dia limpo depois da chuva, a cordilheira com neve aparece atrás dos prédios.|caixas de vinho
+VAP|litoral|Chorrillana|Elevadores dos morros|Os elevadores sobem as ladeiras desde 1883.|quadros de grafite
+LSC|caatinga|Papaias confitadas|Farol Monumental|O céu limpo da região atrai os maiores observatórios do mundo.|telescópios
+ANF|deserto|Empanada de mariscos|La Portada|Um arco de pedra natural, dentro do mar, é o símbolo da cidade.|cabos de cobre
+SPA|deserto|Patasca|Vale da Lua|Fica no Atacama, o deserto mais seco do mundo fora dos polos.|sal de banho
+ARI|deserto|Ceviche|Morro de Arica|É uma das cidades onde menos chove no mundo.|azeitonas
+CCP|sul|Curanto|Universidade de Concepción|Em 2010 a cidade enfrentou um dos terremotos mais fortes já medidos.|livros de poesia
+PMT|sul|Curanto em panela|Mercado de Angelmó|Ali começa a Carretera Austral, que desce a Patagônia chilena.|salmão no gelo
+PUQ|patagonia|Centolla magallánica|Estreito de Magalhães|Passavam por ali os navios do mundo todo, antes do Canal do Panamá.|casacos de lã
+LIM|deserto|Ceviche|Plaza Mayor|Quase não chove em Lima, mas a neblina do mar cobre a cidade no inverno.|especiarias
+CUZ|andes|Cuy assado|Praça de Armas|Foi a capital do Império Inca e é a porta de Machu Picchu.|tecidos andinos
+AQP|deserto|Rocoto recheado|Mosteiro de Santa Catalina|É a Cidade Branca, feita de pedra vulcânica, aos pés do vulcão Misti.|lã de alpaca
+PUN|andes|Truta do Titicaca|Ilhas dos Uros|As ilhas flutuantes são feitas de totora, um junco do lago.|batatas andinas
+NZC|deserto|Peixe frito|Linhas de Nazca|Os desenhos gigantes no chão têm quase 2 mil anos e só se veem inteiros do alto.|algodão
+PEM|amazonia|Juane|Ponte Continental|A ponte de 2011 liga a selva do Peru à estrada que vem do Acre.|castanhas
+TRU|deserto|Shámbar|Chan Chan|As ruínas de Chan Chan são a maior cidade de barro das Américas.|sapatos de couro
+PIU|deserto|Seco de chavelo|Catedral de Piura|Fundada em 1532, foi a primeira cidade espanhola do Peru.|limões
+UIO|andes|Locro de papa|Mitad del Mundo|O centro histórico foi um dos primeiros Patrimônios Mundiais da UNESCO, em 1978.|rosas
+GYE|mata|Encebollado|Malecón 2000|É o maior porto do Equador.|cachos de banana
+CUE|andes|Mote pillo|Catedral das cúpulas azuis|O chapéu panamá, apesar do nome, é feito no Equador.|chapéus panamá
+BOG|andes|Ajiaco|Cerro de Monserrate|Aos domingos, avenidas inteiras fecham para as bicicletas.|flores
+MDE|mata|Bandeja paisa|Metrocable|O teleférico faz parte do metrô e mudou a vida nos morros.|jeans
+CLO|mata|Sancocho|Cristo Rey|É chamada de capital mundial da salsa.|discos de salsa
+CTG|litoral|Arepa de ovo|Cidade amuralhada|As muralhas contra piratas têm 11 km e são Patrimônio Mundial.|doces de coco
+CUC|mata|Pastel de garbanzo|Ponte Simón Bolívar|A ponte sobre o rio Táchira é a passagem mais movimentada para a Venezuela.|sapatos
+CCS|mata|Pabellón criollo|Cerro El Ávila|Entre a cidade e o mar do Caribe há uma montanha de mais de 2 mil metros.|cacau
+VLN|mata|Arepa|Campo de Carabobo|A batalha de 1821 ali perto garantiu a independência do país.|peças de carro
+MAR|litoral|Patacón|Ponte Rafael Urdaneta|O lago ali perto é um dos lugares com mais raios do mundo.|redes de dormir
+PZO|lavrado|Pabón com arepa|Salto La Llovizna|A cidade nasceu planejada, no encontro dos rios Orinoco e Caroní.|barras de ferro
+SEV|lavrado|Tumá|Gran Sabana|É a porta do Monte Roraima, a 15 km da fronteira com o Brasil.|botas de trilha
+GTY|litoral|Pepperpot|Catedral de St. George|A catedral é uma das igrejas de madeira mais altas do mundo.|açúcar mascavo
+PBM|litoral|Pom|Centro de madeira|Uma mesquita e uma sinagoga são vizinhas de muro na cidade.|arroz
+CAY|amazonia|Blaff de peixe|Base de Kourou|Dali perto saem os foguetes da Europa. A moeda é o euro.|peças de foguete

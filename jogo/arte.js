@@ -112,6 +112,10 @@ fOnibus:[250,300,1200,P=>{P.o('rgba(0,0,0,.35)',125,292,118,11);rodas(P,18,186,2
 const _img={};
 function folha(w,h,f,seed=1,sc=1,topo=0){const c=document.createElement('canvas');c.width=w*sc;c.height=(h+topo)*sc;const x=c.getContext('2d');x.scale(sc,sc);x.translate(0,topo);f(pincel(x),rng(seed));return c}
 /* devolve {im,w (mundo),h (mundo)}; v = variação */
+/* placas de velocidade de todos os limites da América do Sul, com e sem a tarja de radar, e a polícia dos outros países */
+for(const n of[45,50,70,90,120,130])SPR['p'+n]=[120,180,1000,P=>{P.r('#9a9a96',56,110,8,70);P.o('#fff',60,58,58);P.o('#d3231f',60,58,55);P.o('#fff',60,58,41);P.t('#111',n,60,61,n>99?38:48)}];
+for(const n of[60,90,120,130])SPR['pRadar'+n]=[120,180,1000,P=>{P.r('#9a9a96',56,110,8,70);P.rr('#fff',4,118,112,34,5);P.t('#111','RADAR',60,136,25);P.o('#fff',60,58,54);P.o('#d3231f',60,58,51);P.o('#fff',60,58,38);P.t('#111',n,60,61,n>99?37:44)}];
+SPR.pPol=[230,210,1600,P=>{for(const x of[46,176])P.r('#9a9a96',x,140,8,70);P.rr('#fff',0,0,230,150,10);P.rr('#1b4a9a',5,5,220,140,8);P.t('#fff','POLICÍA',115,48,42);P.r('#f6c21a',20,84,190,5);P.t('#fff','CONTROL',115,114,32)}];
 function sprite(n,v=0){const k=n+v;if(_img[k])return _img[k];const d=SPR[n]||VEI[n];return _img[k]={im:folha(d[0],d[1],d[3],v*97+hashStr(n),1.5),w:d[2],h:d[2]*d[1]/d[0]}}
 function spriteCarro(t,cor,bag){const k='jog'+t+cor+bag;if(_img[k])return _img[k];const[f,h]={besouro:[besouro,206],perua:[perua,246],picape:[picape,226]}[t],topo=bag?40:0;
  return _img[k]={im:folha(240,h,P=>{f(P,cor);if(bag){P.c.translate(0,t=='besouro'?22:16);bau(P)}},1,1.5,topo),w:900,h:900*(h+topo)/240}}
@@ -133,8 +137,8 @@ const g$={
  mata(P,R,y,k,n=22,r=13){for(let i=0;i<n;i++)P.o(k[i%k.length],i*(330/n),y+R()*6,r+R()*8)}
 };
 /* cidades sem cartão próprio: praça com igreja, casario e a paisagem do bioma; muda de cidade para cidade */
-function postalComum(P,R,id){const b=CIDADES[id].b,v={pampa:['#7d9f3e','#9ab85a'],sul:['#3f6e44','#548438'],mata:['#3f7d4f','#57924c'],litoral:['#5a9d6a','#8fb84c'],cerrado:['#8a8a3c','#b19a45'],pantanal:['#5e8a5c','#7ea348'],amazonia:['#256440','#3f8a3c'],lavrado:['#7f9a4a','#a8ad58'],cocais:['#4f8a4a','#7ea348'],caatinga:['#8f8a55','#b09a5a']}[b]||['#3f7d4f','#57924c'];
- if(/serra|sul|mata/.test(b)||R()<.35)g$.morro(P,v[0],60+R()*200,150,110,50+R()*40);g$.mata(P,R,136,v,16,11);P.r(v[1],0,148,320,52);const cs=['#e8c77a','#d98f6a','#9fc0c9','#e6d9c0','#c9a0a8','#a9c29a'],k=R()*6|0,x0=118+R()*50,t=R()*3|0,pa=['#f6f1e4','#f3e2b8','#dfe9ee'][R()*3|0],te='#a8472f';
+function postalComum(P,R,id){const b=CIDADES[id].b,v={pampa:['#7d9f3e','#9ab85a'],sul:['#3f6e44','#548438'],mata:['#3f7d4f','#57924c'],litoral:['#5a9d6a','#8fb84c'],cerrado:['#8a8a3c','#b19a45'],pantanal:['#5e8a5c','#7ea348'],amazonia:['#256440','#3f8a3c'],lavrado:['#7f9a4a','#a8ad58'],cocais:['#4f8a4a','#7ea348'],caatinga:['#8f8a55','#b09a5a'],andes:['#7d7468','#a8a06a'],deserto:['#a9805c','#d2b083'],patagonia:['#85806c','#b3a473']}[b]||['#3f7d4f','#57924c'];
+ if(/serra|sul|mata|andes/.test(b)||R()<.35)g$.morro(P,v[0],60+R()*200,150,110,50+R()*40);g$.mata(P,R,136,v,16,11);P.r(v[1],0,148,320,52);const cs=['#e8c77a','#d98f6a','#9fc0c9','#e6d9c0','#c9a0a8','#a9c29a'],k=R()*6|0,x0=118+R()*50,t=R()*3|0,pa=['#f6f1e4','#f3e2b8','#dfe9ee'][R()*3|0],te='#a8472f';
  for(let i=0;i<8;i++){const x=6+i*39;if(x+34>x0-8&&x<x0+92)continue;const h=24+R()*16;P.r(cs[(i+k)%6],x,158-h,34,h);P.p(te,x-3,158-h,x+17,148-h,x+37,158-h);P.r('#5d6c74',x+5,166-h,8,10);P.r('#6b4a34',x+20,158-16,8,16)}
  P.r(pa,x0,92,84,66);P.p(te,x0-5,92,x0+42,66,x0+89,92);if(t==0){P.r(pa,x0+30,44,24,50);P.p(te,x0+27,44,x0+42,18,x0+57,44);P.arco('#5d6c74',x0+37,68,10,16)}else if(t==1)for(const d of[-6,68]){P.r(pa,x0+d,52,22,106);P.dome(te,x0+d+11,52,12,14);P.arco('#5d6c74',x0+d+6,76,10,16)}else{P.r(pa,x0+66,36,22,122);P.p(te,x0+63,36,x0+77,14,x0+91,36);P.o('#fff',x0+77,52,7);P.l('#333',1.4,x0+77,52,x0+77,47)}P.r('#8a7a5a',x0+40.500,t==0?6:56,3,12);P.r('#8a7a5a',x0+37.500,t==0?9:59,9,3);P.o('#5d7f9a',x0+42,104,8);P.arco('#6b4a34',x0+32,158,20,32);P.r('#d8cdb4',0,158,320,42);for(const x of[20+R()*40,250+R()*40]){P.r('#6b4a34',x-2,150,4,22);P.o(v[0],x,140,15,13);P.o(v[1],x-4,136,10,9)}}
 const POSTAL={

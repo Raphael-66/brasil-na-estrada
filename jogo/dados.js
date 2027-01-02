@@ -37,7 +37,7 @@ pel:X('Pelotas','RS','Sul',-52.34,-31.77,'pampa','Doces de Pelotas','Mercado Cen
 cxs:X('Caxias do Sul','RS','Sul',-51.18,-29.17,'sul','Galeto com polenta','Monumento ao Imigrante','Terra de imigração italiana e da Festa da Uva.','uvas'),
 sma:X('Santa Maria','RS','Sul',-53.81,-29.69,'pampa','Xis gaúcho','Vila Belga','A vila foi erguida para os trabalhadores da ferrovia.','livros usados'),
 igu:X('Foz do Iguaçu','PR','Sul',-54.58,-25.55,'mata','Pirá de Foz','Cataratas do Iguaçu','As cataratas ficam na fronteira do Brasil com a Argentina.','capas de chuva'),
-cde:{...X('Ciudad del Este','PY','Paraguai',-54.87,-25.55,'mata','Chipa com cocido','Ponte da Amizade','A Ponte da Amizade, de 1965, liga a cidade a Foz do Iguaçu. Gente do Brasil todo vem comprar aqui.','muamba'),py:1},
+cde:{...X('Ciudad del Este','PAR','América do Sul',-54.87,-25.55,'mata','Chipa com cocido','Ponte da Amizade','A Ponte da Amizade, de 1965, liga a cidade a Foz do Iguaçu. Gente do Brasil todo vem comprar aqui.','muamba'),py:1,fora:1,pais:'PY'},
 joi:X('Joinville','SC','Sul',-48.85,-26.3,'mata','Marreco recheado','Rua das Palmeiras','Recebe um dos maiores festivais de dança do mundo.','sapatilhas de balé'),
 ldb:X('Londrina','PR','Sul',-51.16,-23.31,'mata','Café passado na hora','Lago Igapó','O nome é uma homenagem a Londres, e o café fez a cidade crescer.','sacas de café'),
 mgf:X('Maringá','PR','Sul',-51.94,-23.42,'mata','Cachorro-quente prensado','Catedral de Maringá','A catedral em forma de cone tem 114 metros, sem contar a cruz.','mudas de ipê'),
@@ -76,12 +76,13 @@ const REGIAO={RS:'Sul',SC:'Sul',PR:'Sul',SP:'Sudeste',RJ:'Sudeste',MG:'Sudeste',
 const MESA={RS:'Arroz de carreteiro',SC:'Cuca de banana',PR:'Carne de onça',SP:'Pastel com caldo de cana',RJ:'Angu à baiana',MG:'Frango com quiabo',ES:'Torta capixaba',GO:'Empadão goiano',DF:'Pastel de feira',MT:'Maria-isabel',MS:'Arroz carreteiro',TO:'Paçoca de carne',PA:'Maniçoba',AP:'Peixe na brasa',AM:'Tambaqui assado',RR:'Damurida',RO:'Pato no tucupi',AC:'Quibe de arroz',MA:'Arroz de cuxá',PI:'Capote ao molho',CE:'Baião de dois',RN:'Carne de sol',PB:'Cuscuz com bode',PE:'Buchada',AL:'Sururu',SE:'Carne de sol com pirão',BA:'Moqueca'};
 const PRODUTO={pampa:['lã de ovelha','arroz','erva-mate','mel'],sul:['pinhão','maçãs','queijo colonial','vinho'],mata:['café','bananas','queijo','tecidos'],litoral:['cocos','redes de pesca','peixe no gelo','cocadas'],cerrado:['pequi','milho','sementes','doce de leite'],pantanal:['couro','mel','chapéus','farinha'],amazonia:['castanha-do-brasil','farinha','açaí','cacau'],lavrado:['farinha','melancias','pimenta'],cocais:['óleo de babaçu','farinha','redes'],caatinga:['rapadura','queijo coalho','umbu','bordados']};
 const milhar=n=>Math.round(n).toLocaleString('pt-BR');
+for(const[id,n,p,lon,lat,,b,prato,ponto,fato,carga]of SUL)CIDADES[id]={n,uf:PAIS[p].s,r:'América do Sul',lon,lat,b,prato,ponto,fato,carga,extra:1,fora:1,pais:p};
 for(const[id,n,uf,pop,x,z,b]of REDE.c){if(!CIDADES[id]){const L=PRODUTO[b];CIDADES[id]={n,uf,r:REGIAO[uf]||'Nordeste',lon:0,lat:0,b,prato:MESA[uf],ponto:'Praça da cidade',fato:`O Censo 2022 do IBGE contou ${milhar(pop)} moradores aqui.`,carga:L[(n.length+n.charCodeAt(1))%L.length],extra:1,rede:1}}CIDADES[id].pop=pop}
 const viaCurta=r=>r.via.startsWith('Rodovia')?r.via.replace(/Rodovia d\w+ /,''):r.via.split(' ')[0].replace(',','');
 /* estradas: a, b, km, nome, tipo (dupla|simples|terra|balsa), biomas do caminho, traçado */
-const ROTAS=[...REDE.e,...[['bel','mcp'],['bel','stm'],['stm','mao']].map(([a,b])=>[a,b,0,'Balsa pelo rio Amazonas','balsa',['amazonia']])].map(r=>({a:r[0],b:r[1],km:r[2],via:r[3],tipo:r[4],bio:r[5],t:r[6]}));
+const ROTAS=[...REDE.e,...[['bel','mcp'],['bel','stm'],['stm','mao']].map(([a,b])=>[a,b,0,'Balsa pelo rio Amazonas','balsa',['amazonia']]),['BUE','COL',0,'Balsa pelo Rio da Prata','balsa',['pampa']]].map(r=>({a:r[0],b:r[1],km:r[2],via:r[3],tipo:r[4],bio:r[5],t:r[6],f:r[7]}));
 /* chave: as duas pontas em ordem alfabética; horas e preço aproximados para o jogo */
-const BALSA={'bel-mcp':{h:26,p:180},'bel-stm':{h:60,p:260},'mao-stm':{h:48,p:240}};
+const BALSA={'bel-mcp':{h:26,p:180},'bel-stm':{h:60,p:260},'mao-stm':{h:48,p:240},'BUE-COL':{h:3,p:420}};
 /* Cores: céu [alto, baixo], mato [a,b], serras [longe, perto], acostamento; flora = sprites com pesos pela repetição */
 const BIOMAS={
 pampa:{n:'Pampa',ceu:['#3f8fd0','#cfe9ef'],chao:['#86a845','#7d9f3e'],serra:['#8fb5a9','#6f9a5c'],borda:'#b59a66',forma:'coxilha',flora:['capim','capim','capim','arbusto','boi','cerca','cerca','catavento','eucalipto'],dens:.34},
@@ -93,7 +94,10 @@ pantanal:{n:'Pantanal',ceu:['#3d95cf','#ffdcae'],chao:['#7ea348','#6f9a52'],serr
 amazonia:{n:'Amazônia',ceu:['#3f8fbe','#dcefd9'],chao:['#3f8a3c','#387f35'],serra:['#5f9a84','#256440'],borda:'#a84f2c',forma:'floresta',flora:['castanheira','arvore','arvore','palmito','castanheira','bananeira','arbusto','arvore'],dens:.85},
 lavrado:{n:'Lavrado de Roraima',ceu:['#2f8fd4','#ffeec2'],chao:['#a9ae4f','#a0a647'],serra:['#8ea5b4','#6e8f6e'],borda:'#b5683c',forma:'chapada',flora:['buriti','buriti','capim','capim','torta','cupim','boi'],dens:.34},
 cocais:{n:'Mata dos Cocais',ceu:['#3493cf','#fbe7b8'],chao:['#77a043','#6e963c'],serra:['#8fb39a','#4f8550'],borda:'#b5713f',forma:'plano',flora:['babacu','babacu','babacu','arbusto','capim','casa','arvore'],dens:.55},
-caatinga:{n:'Caatinga',ceu:['#2a8ad6','#ffdf9f'],chao:['#cf9a58','#c79150'],serra:['#c29a84','#a9684a'],borda:'#c0693c',forma:'inselberg',flora:['mandacaru','mandacaru','seca','seca','pedra','xique','casa','jumento'],dens:.38}
+caatinga:{n:'Caatinga',ceu:['#2a8ad6','#ffdf9f'],chao:['#cf9a58','#c79150'],serra:['#c29a84','#a9684a'],borda:'#c0693c',forma:'inselberg',flora:['mandacaru','mandacaru','seca','seca','pedra','xique','casa','jumento'],dens:.38},
+andes:{n:'Andes',ceu:['#1f6fc0','#d3e6f2'],chao:['#a8a06a','#8f8d5c'],serra:['#9aa3ad','#7d7468'],borda:'#a08a6c',forma:'andes',flora:['capim','capim','pedra','lhama','pedra','capim','arbusto'],dens:.3},
+deserto:{n:'Deserto do Pacífico',ceu:['#3a8fd0','#f6dcb4'],chao:['#d2b083','#c49d6e'],serra:['#c9ab90','#a9805c'],borda:'#c7a277',forma:'dunas',flora:['pedra','pedra','pedra','xique','pedra'],dens:.16},
+patagonia:{n:'Patagônia',ceu:['#3f86c4','#dfe9ee'],chao:['#b3a473','#a09a68'],serra:['#94a0ac','#85806c'],borda:'#ab9670',forma:'mesas',flora:['capim','capim','arbusto','capim','cerca','lhama','pedra'],dens:.3}
 };
 /* Álbum: 4 registros por bioma. */
 const ALBUM={
@@ -106,7 +110,10 @@ pantanal:[['Tuiuiú','Ave-símbolo do Pantanal, de pescoço preto e vermelho.'],
 amazonia:[['Vitória-régia','A folha pode passar de 2 metros de diâmetro.'],['Boto-cor-de-rosa','Golfinho de água doce, cheio de lendas.'],['Seringueira','Do seu látex se faz a borracha.'],['Preguiça','Desce da árvore mais ou menos uma vez por semana.']],
 lavrado:[['Buriti','Palmeira que indica água por perto.'],['Cavalo lavradeiro','Cavalos que vivem soltos nos campos de Roraima.'],['Monte Roraima','Tem topo plano e fica na fronteira de três países.'],['Caimbé','Árvore torta de folha áspera, comum no lavrado.']],
 cocais:[['Babaçu','Da palmeira se aproveita quase tudo, do óleo à palha.'],['Guará','Ave vermelha; a cor vem do que ela come.'],['Carnaúba','A cera das folhas é usada até em polimento de carros.'],['Bumba meu boi','Festa que toma as ruas do Maranhão em junho.']],
-caatinga:[['Mandacaru','Diz o povo que, quando floresce, a chuva está perto.'],['Asa-branca','A pomba da canção de Luiz Gonzaga.'],['Tatu-bola','Fecha-se numa bola para se proteger.'],['Umbuzeiro','Guarda água nas raízes para atravessar a seca.']]
+caatinga:[['Mandacaru','Diz o povo que, quando floresce, a chuva está perto.'],['Asa-branca','A pomba da canção de Luiz Gonzaga.'],['Tatu-bola','Fecha-se numa bola para se proteger.'],['Umbuzeiro','Guarda água nas raízes para atravessar a seca.']],
+andes:[['Condor-dos-andes','Plana horas sem bater as asas, que passam de 3 metros de ponta a ponta.'],['Lhama','Carrega peso nas montanhas desde o tempo dos incas.'],['Puya-raimondii','Cresce por décadas e floresce uma única vez na vida.'],['Vicunha','A lã dela está entre as mais finas do mundo.']],
+deserto:[['Flamingo-andino','Vive nas lagoas salgadas do altiplano.'],['Deserto florido','Em ano de chuva, o Atacama se cobre de flores.'],['Tamarugo','Árvore que aguenta solo salgado e quase sem chuva.'],['Lobo-marinho','Descansa aos montes nas pedras da costa do Pacífico.']],
+patagonia:[['Guanaco','Parente selvagem da lhama, anda em bandos pela estepe.'],['Pinguim-de-magalhães','Cava o ninho no chão da costa da Patagônia.'],['Calafate','Diz a lenda que quem come a frutinha volta à Patagônia.'],['Mara','Roedor de pernas longas que corre como lebre.']]
 };
 /* A frota: da lata-velha ao ônibus. vagas = encomendas; pass = passageiros; ton = toneladas; nv = nível; c,l = tamanho */
 const CARROS={

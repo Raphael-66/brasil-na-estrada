@@ -12,9 +12,9 @@ const folha3=(W,H,des)=>{const c=document.createElement('canvas');c.width=W;c.he
 const prateleiras=(P,X,x,y,w,h)=>{const R=rng(5);P.r('#f7efdc',x,y,w,h);for(let j=0;j<4;j++){const b=y+h*(.27+j*.2);for(let i=x+8;i<x+w-16;){const l=9+R()*13,k=h*(.07+R()*.07);P.r(['#d8402f','#f4c518','#2c6fb5','#0d8a4f','#e8833a','#8a4fa8','#f4f4ee'][R()*7|0],i,b-k,l,k);i+=l+2}P.r('#a88a5c',x+4,b,w-8,5)}for(let i=1;i<5;i++)P.r('#59656b',x+w/5*i-3,y,6,h);X.strokeStyle='#59656b';X.lineWidth=8;X.strokeRect(x+4,y+4,w-8,h-8)};
 const POSTOS=[['POSTO BRASIL','#0d8a4f','#f4c518'],['POSTO ESTRELA','#b8281f','#ffffff'],['AUTO POSTO IPÊ','#1b4f9c','#f4c518']];
 const LUGARES={
-posto(F,mu,v){const[nome,c1,c2]=POSTOS[v],br='#f4f1e8';
+posto(F,mu,v){const fo=v>2?FORA[v-3]:'',[nome,c1,c2]=fo?[{GY:'SERVICE STATION',SR:'BENZINESTATION',GF:'STATION SERVICE'}[fo]||'ESTACIÓN DEL SUR',...[['#1b4f9c','#ffffff'],['#b8281f','#f4c518'],['#0d6e7a','#ffffff']][v%3]]:POSTOS[v],br='#f4f1e8';
  const A=folha3(1024,1024,(P,X)=>{P.r(c1,0,0,1024,120);P.t('#fff',nome,512,64,84);P.r('#2c6fb5',0,124,1024,92);P.t('#fff','CONVENIÊNCIA E LANCHONETE',512,172,56);P.r('#2a2f33',0,220,512,92);P.t('#f4c518','BORRACHARIA',256,268,60);P.r('#f4f1e8',516,220,508,92);P.t('#1b4f9c','BANHEIRO  E  BANHO',770,268,44);
-   P.r(c1,0,320,320,700);P.r('#fff',14,334,292,118);P.t(c1,nome.split(' ')[0]=='AUTO'?'IPÊ':nome.split(' ')[1],160,396,62);let y=470;for(const[n,p]of[['GASOLINA',GAS.toFixed(2)],['ETANOL','4,29'],['DIESEL','5,79'],['GNV','4,90']]){P.r('#14181a',14,y,292,126);P.t('#fff',n,160,y+30,34);P.t('#ffcf33',String(p).replace('.',','),160,y+84,62);y+=134}
+   P.r(c1,0,320,320,700);P.r('#fff',14,334,292,118);P.t(c1,fo?PAIS[fo].n.split(' ')[0].toUpperCase():nome.split(' ')[0]=='AUTO'?'IPÊ':nome.split(' ')[1],160,396,62);let y=470;for(const[n,p]of[['GASOLINA',(v>2?PAIS[FORA[v-3]].gas:GAS).toFixed(2)],['ETANOL','4,29'],['DIESEL','5,79'],['GNV','4,90']]){P.r('#14181a',14,y,292,126);P.t('#fff',n,160,y+30,34);P.t('#ffcf33',String(p).replace('.',','),160,y+84,62);y+=134}
    prateleiras(P,X,330,320,690,320);
    P.r('#1f3b52',330,650,230,370);P.r('#dff3ff',342,662,206,346);for(let j=0;j<5;j++)for(let i=0;i<8;i++)P.r(['#d8402f','#0d8a4f','#f4c518','#7a3b1c','#2c6fb5'][(i*3+j)%5],348+i*25,676+j*66,17,46);
    P.r('#3b2a1c',570,650,220,370);P.t('#f4c518','CARDÁPIO',680,690,36);[['Café','4'],['Pão de queijo','6'],['Pastel','9'],['Coxinha','8'],['Prato feito','24'],['Suco','7']].forEach(([n,p],i)=>{P.t('#fff',n,655,742+i*46,24);P.t('#ffcf33',p,760,742+i*46,26)});
@@ -46,7 +46,7 @@ posto(F,mu,v){const[nome,c1,c2]=POSTOS[v],br='#f4f1e8';
  /* totem de preços perto da pista */
  F.box('fosco','#3a4046',2.9,.4,1,[-7.4,.2,-26]);F.box('fosco',c1,2.5,6.3,.5,[-7.4,3.4,-26]);q('totem',2.4,5.25,-7.4,3.7,-25.74);q('totem',2.4,5.25,-7.4,3.7,-26.26,Math.PI);
  /* movimento: carros, caminhão e gente */
- leva(F,f=>VEIC[['carroB','carroC','carroA'][v]](f),2.7,5,0);leva(F,f=>VEIC.picape(f,['#e9e4da','#3a4046','#c9382f'][v]),10.4,-3.2,E);leva(F,f=>VEIC[v==1?'carroA':'minivan'](f,['#7d8f96','#c3c9cd','#2f6a94'][v]),10.4,3.2,E);leva(F,f=>VEIC.caminhao(f,['#d9822b','#3f7fb8','#b8281f'][v]),17,-24,v==2?Math.PI:0);
+ leva(F,f=>VEIC[['carroB','carroC','carroA'][v%3]](f),2.7,5,0);leva(F,f=>VEIC.picape(f,['#e9e4da','#3a4046','#c9382f'][v]),10.4,-3.2,E);leva(F,f=>VEIC[v==1?'carroA':'minivan'](f,['#7d8f96','#c3c9cd','#2f6a94'][v]),10.4,3.2,E);leva(F,f=>VEIC.caminhao(f,['#d9822b','#3f7fb8','#b8281f'][v]),17,-24,v==2?Math.PI:0);
  gente(F,1.35,6.2,E*-1,{camisa:c1,calca:'#23272a',bone:c2,braco:1});gente(F,-1.6,-3.2,E,{camisa:c1,calca:'#23272a',bone:c2});gente(F,12.2,-1.5,2.3,{camisa:'#f4f1e8'});gente(F,12.5,.9,-.9,{camisa:'#8a4fa8',calca:'#3a3f6a'});gente(F,14.8,-21,.4,{camisa:'#e9d9a8',bone:'#3a2a1c',calca:'#41586a'});
  /* canteiro, lixeiras, postes de luz */
  for(const z of[-19,13.5]){F.box('pedra2','#b5aa9c',1.6,.34,5,[-7.6,.17,z]);F.box('fosco','#5b4030',1.3,.1,4.7,[-7.6,.34,z]);for(let i=0;i<5;i++){F.bola('folha',['#4f8a3c','#6aa648','#3f7a35'][i%3],[.48,.42,.48],[-7.6,.66,z-1.9+i*.95],1,null,null,.2);if(i%2)F.bola('folha',['#f05a6a','#ffd23a'][i>>1&1],.16,[-7.9,1,z-1.9+i*.95],0)}}
@@ -54,8 +54,8 @@ posto(F,mu,v){const[nome,c1,c2]=POSTOS[v],br='#f4f1e8';
  for(const[x,z]of[[10.2,24.4],[10.6,25.2],[12,-16]]){F.cone('fosco','#f0641e',.2,.66,[x,.36,z],null,8);F.box('fosco','#f0641e',.44,.06,.44,[x,.03,z])}
  const G=F.fim(),k='tposto'+v;this_mat(mu,k,A.mat);G[k]=mu.junta(L);return G},
 /* posto da Polícia Rodoviária: prédio baixo azul e amarelo, cobertura sobre a faixa de parada, viaturas, cones e agentes */
-prf(F,mu){const az='#1b3f8f',am='#f6c21a',E=-Math.PI/2;
- const A=folha3(1024,256,P=>{P.r(az,0,0,1024,120);P.t('#fff','POLÍCIA RODOVIÁRIA',512,50,72);P.r(am,0,98,1024,16);P.r('#fff',0,128,420,120);P.t('#c62f22','FISCALIZAÇÃO',210,166,46);P.t('#111','Reduza a velocidade',210,216,32);P.r('#c62f22',440,128,240,120);P.t('#fff','PARE',560,190,78);return{nome:[0,0,1024,120],aviso:[0,128,420,120],pare:[440,128,240,120]}}),L=[],q=(...a)=>L.push(A.q(...a));
+prf(F,mu,v=0){const nomeP=['POLÍCIA RODOVIÁRIA','POLICÍA DE CARRETERAS','TRAFFIC POLICE','POLITIE','GENDARMERIE'][v]||'POLICÍA',az='#1b3f8f',am='#f6c21a',E=-Math.PI/2;
+ const A=folha3(1024,256,P=>{P.r(az,0,0,1024,120);P.t('#fff',nomeP,512,50,v==1?66:72);P.r(am,0,98,1024,16);P.r('#fff',0,128,420,120);P.t('#c62f22','FISCALIZAÇÃO',210,166,46);P.t('#111','Reduza a velocidade',210,216,32);P.r('#c62f22',440,128,240,120);P.t('#fff','PARE',560,190,78);return{nome:[0,0,1024,120],aviso:[0,128,420,120],pare:[440,128,240,120]}}),L=[],q=(...a)=>L.push(A.q(...a));
  F.box('parede','#f4f4ef',8,3.3,9,[4,1.65,0]);F.box('fosco',az,8.06,.8,9.06,[4,.6,0]);F.box('fosco',am,8.08,.16,9.08,[4,1.08,0]);F.box('fosco',az,8.5,.8,9.5,[4,3.6,0]);F.box('fosco',am,8.54,.14,9.54,[4,3.2,0]);
  for(const z of[-3,3]){F.box('vidro','#22343e',.08,1.2,2,[-.02,2,z]);F.box('fosco','#fbfaf4',.12,1.2,.08,[-.04,2,z])}F.box('vidro','#22343e',.08,2.2,1.3,[-.02,1.15,0]);for(const s of[-1,1])F.box('luz','#ffe2a8',2.6,1,.08,[4,2,s*4.52]);
  /* cobertura sobre a faixa de parada */
@@ -67,7 +67,7 @@ prf(F,mu){const az='#1b3f8f',am='#f6c21a',E=-Math.PI/2;
  for(const x of[-5,-2.4])F.box('fosco','#8a8f90',.07,1.5,.07,[x,.75,24]);q('aviso',3,.9,-3.7,1.5,24.06);F.box('fosco','#8a8f90',.07,1.6,.07,[-7.3,.8,5.2]);q('pare',1.1,.6,-7.3,1.7,5.26);
  F.cil('fosco','#dfe3e4',.05,.08,7.6,[-.5,3.8,9],null,6);F.box('palha','#0d8a4f',.03,1.2,1.8,[-.5,6.9,9.95]);F.add('palha',G3.box,'#f6c21a',[-.5,6.9,9.95],[.785,0,0],[.04,.8,.8]);F.bola('fosco','#1b3f8f',[.04,.26,.26],[-.5,6.9,9.95],1);
  F.cil('fosco','#c0392b',.06,.12,10,[7,8,-3],null,5);for(const y of[9,11])F.box('fosco','#dfe3e4',1.5,.04,.04,[7,y,-3]);F.box('fosco','#cfd3d4',1.2,.7,1,[5,4.3,2]);
- const G=F.fim();this_mat(mu,'tprf',A.mat);G.tprf=mu.junta(L);return G},
+ const G=F.fim();this_mat(mu,'tprf'+v,A.mat);G['tprf'+v]=mu.junta(L);return G},
 /* praça de pedágio: ilhas, cabines com atendente, cobertura sobre a pista toda e a faixa da tag separada. Cada sentido é o mesmo desenho, girado */
 praca(F,mu,v){const X0=v?[3.7,9,14.3,19.8]:[3.7,9,14.5],X=X0.at(-1)+3.3,n=X0.length-1,vd='#0b7a45',am='#f6c21a',az='#1f5fc4',E=Math.PI/2;
  const A=folha3(1024,512,P=>{P.r(vd,0,0,1024,130);P.t('#fff','PEDÁGIO',512,70,112);P.r(vd,0,140,300,150);P.t('#fff','CABINE',150,190,66);P.p('#fff',110,232,190,232,150,280);P.r(az,310,140,300,150);P.t('#fff','TAG',460,188,84);P.p('#fff',420,236,500,236,460,284);P.r('#fbfaf4',620,140,400,150);P.t('#c62f22','PARE',820,188,72);P.t('#111','e pague aqui',820,256,48);P.r(az,0,300,1024,100);P.t('#fff','SÓ COM TAG, SEM PARAR',512,354,72);P.r('#fbfaf4',0,410,600,100);P.t(vd,'ADMINISTRAÇÃO',300,464,62);return{ped:[0,0,1024,130],cab:[0,140,300,150],tag:[310,140,300,150],pare:[620,140,400,150],so:[0,300,1024,100],adm:[0,410,600,100]}}),L=[],q=(...a)=>L.push(A.q(...a));

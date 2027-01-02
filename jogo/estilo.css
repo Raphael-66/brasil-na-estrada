@@ -131,7 +131,7 @@ u.m{background:#c99a12}#banco .lista li{align-items:center}#banco p{margin:0}.gr
 
 /* mercado do Paraguai */
 #muamba{grid-column:1/-1}#muamba .contas{list-style:none;margin:10px 0;padding:0}.lista li.mu{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.passo{display:grid;grid-template-columns:52px minmax(36px,1fr) 52px 60px;gap:8px;align-items:center}.lista .passo b{text-align:center;font-size:19px}.passo button{padding-left:0;padding-right:0}#esconde{width:100%}@media(min-width:700px){.lista li.mu{grid-template-columns:minmax(0,1fr) 230px;align-items:center}}@media(max-width:480px){#muamba .lista li:not(.mu){display:grid;grid-template-columns:minmax(0,1fr)}}
-.viz{fill:#dfe3cf}
+.viz{fill:#54655f;stroke:#7f958a}.viz.foi{fill:#cfe3b9;stroke:#8fb59b}#mSvg .paisT{fill:#e9efe6;stroke:#26352e;paint-order:stroke;font-weight:700;letter-spacing:.02em}
 @media(prefers-reduced-motion:no-preference){.bug #pista{animation:bug .9s steps(6)}@keyframes bug{0%,100%{transform:none;filter:none}20%{transform:translateX(-9px) skewX(3deg);filter:hue-rotate(90deg)}45%{transform:translateX(8px);filter:hue-rotate(200deg) contrast(1.4)}70%{transform:translateX(-4px) skewX(-2deg);filter:hue-rotate(290deg)}}}
 /* mapa que se arrasta e aproxima */
 .mar{overflow:hidden}#mSvg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#mSvg:active{cursor:grabbing}.lupa{position:absolute;right:14px;bottom:14px;display:grid;gap:8px}.lupa button{width:46px;height:46px;min-height:0;padding:0;font-size:24px;line-height:1;display:grid;place-items:center}.lupa svg{width:22px;height:22px;fill:currentColor}@media(max-height:620px){.lupa{grid-auto-flow:column}}
